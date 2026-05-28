@@ -1,0 +1,6 @@
+packages:
+  - "apps/*"
+  - "apps/manager/shared"
+  - "apps/manager/services/*"
+  - "packages/*"
+  - "tests/*"

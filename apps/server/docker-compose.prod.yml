@@ -1,0 +1,192 @@
+# Production override configuration
+# Usage: docker-compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+
+services:
+  odyssey-server:
+    image: ccoe-gitlab-registry.hii-tsd.com/uxs-dev-group/odyssey/health/odyssey-health/odyssey-server
+    volumes:
+      - odyssey_config:/app/config # Writable config directory for bootstrap
+    environment:
+      - SERVER_ID=odyssey-server-prod
+      - REDIS_URL=redis://redis:6379
+      - LOG_LEVEL=INFO # Production logging level
+      - BCRYPT_ROUNDS=12 # Secure hashing for production
+      - ADMIN_BOOTSTRAP_TOKEN=ODYSSEY # Make more secure in production
+      - BOOTSTRAP_TIMEOUT_HOURS=24
+      - MANAGER_CONFIG_FILE=config/managers.json
+      - PUBLISHER_CONFIG_FILE=config/publishers.json
+    # Production-optimized command
+    command:
+      [
+        "uvicorn",
+        "main:app",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8000",
+        "--workers",
+        "4",
+      ]
+    # Resource limits for production
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2G
+        reservations:
+          cpus: "0.5"
+          memory: 512M
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+        window: 120s
+    # Production healthcheck
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/system/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    # Security: run as non-root user
+    user: "1000:1000"
+    # Read-only root filesystem for security
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/tmp
+
+  health-check-worker:
+    image: ccoe-gitlab-registry.hii-tsd.com/uxs-dev-group/odyssey/health/odyssey-health/health-check-worker
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - LOG_LEVEL=INFO
+      - WORKER_SLEEP_INTERVAL=5 # Production processing interval
+    # Multiple replicas for production load
+    deploy:
+      replicas: 3
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1G
+        reservations:
+          cpus: "0.25"
+          memory: 256M
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+        window: 120s
+    # Security: run as non-root user
+    user: "1000:1000"
+    read_only: true
+    tmpfs:
+      - /tmp
+
+  influx-publisher:
+    image: ccoe-gitlab-registry.hii-tsd.com/uxs-dev-group/odyssey/health/odyssey-health/influx-publisher
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - ODYSSEY_SERVER_URL=ws://odyssey-server:8000/stream
+      - INFLUXDB_URL=http://influxdb:8087
+      - INFLUXDB_TOKEN=${INFLUXDB_TOKEN:-odyssey-token-123456789} # Use env var in production
+      - INFLUXDB_ORG=odyssey
+      - INFLUXDB_BUCKET=sensor_data
+      - LOG_LEVEL=INFO
+      - RECONNECT_INTERVAL=30 # Production reconnection interval
+      - BATCH_SIZE=1000 # Larger batches for production efficiency
+      - ADMIN_BOOTSTRAP_TOKEN=ODYSSEY
+      - BOOTSTRAP_TIMEOUT_HOURS=24
+      - MANAGERS_CONFIG_FILE=config/managers.json
+      - PUBLISHER_CONFIG_FILE=config/publishers.json
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1G
+        reservations:
+          cpus: "0.25"
+          memory: 256M
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+        window: 120s
+    # Security: run as non-root user
+    user: "1000:1000"
+    read_only: true
+    tmpfs:
+      - /tmp
+
+  # Production Redis configuration
+  redis:
+    # Production Redis settings
+    command: redis-server --appendonly yes --maxmemory 1gb --maxmemory-policy allkeys-lru --save 900 1 --save 300 10 --save 60 10000
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1.5G
+        reservations:
+          cpus: "0.25"
+          memory: 512M
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+        window: 120s
+    # Production healthcheck
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    # Security: run as non-root user
+    user: "999:999"
+
+  # Production InfluxDB configuration
+  influxdb:
+    environment:
+      - DOCKER_INFLUXDB_INIT_MODE=setup
+      - DOCKER_INFLUXDB_INIT_USERNAME=${INFLUXDB_ADMIN_USER:-admin}
+      - DOCKER_INFLUXDB_INIT_PASSWORD=${INFLUXDB_ADMIN_PASSWORD:-password123}
+      - DOCKER_INFLUXDB_INIT_ORG=odyssey
+      - DOCKER_INFLUXDB_INIT_BUCKET=sensor_data
+      - DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=${INFLUXDB_TOKEN:-odyssey-token-123456789}
+      - INFLUXD_LOG_LEVEL=info
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 4G
+        reservations:
+          cpus: "0.5"
+          memory: 1G
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+        window: 120s
+    # Production healthcheck
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8087/ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+# Network inherited from base docker-compose.yml (odyssey-health-network)
+
+# Production volume configuration
+# Uses named volumes by default for simplicity
+# For bind mounts, create directories first and set REDIS_DATA_PATH and INFLUXDB_DATA_PATH env vars
+volumes:
+  redis_data:
+    driver: local
+
+  influxdb_data:
+    driver: local
+
+  odyssey_config:
+    driver: local

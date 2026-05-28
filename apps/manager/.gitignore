@@ -1,0 +1,18 @@
+*.DS_Store
+coverage/
+
+node_modules/
+dist/
+*.tsbuildinfo
+
+keys/
+.devcontainer/devcontainer-lock.json
+
+# Logs
+logs
+tests/logs/
+*.log
+
+# Ignore PID files
+.backend.pid
+.frontend.pid

@@ -1,0 +1,11 @@
+# Development/test environment for the monorepo server package.
+#
+# Keep this file as a temporary aggregation while the server still has
+# per-service requirements files. Phase 10 should consolidate these into a
+# proper Python package configuration.
+-r tests/requirements.txt
+-r services/odyssey-server/requirements.txt
+-r services/health-check-worker/requirements.txt
+-r services/influx-publisher/requirements.txt
+-r services/system-health-monitor/requirements.txt
+-r tools/publisher-simulator/requirements.txt

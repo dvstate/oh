@@ -1,0 +1,25 @@
+version: "3.8"
+
+services:
+  test-redis:
+    image: redis:7-alpine
+    container_name: odyssey-test-redis
+    ports:
+      - "7502:6379" # Map container 6379 to host 7502
+    command: redis-server --appendonly yes --tcp-keepalive 60 --timeout 0
+    volumes:
+      - test-redis-data:/data
+    networks:
+      - test-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  test-redis-data:
+
+networks:
+  test-network:
+    driver: bridge

@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Queue Inspector — Odyssey Health Server</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                50: "#eff6ff",
+                100: "#dbeafe",
+                200: "#bfdbfe",
+                300: "#93c5fd",
+                400: "#60a5fa",
+                500: "#3b82f6",
+                600: "#2563eb",
+                700: "#1d4ed8",
+                800: "#1e40af",
+                900: "#1e3a8a",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      @keyframes pulse-dot {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.4;
+        }
+      }
+      .pulse-dot {
+        animation: pulse-dot 2s ease-in-out infinite;
+      }
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f5f9;
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #94a3b8;
+      }
+      pre.json-preview {
+        font-size: 11px;
+        line-height: 1.4;
+        max-height: 120px;
+        overflow: auto;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        padding: 6px 8px;
+        margin: 0;
+        white-space: pre-wrap;
+        word-break: break-all;
+      }
+    </style>
+  </head>
+  <body class="h-full bg-gray-50 text-gray-900">
+    <div id="app" class="min-h-full flex flex-col">
+      <!-- Header -->
+      <header class="bg-white border-b border-gray-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex items-center justify-between h-14">
+            <!-- Left: title -->
+            <div class="flex items-center space-x-3">
+              <a
+                href="/"
+                class="text-gray-400 hover:text-primary-600 transition-colors"
+                title="Back to Dashboard"
+              >
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 19l-7-7 7-7"
+                  />
+                </svg>
+              </a>
+              <div
+                class="w-9 h-9 bg-yellow-500 rounded-lg flex items-center justify-center"
+              >
+                <svg
+                  class="w-5 h-5 text-white"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
+                  />
+                </svg>
+              </div>
+              <div>
+                <h1 class="text-lg font-bold text-gray-900 leading-tight">
+                  Queue Inspector
+                </h1>
+                <p class="text-xs text-gray-500 leading-tight">
+                  sensor_data_queue in Redis
+                </p>
+              </div>
+            </div>
+
+            <!-- Right: controls -->
+            <div class="flex items-center space-x-3">
+              <!-- Auto-refresh toggle -->
+              <label
+                class="flex items-center space-x-1.5 text-xs text-gray-500 cursor-pointer select-none"
+              >
+                <input
+                  type="checkbox"
+                  id="auto-refresh"
+                  checked
+                  class="rounded border-gray-300 text-primary-600 focus:ring-primary-500"
+                />
+                <span>Auto-refresh (5s)</span>
+              </label>
+
+              <!-- Refresh indicator -->
+              <div class="flex items-center space-x-1 text-xs text-gray-400">
+                <svg
+                  id="refresh-spinner"
+                  class="w-3.5 h-3.5 hidden animate-spin"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <circle
+                    class="opacity-25"
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    stroke-width="4"
+                  ></circle>
+                  <path
+                    class="opacity-75"
+                    fill="currentColor"
+                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+                  ></path>
+                </svg>
+                <span id="last-refresh">—</span>
+              </div>
+
+              <!-- Back link -->
+              <a
+                href="/"
+                class="px-2 py-1 text-xs text-gray-500 hover:text-primary-600 hover:bg-gray-100 rounded transition-colors"
+                >← Dashboard</a
+              >
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5">
+        <!-- Row 1: Queue Stats -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-4">
+          <div
+            class="bg-white rounded-lg shadow-sm border border-gray-200 p-4 text-center"
+          >
+            <p class="text-xs text-gray-500 uppercase tracking-wider">
+              Queue Depth
+            </p>
+            <p
+              id="stat-queue-length"
+              class="text-3xl font-bold text-gray-900 mt-1"
+            >
+              —
+            </p>
+          </div>
+          <div
+            class="bg-white rounded-lg shadow-sm border border-gray-200 p-4 text-center"
+          >
+            <p class="text-xs text-gray-500 uppercase tracking-wider">
+              Page Showing
+            </p>
+            <p
+              id="stat-page-info"
+              class="text-lg font-semibold text-gray-700 mt-2"
+            >
+              —
+            </p>
+          </div>
+          <div
+            class="bg-white rounded-lg shadow-sm border border-gray-200 p-4 text-center"
+          >
+            <p class="text-xs text-gray-500 uppercase tracking-wider">
+              Oldest Item Sensor
+            </p>
+            <p
+              id="stat-oldest-sensor"
+              class="text-sm font-mono font-medium text-gray-900 mt-2 truncate"
+            >
+              —
+            </p>
+          </div>
+          <div
+            class="bg-white rounded-lg shadow-sm border border-gray-200 p-4 text-center"
+          >
+            <p class="text-xs text-gray-500 uppercase tracking-wider">
+              Oldest Item Time
+            </p>
+            <p
+              id="stat-oldest-time"
+              class="text-sm font-mono text-gray-700 mt-2"
+            >
+              —
+            </p>
+          </div>
+        </div>
+
+        <!-- Controls Bar -->
+        <div
+          class="bg-white rounded-lg shadow-sm border border-gray-200 p-3 mb-4 flex flex-wrap items-center justify-between gap-3"
+        >
+          <!-- Pagination -->
+          <div class="flex items-center space-x-2">
+            <button
+              id="btn-first"
+              class="px-2 py-1 text-xs rounded border border-gray-300 text-gray-600 hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed"
+              disabled
+            >
+              ⟨⟨ First
+            </button>
+            <button
+              id="btn-prev"
+              class="px-2 py-1 text-xs rounded border border-gray-300 text-gray-600 hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed"
+              disabled
+            >
+              ← Prev
+            </button>
+            <span class="text-xs text-gray-500"
+              >Page <strong id="page-num">1</strong></span
+            >
+            <button
+              id="btn-next"
+              class="px-2 py-1 text-xs rounded border border-gray-300 text-gray-600 hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed"
+              disabled
+            >
+              Next →
+            </button>
+            <button
+              id="btn-last"
+              class="px-2 py-1 text-xs rounded border border-gray-300 text-gray-600 hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed"
+              disabled
+            >
+              Last ⟩⟩
+            </button>
+          </div>
+
+          <!-- Page size + Clear -->
+          <div class="flex items-center space-x-3">
+            <label class="text-xs text-gray-500">
+              Per page:
+              <select
+                id="page-size"
+                class="ml-1 rounded border-gray-300 text-xs py-0.5 px-1"
+              >
+                <option value="25">25</option>
+                <option value="50" selected>50</option>
+                <option value="100">100</option>
+              </select>
+            </label>
+            <button
+              id="btn-clear"
+              class="px-3 py-1 text-xs rounded bg-red-50 text-red-600 border border-red-200 hover:bg-red-100 transition-colors font-medium"
+            >
+              🗑 Clear Queue
+            </button>
+          </div>
+        </div>
+
+        <!-- Queue Items Table -->
+        <div
+          class="bg-white rounded-lg shadow-sm border border-gray-200 mb-4 overflow-hidden"
+        >
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead
+                class="bg-gray-50 border-b border-gray-200 sticky top-0 z-10"
+              >
+                <tr>
+                  <th
+                    class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase w-16"
+                  >
+                    #
+                  </th>
+                  <th
+                    class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase"
+                  >
+                    SensorId
+                  </th>
+                  <th
+                    class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase"
+                  >
+                    Time
+                  </th>
+                  <th
+                    class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase"
+                  >
+                    Tags
+                  </th>
+                  <th
+                    class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase"
+                  >
+                    Fields
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="queue-table-body" class="divide-y divide-gray-100">
+                <tr>
+                  <td colspan="5" class="px-4 py-8 text-center text-gray-400">
+                    Loading queue data…
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="bg-white border-t border-gray-200 py-2">
+        <div
+          class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between text-xs text-gray-400"
+        >
+          <span>Odyssey Health Server — Queue Inspector</span>
+          <div class="flex items-center space-x-3">
+            <a href="/" class="hover:text-primary-500">Dashboard</a>
+            <a href="/dashboard/logs" class="hover:text-primary-500">Logs</a>
+            <a href="/docs" target="_blank" class="hover:text-primary-500"
+              >API Docs</a
+            >
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Confirm Clear Modal -->
+    <div
+      id="clear-modal"
+      class="fixed inset-0 bg-black/40 flex items-center justify-center z-50 hidden"
+    >
+      <div class="bg-white rounded-xl shadow-xl p-6 max-w-sm w-full mx-4">
+        <h3 class="text-lg font-bold text-gray-900 mb-2">Clear Queue?</h3>
+        <p class="text-sm text-gray-600 mb-1">
+          This will permanently remove
+          <strong id="modal-count">0</strong> items from the sensor data queue.
+        </p>
+        <p class="text-xs text-red-600 mb-4">This action cannot be undone.</p>
+        <div class="flex justify-end space-x-2">
+          <button
+            id="modal-cancel"
+            class="px-4 py-2 text-sm rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-100"
+          >
+            Cancel
+          </button>
+          <button
+            id="modal-confirm"
+            class="px-4 py-2 text-sm rounded-lg bg-red-600 text-white hover:bg-red-700 font-medium"
+          >
+            Clear Queue
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="/dashboard/static/queue.js"></script>
+  </body>
+</html>

@@ -1,0 +1,71 @@
+{
+  "name": "Odyssey Health",
+  "image": "mcr.microsoft.com/devcontainers/python:3.11-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {
+      "moby": false,
+      "installDockerBuildx": true,
+      "version": "latest",
+      "dockerDashComposeVersion": "v2"
+    },
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    }
+  },
+  "runArgs": ["--network=bridge"],
+  "mounts": ["source=/var/run/docker.sock,target=/var/run/docker.sock,type=bind"],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "astro-build.astro-vscode",
+        "bradlc.vscode-tailwindcss",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "ms-azuretools.vscode-docker",
+        "ms-python.python",
+        "ms-vscode.vscode-json",
+        "redhat.vscode-yaml"
+      ],
+      "settings": {
+        "docker.dockerPath": "/usr/local/bin/docker",
+        "python.defaultInterpreterPath": "${workspaceFolder}/apps/server/.venv/bin/python",
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  },
+  "forwardPorts": [6500, 6501, 6379, 8000, 8087],
+  "portsAttributes": {
+    "6500": {
+      "label": "Manager Frontend",
+      "onAutoForward": "notify"
+    },
+    "6501": {
+      "label": "Manager Backend API",
+      "onAutoForward": "notify"
+    },
+    "6379": {
+      "label": "Redis",
+      "onAutoForward": "silent"
+    },
+    "8000": {
+      "label": "Server API",
+      "onAutoForward": "notify"
+    },
+    "8087": {
+      "label": "InfluxDB",
+      "onAutoForward": "notify"
+    }
+  },
+  "postCreateCommand": "bash scripts/bootstrap-devcontainer.sh",
+  "postStartCommand": "sudo chmod 666 /var/run/docker.sock 2>/dev/null || true",
+  "containerEnv": {
+    "DOCKER_BUILDKIT": "1",
+    "COMPOSE_DOCKER_CLI_BUILD": "1",
+    "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1"
+  },
+  "remoteUser": "vscode",
+  "containerUser": "vscode",
+  "capAdd": ["SYS_PTRACE"],
+  "securityOpt": ["seccomp:unconfined"],
+  "shutdownAction": "stopContainer"
+}

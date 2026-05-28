@@ -1,0 +1,31 @@
+---
+import ToolsLayout from '../../layouts/ToolsLayout.astro';
+import SSHTerminalComponent from '../../components/tools/SSHTerminalComponent.tsx';
+import AuthenticationRequired from '../../components/auth/AuthenticationRequired.tsx';
+---
+
+<ToolsLayout 
+  title="SSH Terminal - Odyssey Health Monitor"
+  description="Web-based SSH terminal for remote server access"
+>
+  <AuthenticationRequired client:only="react">
+    <div class="w-full h-full flex flex-col">
+      <!-- Page Header -->
+      <div class="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+        <div class="px-6 py-4">
+          <h1 class="text-2xl font-bold text-gray-900 dark:text-white">
+            SSH Terminal
+          </h1>
+          <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
+            Securely connect to Odyssey servers via SSH (Admin only)
+          </p>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="flex-1 min-h-0">
+        <SSHTerminalComponent client:only="react" />
+      </div>
+    </div>
+  </AuthenticationRequired>
+</ToolsLayout>

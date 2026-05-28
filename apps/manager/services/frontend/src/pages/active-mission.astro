@@ -1,0 +1,11 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import AuthenticationRequired from "../components/auth/AuthenticationRequired.tsx";
+import ActiveMissionPage from "../components/active-mission/ActiveMissionPage.tsx";
+---
+
+<BaseLayout title="Active Mission - Odyssey Health Monitor">
+  <AuthenticationRequired client:only="react">
+    <ActiveMissionPage client:only="react" />
+  </AuthenticationRequired>
+</BaseLayout>

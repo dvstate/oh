@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+coverage/
+test-results/
+
+# Tool caches
+.turbo/
+.cache/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pycache/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Runtime data
+redis_data/
+influxdb_data/
+keys/
+
+# Dev Containers
+.devcontainer/devcontainer-lock.json
+
+# OS/editor
+.DS_Store
+*.swp
+*.swo

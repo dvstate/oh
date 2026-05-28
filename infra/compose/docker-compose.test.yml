@@ -1,0 +1,58 @@
+name: odyssey-health-test
+
+services:
+  server-redis:
+    ports: !reset []
+    volumes:
+      - server_redis_test_data:/data
+
+  influxdb:
+    ports: !reset []
+    volumes:
+      - influxdb_test_data:/var/lib/influxdb2
+
+  odyssey-server:
+    ports:
+      - "8000:8000"
+    environment:
+      LOG_LEVEL: DEBUG
+      BCRYPT_ROUNDS: "4"
+      ADMIN_BOOTSTRAP_TOKEN: ODYSSEY
+    volumes:
+      - server_archives_test_data:/archives
+
+  health-check-worker:
+    environment:
+      LOG_LEVEL: DEBUG
+
+  influx-publisher:
+    environment:
+      LOG_LEVEL: DEBUG
+
+  system-health-monitor:
+    environment:
+      LOG_LEVEL: DEBUG
+
+  manager-redis:
+    ports: !reset []
+    volumes:
+      - manager_redis_test_data:/data
+
+  manager-backend:
+    environment:
+      NODE_ENV: test
+      BCRYPT_ROUNDS: "4"
+      LOG_LEVEL: debug
+    volumes:
+      - manager_backend_keys_test:/app/keys
+
+  manager-nginx:
+    ports:
+      - "6500:6500"
+
+volumes:
+  server_redis_test_data:
+  influxdb_test_data:
+  server_archives_test_data:
+  manager_redis_test_data:
+  manager_backend_keys_test:

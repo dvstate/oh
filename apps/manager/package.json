@@ -1,0 +1,86 @@
+{
+  "name": "@odyssey/manager",
+  "version": "1.0.0",
+  "description": "Odyssey Health Manager - Distributed health monitoring system",
+  "private": true,
+  "workspaces": [
+    "services/frontend",
+    "services/backend",
+    "shared",
+    "tests"
+  ],
+  "scripts": {
+    "build": "pnpm run build:shared && pnpm run build:backend && pnpm run build:frontend",
+    "build:shared": "pnpm --dir shared build",
+    "build:backend": "pnpm --dir services/backend build",
+    "build:frontend": "pnpm --dir services/frontend build",
+    "dev": "concurrently \"pnpm run dev:shared\" \"pnpm run dev:backend\" \"pnpm run dev:frontend\"",
+    "dev:shared": "pnpm --dir shared build:watch",
+    "dev:backend": "pnpm --dir services/backend dev",
+    "dev:frontend": "pnpm --dir services/frontend dev",
+    "dev:all": "./scripts/start-all-dev.sh",
+    "stop:all": "./scripts/stop-all-dev.sh",
+    "clean": "pnpm run clean:shared && pnpm run clean:backend && pnpm run clean:frontend",
+    "clean:shared": "pnpm --dir shared clean",
+    "clean:backend": "pnpm --dir services/backend clean 2>/dev/null || true",
+    "clean:frontend": "pnpm --dir services/frontend clean 2>/dev/null || true",
+    "test": "pnpm run build:shared && node tests/scripts/test-runner.js unit",
+    "test:unit": "pnpm run build:shared && node tests/scripts/test-runner.js unit",
+    "test:integration": "pnpm run build:shared && node tests/scripts/test-runner.js integration",
+    "test:e2e": "pnpm run build:shared && node tests/scripts/test-runner.js e2e",
+    "test:all": "pnpm run build:shared && node tests/scripts/test-runner.js all",
+    "test:unit:bail": "pnpm run build:shared && node tests/scripts/test-runner.js unit --bail",
+    "test:integration:bail": "pnpm run build:shared && node tests/scripts/test-runner.js integration --bail",
+    "test:e2e:bail": "pnpm run build:shared && node tests/scripts/test-runner.js e2e --bail",
+    "test:all:bail": "pnpm run build:shared && node tests/scripts/test-runner.js all --bail",
+    "test:watch": "vitest watch --config tests/vitest.config.ts",
+    "test:ui": "vitest --ui --config tests/vitest.config.ts",
+    "test:coverage": "vitest run --coverage --config tests/vitest.config.ts",
+    "test:ci": "CI=true pnpm run build:shared && node tests/scripts/test-runner.js all",
+    "typecheck": "pnpm run build:shared && pnpm --dir services/backend type-check",
+    "test:setup": "docker-compose -f tests/docker-compose.test.yml up -d",
+    "test:teardown": "docker-compose -f tests/docker-compose.test.yml down -v",
+    "test:clean": "npm run test:teardown && rm -rf coverage .nyc_output",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "install:all": "pnpm install"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^5.0.2",
+    "@types/node": "^22.0.0",
+    "@types/ssh2": "^1.15.5",
+    "@types/ws": "^8.18.1",
+    "@vitest/coverage-v8": "^2.0.0",
+    "@vitest/ui": "^2.0.0",
+    "bcrypt": "^5.1.1",
+    "concurrently": "^9.2.1",
+    "redis": "^4.6.10",
+    "vitest": "^2.0.0"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/odyssey-health-manager.git"
+  },
+  "keywords": [
+    "health-monitoring",
+    "distributed-systems",
+    "jwt",
+    "websocket",
+    "redis",
+    "influxdb",
+    "docker",
+    "testing"
+  ],
+  "author": "Odyssey Health Manager Team",
+  "dependencies": {
+    "ioredis": "^5.7.0",
+    "ssh2": "^1.17.0",
+    "ws": "^8.19.0"
+  }
+}

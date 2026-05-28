@@ -1,0 +1,32 @@
+{
+  "name": "@odyssey/manager-frontend",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "node scripts/generate-build-info.js && astro dev",
+    "build": "node scripts/generate-build-info.js && astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "generate-build-info": "node scripts/generate-build-info.js"
+  },
+  "dependencies": {
+    "@astrojs/react": "^4.3.0",
+    "@astrojs/tailwind": "^6.0.2",
+    "@hookform/resolvers": "^5.2.1",
+    "@nanostores/react": "^1.0.0",
+    "@odyssey/shared": "workspace:*",
+    "@playwright/test": "^1.54.2",
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "@xterm/addon-fit": "^0.10.0",
+    "@xterm/addon-web-links": "^0.11.0",
+    "@xterm/xterm": "^5.5.0",
+    "astro": "^5.13.2",
+    "nanostores": "^1.0.1",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "react-hook-form": "^7.62.0",
+    "react-icons": "^5.5.0",
+    "zod": "^3.25.76"
+  }
+}

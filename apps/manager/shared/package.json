@@ -1,0 +1,54 @@
+{
+  "name": "@odyssey/shared",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./auth": {
+      "import": "./dist/auth/index.js",
+      "types": "./dist/auth/index.d.ts"
+    },
+    "./common": {
+      "import": "./dist/common/index.js",
+      "types": "./dist/common/index.d.ts"
+    },
+    "./health": {
+      "import": "./dist/health/index.js",
+      "types": "./dist/health/index.d.ts"
+    },
+    "./missions": {
+      "import": "./dist/missions/index.js",
+      "types": "./dist/missions/index.d.ts"
+    },
+    "./active-mission": {
+      "import": "./dist/active-mission/index.js",
+      "types": "./dist/active-mission/index.d.ts"
+    },
+    "./user-settings": {
+      "import": "./dist/user-settings/index.js",
+      "types": "./dist/user-settings/index.d.ts"
+    },
+    "./util": {
+      "import": "./dist/util/index.js",
+      "types": "./dist/util/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc --build --clean && tsc --build",
+    "build:watch": "tsc --build --watch",
+    "clean": "rm -rf dist tsconfig.tsbuildinfo"
+  },
+  "dependencies": {
+    "zod": "^3.22.0",
+    "joi": "^17.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  }
+}

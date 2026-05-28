@@ -1,0 +1,14 @@
+{
+  "name": "@odyssey/server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Odyssey Health Server application and Python services.",
+  "scripts": {
+    "build": "PYTHONPYCACHEPREFIX=.pycache bash ../../scripts/server-python.sh -m compileall -q -x '(^|/)(\\.venv|__pycache__|\\.pytest_cache|\\.ruff_cache)/' shared services tests",
+    "clean": "./scripts/clean-all.sh",
+    "dev": "./scripts/start-all-dev.sh",
+    "lint": "bash ../../scripts/server-python.sh -m ruff check services shared tests --select E9,F63,F7,F82",
+    "test": "bash ../../scripts/server-python.sh -m pytest -q",
+    "test:clean-build": "./scripts/test-clean-build.sh"
+  }
+}

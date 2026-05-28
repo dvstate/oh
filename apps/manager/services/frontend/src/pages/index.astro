@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { HomePageContent } from '../components/auth/HomePageContent';
+---
+
+<BaseLayout title="Odyssey Health Monitor">
+  <HomePageContent client:only="react" />
+</BaseLayout>

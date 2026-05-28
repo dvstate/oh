@@ -1,0 +1,4 @@
+redis==5.0.1
+pydantic==2.5.0
+bcrypt==4.1.2
+cryptography==41.0.7

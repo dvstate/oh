@@ -1,0 +1,11 @@
+# Publisher Simulator dependencies
+fastapi>=0.100.0
+uvicorn>=0.22.0
+pydantic>=2.0.0
+httpx>=0.24.0
+websockets>=11.0
+PyJWT>=2.8.0
+cryptography>=41.0.0
+
+# Dependencies from shared/ module
+redis>=4.5.0

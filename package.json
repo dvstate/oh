@@ -1,0 +1,49 @@
+{
+  "name": "odyssey-health",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Monorepo for Odyssey Health manager, server, shared contracts, and integration tooling.",
+  "type": "module",
+  "packageManager": "pnpm@10.17.1",
+  "scripts": {
+    "bootstrap:devcontainer": "bash scripts/bootstrap-devcontainer.sh",
+    "build": "turbo run build --filter=@odyssey/contracts --filter=@odyssey/integration-tests",
+    "build:apps": "turbo run build --filter=@odyssey/manager --filter=@odyssey/server",
+    "clean": "turbo run clean --filter=@odyssey/contracts --filter=@odyssey/integration-tests",
+    "compose:config": "docker compose -f infra/compose/docker-compose.yml -f infra/compose/docker-compose.dev.yml config",
+    "compose:config:test": "docker compose -f infra/compose/docker-compose.yml -f infra/compose/docker-compose.test.yml config",
+    "compose:down": "docker compose -f infra/compose/docker-compose.yml -f infra/compose/docker-compose.dev.yml down",
+    "compose:logs": "docker compose -f infra/compose/docker-compose.yml -f infra/compose/docker-compose.dev.yml logs -f",
+    "compose:ps": "docker compose -f infra/compose/docker-compose.yml -f infra/compose/docker-compose.dev.yml ps",
+    "compose:up": "docker compose -f infra/compose/docker-compose.yml -f infra/compose/docker-compose.dev.yml up --build",
+    "contracts:build": "turbo run build --filter=@odyssey/contracts",
+    "contracts:check": "turbo run contracts:check --filter=@odyssey/contracts",
+    "dev": "turbo run dev --parallel --filter=@odyssey/contracts --filter=@odyssey/integration-tests",
+    "dev:manager": "pnpm --dir apps/manager dev",
+    "dev:server": "pnpm --dir apps/server dev",
+    "integration:test": "turbo run integration:test --filter=@odyssey/integration-tests",
+    "lint": "turbo run lint --filter=@odyssey/contracts --filter=@odyssey/integration-tests",
+    "lint:server": "pnpm --dir apps/server lint",
+    "manager:build": "pnpm --dir apps/manager build",
+    "manager:test": "pnpm --dir apps/manager test:unit",
+    "server:build": "pnpm --dir apps/server build",
+    "server:install": "bash scripts/install-server-python-deps.sh",
+    "server:lint": "pnpm --dir apps/server lint",
+    "server:test": "pnpm --dir apps/server test",
+    "test": "turbo run test --filter=@odyssey/contracts --filter=@odyssey/integration-tests",
+    "test:apps": "turbo run test --filter=@odyssey/manager --filter=@odyssey/server",
+    "typecheck": "turbo run typecheck --filter=@odyssey/contracts --filter=@odyssey/integration-tests",
+    "typecheck:apps": "turbo run typecheck --filter=@odyssey/manager",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.27.12",
+    "turbo": "^2.3.3"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=9.0.0"
+  }
+}

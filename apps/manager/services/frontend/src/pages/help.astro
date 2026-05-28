@@ -1,0 +1,388 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Help - Odyssey Health Monitor">
+  <div class="container mx-auto px-4 py-8 max-w-4xl">
+    <div class="space-y-8">
+      <!-- Header -->
+      <div class="text-center">
+        <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-4">
+          Odyssey Health Help
+        </h1>
+        <p class="text-lg text-gray-600 dark:text-gray-400">
+          Complete guide to configuring and using Odyssey Health
+        </p>
+      </div>
+
+      <!-- Table of Contents -->
+      <div class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
+        <h2 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">
+          Table of Contents
+        </h2>
+        <nav class="space-y-2">
+          <a href="#servers" class="block text-blue-600 dark:text-blue-400 hover:underline">
+            1. Configuring Odyssey Servers
+          </a>
+          <a href="#health-groups" class="block text-blue-600 dark:text-blue-400 hover:underline">
+            2. Managing Health Check Groups
+          </a>
+          <a href="#health-checks" class="block text-blue-600 dark:text-blue-400 hover:underline">
+            3. Creating Health Checks
+          </a>
+          <a href="#scoring-criteria" class="block text-blue-600 dark:text-blue-400 hover:underline">
+            4. Understanding Scoring Criteria
+          </a>
+          <a href="#troubleshooting" class="block text-blue-600 dark:text-blue-400 hover:underline">
+            5. Troubleshooting
+          </a>
+        </nav>
+      </div>
+
+      <!-- Odyssey Servers Section -->
+      <section id="servers" class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-white mb-6 flex items-center">
+          <span class="bg-blue-100 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">1</span>
+          Configuring Odyssey Servers
+        </h2>
+        
+        <div class="space-y-6">
+          <div>
+            <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-3">Overview</h3>
+            <p class="text-gray-600 dark:text-gray-400 mb-4">
+              Odyssey Servers are the remote health monitoring endpoints that provide health data to this monitoring application. 
+              Each server exposes health information via a web-based API that this application polls for data.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-3">Adding a Server</h3>
+            <ol class="list-decimal list-inside space-y-2 text-gray-600 dark:text-gray-400">
+              <li>Navigate to <strong>Settings → Server Management</strong></li>
+              <li>Click the <strong>"Add Server"</strong> button</li>
+              <li>Fill in the required server information:
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                  <li><strong>Server Name:</strong> A descriptive name for identification</li>
+                  <li><strong>URL:</strong> The complete API endpoint URL (e.g., https://server.example.com/api/health)</li>
+                  <li><strong>API Key:</strong> Authentication key if required by the server</li>
+                  <li><strong>Timeout:</strong> Request timeout in milliseconds (default: 30000)</li>
+                </ul>
+              </li>
+              <li>Click <strong>"Save"</strong> to add the server</li>
+            </ol>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-3">Server Requirements</h3>
+            <div class="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-4">
+              <p class="text-yellow-800 dark:text-yellow-200">
+                <strong>Important:</strong> Odyssey Servers must expose their health data in JSON format via HTTP/HTTPS endpoints. 
+                The server should return health metrics that can be evaluated against the configured health checks.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Health Check Groups Section -->
+      <section id="health-groups" class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-white mb-6 flex items-center">
+          <span class="bg-green-100 dark:bg-green-900/20 text-green-600 dark:text-green-400 rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">2</span>
+          Managing Health Check Groups
+        </h2>
+        
+        <div class="space-y-6">
+          <div>
+            <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-3">What are Health Check Groups?</h3>
+            <p class="text-gray-600 dark:text-gray-400 mb-4">
+              Health Check Groups are organizational containers that help you categorize and manage related health checks. 
+              Groups make it easier to organize health checks by system component, service type, or any logical grouping that makes sense for your infrastructure.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-3">Creating Groups</h3>
+            <ol class="list-decimal list-inside space-y-2 text-gray-600 dark:text-gray-400">
+              <li>Navigate to <strong>Settings → General</strong></li>
+              <li>Scroll down to the <strong>"Health Check Groups"</strong> section</li>
+              <li>Click <strong>"Add Group"</strong></li>
+              <li>Enter a descriptive group name (e.g., "Database Services", "Web Servers", "Network Infrastructure")</li>
+              <li>Press <strong>Enter</strong> or click the save icon to create the group</li>
+            </ol>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-3">Group Naming Guidelines</h3>
+            <ul class="list-disc list-inside space-y-2 text-gray-600 dark:text-gray-400">
+              <li>Use descriptive names that clearly identify the group's purpose</li>
+              <li>Group names can contain letters, numbers, underscores, and hyphens</li>
+              <li>Consider organizing by service type, location, or criticality level</li>
+              <li>Examples: "Critical-Services", "Database-Cluster", "Web-Frontend", "Monitoring-Tools"</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-3">Managing Groups</h3>
+            <ul class="list-disc list-inside space-y-2 text-gray-600 dark:text-gray-400">
+              <li><strong>Edit:</strong> Click the edit icon next to a group to rename it</li>
+              <li><strong>Delete:</strong> Click the delete icon to remove a group (health checks will be unassigned, not deleted)</li>
+              <li><strong>View Usage:</strong> Each group shows how many health checks are assigned to it</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Health Checks Section -->
+      <section id="health-checks" class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-white mb-6 flex items-center">
+          <span class="bg-purple-100 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400 rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">3</span>
+          Creating Health Checks
+        </h2>
+        
+        <div class="space-y-6">
+          <div>
+            <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-3">Health Check Overview</h3>
+            <p class="text-gray-600 dark:text-gray-400 mb-4">
+              Health Checks define specific metrics or conditions to monitor on your Odyssey Servers. 
+              Each health check evaluates server data and produces a health status based on your configured criteria.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-3">Creating a Health Check</h3>
+            <ol class="list-decimal list-inside space-y-2 text-gray-600 dark:text-gray-400">
+              <li>Navigate to <strong>Settings → Health Checks</strong></li>
+              <li>Click <strong>"Add Health Check"</strong></li>
+              <li>Fill in the basic information:
+                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                  <li><strong>ID:</strong> Unique identifier (alphanumeric, underscores, hyphens only)</li>
+                  <li><strong>Pretty Name:</strong> Human-readable display name</li>
+                  <li><strong>Description:</strong> Detailed explanation of what this check monitors</li>
+                  <li><strong>Group:</strong> Optional group assignment for organization</li>
+                </ul>
+              </li>
+              <li>Configure the health check type and scoring method</li>
+              <li>Set up scoring criteria if using rule-based scoring</li>
+              <li>Click <strong>"Save"</strong> to create the health check</li>
+            </ol>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-3">Health Check Types</h3>
+            <div class="grid md:grid-cols-3 gap-4">
+              <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4">
+                <h4 class="font-semibold text-blue-900 dark:text-blue-100 mb-2">BOOL</h4>
+                <p class="text-sm text-blue-800 dark:text-blue-200">
+                  Boolean values (true/false). Used for simple pass/fail checks like service availability.
+                </p>
+              </div>
+              <div class="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg p-4">
+                <h4 class="font-semibold text-green-900 dark:text-green-100 mb-2">PERCENT</h4>
+                <p class="text-sm text-green-800 dark:text-green-200">
+                  Percentage values (0-100). Used for metrics like CPU usage, memory utilization, or disk space.
+                </p>
+              </div>
+              <div class="bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800 rounded-lg p-4">
+                <h4 class="font-semibold text-purple-900 dark:text-purple-100 mb-2">SCORE</h4>
+                <p class="text-sm text-purple-800 dark:text-purple-200">
+                  Numeric scores. Used for custom metrics, response times, or composite health scores.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-3">Scoring Methods</h3>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-800 rounded-lg p-4">
+                <h4 class="font-semibold text-orange-900 dark:text-orange-100 mb-2">RULE_BASED</h4>
+                <p class="text-sm text-orange-800 dark:text-orange-200 mb-2">
+                  Evaluates server data against defined rules and criteria. Requires setting up scoring criteria.
+                </p>
+                <p class="text-xs text-orange-700 dark:text-orange-300">
+                  Best for: Custom logic, threshold-based monitoring, complex evaluations
+                </p>
+              </div>
+              <div class="bg-teal-50 dark:bg-teal-900/20 border border-teal-200 dark:border-teal-800 rounded-lg p-4">
+                <h4 class="font-semibold text-teal-900 dark:text-teal-100 mb-2">AS_REPORTED</h4>
+                <p class="text-sm text-teal-800 dark:text-teal-200 mb-2">
+                  Uses the health value directly as reported by the server without additional processing.
+                </p>
+                <p class="text-xs text-teal-700 dark:text-teal-300">
+                  Best for: Pre-calculated health scores, simple pass-through values
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scoring Criteria Section -->
+      <section id="scoring-criteria" class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-white mb-6 flex items-center">
+          <span class="bg-red-100 dark:bg-red-900/20 text-red-600 dark:text-red-400 rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">4</span>
+          Understanding Scoring Criteria
+        </h2>
+        
+        <div class="space-y-6">
+          <div>
+            <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-3">What are Scoring Criteria?</h3>
+            <p class="text-gray-600 dark:text-gray-400 mb-4">
+              Scoring Criteria define the rules for evaluating server data when using RULE_BASED scoring. 
+              Each criterion specifies what data to look for, how to evaluate it, and what health value to assign.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-3">Criterion Components</h3>
+            <div class="space-y-4">
+              <div class="border border-gray-200 dark:border-gray-600 rounded-lg p-4">
+                <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Sensor ID</h4>
+                <p class="text-sm text-gray-600 dark:text-gray-400">
+                  The identifier for the data source in the InfluxDB database (e.g., "cpu_monitor", "memory_usage", "disk_space").
+                </p>
+              </div>
+              <div class="border border-gray-200 dark:border-gray-600 rounded-lg p-4">
+                <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Field ID</h4>
+                <p class="text-sm text-gray-600 dark:text-gray-400">
+                  The specific field within the sensor data to evaluate (e.g., "percentage", "value", "status").
+                </p>
+              </div>
+              <div class="border border-gray-200 dark:border-gray-600 rounded-lg p-4">
+                <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Tag Values (Optional)</h4>
+                <p class="text-sm text-gray-600 dark:text-gray-400">
+                  Additional key-value pairs to filter the data (e.g., &#123;"host": "web-server-01", "environment": "production"&#125;).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-3">Evaluation Rules</h3>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="space-y-3">
+                <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-3">
+                  <h4 class="font-semibold text-gray-900 dark:text-white text-sm">EqualTo</h4>
+                  <p class="text-xs text-gray-600 dark:text-gray-400">Value must exactly match the criteria</p>
+                </div>
+                <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-3">
+                  <h4 class="font-semibold text-gray-900 dark:text-white text-sm">LessThan</h4>
+                  <p class="text-xs text-gray-600 dark:text-gray-400">Value must be less than the criteria</p>
+                </div>
+              </div>
+              <div class="space-y-3">
+                <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-3">
+                  <h4 class="font-semibold text-gray-900 dark:text-white text-sm">GreaterThan</h4>
+                  <p class="text-xs text-gray-600 dark:text-gray-400">Value must be greater than the criteria</p>
+                </div>
+                <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-3">
+                  <h4 class="font-semibold text-gray-900 dark:text-white text-sm">AgeOlderThan</h4>
+                  <p class="text-xs text-gray-600 dark:text-gray-400">Data timestamp must be older than criteria (in seconds)</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-3">Example Scenarios</h3>
+            <div class="space-y-4">
+              <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4">
+                <h4 class="font-semibold text-blue-900 dark:text-blue-100 mb-2">CPU Usage Monitoring</h4>
+                <ul class="text-sm text-blue-800 dark:text-blue-200 space-y-1">
+                  <li><strong>Sensor ID:</strong> cpu_usage</li>
+                  <li><strong>Field ID:</strong> percentage</li>
+                  <li><strong>Rule:</strong> LessThan</li>
+                  <li><strong>Criteria:</strong> 80</li>
+                  <li><strong>Health Value:</strong> true (healthy if CPU &lt; 80%)</li>
+                </ul>
+              </div>
+              <div class="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg p-4">
+                <h4 class="font-semibold text-green-900 dark:text-green-100 mb-2">Service Availability</h4>
+                <ul class="text-sm text-green-800 dark:text-green-200 space-y-1">
+                  <li><strong>Sensor ID:</strong> service_status</li>
+                  <li><strong>Field ID:</strong> status</li>
+                  <li><strong>Tag Values:</strong> <code>&#123;"service": "web-api"&#125;</code></li>
+                  <li><strong>Rule:</strong> EqualTo</li>
+                  <li><strong>Criteria:</strong> "running"</li>
+                  <li><strong>Health Value:</strong> true</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Troubleshooting Section -->
+      <section id="troubleshooting" class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-white mb-6 flex items-center">
+          <span class="bg-yellow-100 dark:bg-yellow-900/20 text-yellow-600 dark:text-yellow-400 rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">5</span>
+          Troubleshooting
+        </h2>
+        
+        <div class="space-y-6">
+          <div>
+            <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-3">Common Issues</h3>
+            <div class="space-y-4">
+              <div class="border-l-4 border-red-400 bg-red-50 dark:bg-red-900/20 p-4">
+                <h4 class="font-semibold text-red-800 dark:text-red-200 mb-2">Server Connection Failed</h4>
+                <ul class="text-sm text-red-700 dark:text-red-300 space-y-1">
+                  <li>• Verify the server URL is correct and accessible</li>
+                  <li>• Check if the server requires authentication (API key)</li>
+                  <li>• Ensure the server is running and responding to requests</li>
+                  <li>• Verify network connectivity and firewall settings</li>
+                </ul>
+              </div>
+              
+              <div class="border-l-4 border-yellow-400 bg-yellow-50 dark:bg-yellow-900/20 p-4">
+                <h4 class="font-semibold text-yellow-800 dark:text-yellow-200 mb-2">Health Check Not Working</h4>
+                <ul class="text-sm text-yellow-700 dark:text-yellow-300 space-y-1">
+                  <li>• Verify the sensor ID and field ID match the server's data structure</li>
+                  <li>• Check that tag values are correctly formatted as JSON</li>
+                  <li>• Ensure the evaluation rule and criteria are appropriate for the data type</li>
+                  <li>• Test with AS_REPORTED scoring first to verify data is being received</li>
+                </ul>
+              </div>
+              
+              <div class="border-l-4 border-blue-400 bg-blue-50 dark:bg-blue-900/20 p-4">
+                <h4 class="font-semibold text-blue-800 dark:text-blue-200 mb-2">Data Not Updating</h4>
+                <ul class="text-sm text-blue-700 dark:text-blue-300 space-y-1">
+                  <li>• Check the refresh interval in General Settings</li>
+                  <li>• Verify auto-refresh is enabled</li>
+                  <li>• Ensure the server is actively sending new data</li>
+                  <li>• Check browser console for any JavaScript errors</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-3">Best Practices</h3>
+            <ul class="list-disc list-inside space-y-2 text-gray-600 dark:text-gray-400">
+              <li>Start with simple health checks using AS_REPORTED scoring before implementing complex rules</li>
+              <li>Use descriptive names and IDs that clearly indicate what each health check monitors</li>
+              <li>Group related health checks together for better organization</li>
+              <li>Test health checks with known data before deploying to production</li>
+              <li>Document your scoring criteria and thresholds for future reference</li>
+              <li>Regularly review and update health check thresholds based on system performance</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-3">Getting Help</h3>
+            <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
+              <p class="text-gray-600 dark:text-gray-400 mb-3">
+                If you continue to experience issues:
+              </p>
+              <ul class="list-disc list-inside space-y-1 text-gray-600 dark:text-gray-400">
+                <li>Check the browser's developer console for error messages</li>
+                <li>Verify your Odyssey Server's API documentation</li>
+                <li>Test server endpoints directly using tools like curl or Postman</li>
+                <li>Review the application logs for any server-side errors</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import AuthenticationRequired from "../components/auth/AuthenticationRequired.tsx";
+import MissionPageWrapper from "../components/missions/MissionPageWrapper.tsx";
+
+const title = "Missions"
+---
+
+<BaseLayout title={title}>
+  <AuthenticationRequired client:only="react">
+      <MissionPageWrapper client:only="react" />
+  </AuthenticationRequired>
+</BaseLayout>

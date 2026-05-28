@@ -1,0 +1,15 @@
+{
+  "name": "@odyssey/contracts",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Shared Odyssey Health wire/data contracts.",
+  "type": "module",
+  "scripts": {
+    "build": "node ./scripts/placeholder.mjs build",
+    "clean": "node ./scripts/placeholder.mjs clean",
+    "contracts:check": "node ./scripts/placeholder.mjs contracts:check",
+    "lint": "node ./scripts/placeholder.mjs lint",
+    "test": "node ./scripts/placeholder.mjs test",
+    "typecheck": "node ./scripts/placeholder.mjs typecheck"
+  }
+}

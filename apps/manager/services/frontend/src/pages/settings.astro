@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SettingsLayout from '../components/settings/SettingsLayout.tsx';
+---
+
+<BaseLayout title="Settings - Odyssey Health Monitor">
+  <SettingsLayout client:only="react" />
+</BaseLayout>

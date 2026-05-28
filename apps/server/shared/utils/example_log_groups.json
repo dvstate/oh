@@ -1,0 +1,26 @@
+[
+  {
+    "group": "application_logs",
+    "input_paths": ["*.log", "/app/logs/*.log", "/var/log/app/*.log"],
+    "output_dir": "/backups/daily"
+  },
+  {
+    "group": "error_logs",
+    "input_paths": ["/app/logs/error*.log", "/var/log/app/error*.log"],
+    "output_dir": "/backups/errors"
+  },
+  {
+    "group": "system_logs",
+    "input_paths": [
+      "/var/log/syslog*",
+      "/var/log/auth.log",
+      "/var/log/kern.log"
+    ],
+    "output_dir": "/backups/system"
+  },
+  {
+    "group": "web_server_logs",
+    "input_paths": ["/var/log/nginx/*.log", "/var/log/apache2/*.log"],
+    "output_dir": "/backups/web"
+  }
+]

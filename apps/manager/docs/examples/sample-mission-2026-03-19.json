@@ -1,0 +1,1056 @@
+{
+  "exportVersion": "1.0",
+  "exportDate": "2026-03-19T06:07:00.000Z",
+  "mission": {
+    "id": "sample_mission",
+    "name": "Sample Mission",
+    "servers": [
+      {
+        "id": "odyssey_server",
+        "name": "Odyssey Server",
+        "url": "http://10.1.1.10",
+        "port": 8000,
+        "allowUnauthenticatedPublishers": true,
+        "publishers": [
+          {
+            "id": "cpu_stats",
+            "name": "cpu_stats",
+            "publicKey": "",
+            "sensors": [
+              {
+                "id": "cpu_stats",
+                "description": "",
+                "fields": [
+                  { "id": "cpu_percent", "type": "FLOAT", "description": "CPU usage percent" },
+                  { "id": "load_average_percent_1m", "type": "FLOAT", "description": "Load average 1 minute" },
+                  { "id": "load_average_percent_5m", "type": "FLOAT", "description": "Load average 5 minutes" },
+                  { "id": "load_average_percent_15m", "type": "FLOAT", "description": "Load average 15 minutes" },
+                  { "id": "total_memory", "type": "INT", "description": "Total memory bytes" },
+                  { "id": "percent_memory_used", "type": "FLOAT", "description": "Memory usage percent" },
+                  { "id": "disk_space_total_/", "type": "INT", "description": "Disk space total for /" },
+                  { "id": "disk_space_used_/", "type": "INT", "description": "Disk space used for /" },
+                  { "id": "disk_space_free_/", "type": "INT", "description": "Disk space free for /" },
+                  {
+                    "id": "disk_space_percent_used_/",
+                    "type": "FLOAT",
+                    "description": "Disk space percent used for /"
+                  },
+                  {
+                    "id": "disk_space_total_/boot/efi",
+                    "type": "INT",
+                    "description": "Disk space total for /boot/efi"
+                  },
+                  { "id": "disk_space_used_/boot/efi", "type": "INT", "description": "Disk space used for /boot/efi" },
+                  { "id": "disk_space_free_/boot/efi", "type": "INT", "description": "Disk space free for /boot/efi" },
+                  {
+                    "id": "disk_space_percent_used_/boot/efi",
+                    "type": "FLOAT",
+                    "description": "Disk space percent used for /boot/efi"
+                  },
+                  { "id": "net_bytes_recv_lo", "type": "INT", "description": "Network bytes received for lo" },
+                  { "id": "net_bytes_sent_lo", "type": "INT", "description": "Network bytes sent for lo" },
+                  { "id": "net_recv_rate_lo", "type": "FLOAT", "description": "Network receive rate for lo" },
+                  { "id": "net_send_rate_lo", "type": "FLOAT", "description": "Network send rate for lo" },
+                  { "id": "net_bytes_recv_enp1s0", "type": "INT", "description": "Network bytes received for enp1s0" },
+                  { "id": "net_bytes_sent_enp1s0", "type": "INT", "description": "Network bytes sent for enp1s0" },
+                  { "id": "net_recv_rate_enp1s0", "type": "FLOAT", "description": "Network receive rate for enp1s0" },
+                  { "id": "net_send_rate_enp1s0", "type": "FLOAT", "description": "Network send rate for enp1s0" },
+                  { "id": "net_bytes_recv_enp2s0", "type": "INT", "description": "Network bytes received for enp2s0" },
+                  { "id": "net_bytes_sent_enp2s0", "type": "INT", "description": "Network bytes sent for enp2s0" },
+                  { "id": "net_recv_rate_enp2s0", "type": "FLOAT", "description": "Network receive rate for enp2s0" },
+                  { "id": "net_send_rate_enp2s0", "type": "FLOAT", "description": "Network send rate for enp2s0" },
+                  { "id": "net_bytes_recv_enp3s0", "type": "INT", "description": "Network bytes received for enp3s0" },
+                  { "id": "net_bytes_sent_enp3s0", "type": "INT", "description": "Network bytes sent for enp3s0" },
+                  { "id": "net_recv_rate_enp3s0", "type": "FLOAT", "description": "Network receive rate for enp3s0" },
+                  { "id": "net_send_rate_enp3s0", "type": "FLOAT", "description": "Network send rate for enp3s0" },
+                  { "id": "net_bytes_recv_enp4s0", "type": "INT", "description": "Network bytes received for enp4s0" },
+                  { "id": "net_bytes_sent_enp4s0", "type": "INT", "description": "Network bytes sent for enp4s0" },
+                  { "id": "net_recv_rate_enp4s0", "type": "FLOAT", "description": "Network receive rate for enp4s0" },
+                  { "id": "net_send_rate_enp4s0", "type": "FLOAT", "description": "Network send rate for enp4s0" },
+                  { "id": "net_bytes_recv_enp5s0", "type": "INT", "description": "Network bytes received for enp5s0" },
+                  { "id": "net_bytes_sent_enp5s0", "type": "INT", "description": "Network bytes sent for enp5s0" },
+                  { "id": "net_recv_rate_enp5s0", "type": "FLOAT", "description": "Network receive rate for enp5s0" },
+                  { "id": "net_send_rate_enp5s0", "type": "FLOAT", "description": "Network send rate for enp5s0" },
+                  { "id": "net_bytes_recv_enp6s0", "type": "INT", "description": "Network bytes received for enp6s0" },
+                  { "id": "net_bytes_sent_enp6s0", "type": "INT", "description": "Network bytes sent for enp6s0" },
+                  { "id": "net_recv_rate_enp6s0", "type": "FLOAT", "description": "Network receive rate for enp6s0" },
+                  { "id": "net_send_rate_enp6s0", "type": "FLOAT", "description": "Network send rate for enp6s0" },
+                  { "id": "net_bytes_recv_can0", "type": "INT", "description": "Network bytes received for can0" },
+                  { "id": "net_bytes_sent_can0", "type": "INT", "description": "Network bytes sent for can0" },
+                  { "id": "net_recv_rate_can0", "type": "FLOAT", "description": "Network receive rate for can0" },
+                  { "id": "net_send_rate_can0", "type": "FLOAT", "description": "Network send rate for can0" },
+                  { "id": "net_bytes_recv_wlp7s0", "type": "INT", "description": "Network bytes received for wlp7s0" },
+                  { "id": "net_bytes_sent_wlp7s0", "type": "INT", "description": "Network bytes sent for wlp7s0" },
+                  { "id": "net_recv_rate_wlp7s0", "type": "FLOAT", "description": "Network receive rate for wlp7s0" },
+                  { "id": "net_send_rate_wlp7s0", "type": "FLOAT", "description": "Network send rate for wlp7s0" },
+                  {
+                    "id": "net_bytes_recv_tailscale0",
+                    "type": "INT",
+                    "description": "Network bytes received for tailscale0"
+                  },
+                  {
+                    "id": "net_bytes_sent_tailscale0",
+                    "type": "INT",
+                    "description": "Network bytes sent for tailscale0"
+                  },
+                  {
+                    "id": "net_recv_rate_tailscale0",
+                    "type": "FLOAT",
+                    "description": "Network receive rate for tailscale0"
+                  },
+                  {
+                    "id": "net_send_rate_tailscale0",
+                    "type": "FLOAT",
+                    "description": "Network send rate for tailscale0"
+                  },
+                  {
+                    "id": "net_bytes_recv_docker0",
+                    "type": "INT",
+                    "description": "Network bytes received for docker0"
+                  },
+                  { "id": "net_bytes_sent_docker0", "type": "INT", "description": "Network bytes sent for docker0" },
+                  { "id": "net_recv_rate_docker0", "type": "FLOAT", "description": "Network receive rate for docker0" },
+                  { "id": "net_send_rate_docker0", "type": "FLOAT", "description": "Network send rate for docker0" },
+                  { "id": "acpitz_unknown", "type": "FLOAT", "description": "ACPI thermal zone temperature" },
+                  { "id": "nvme_Composite", "type": "FLOAT", "description": "NVMe composite temperature" },
+                  { "id": "coretemp_Package_id_0", "type": "FLOAT", "description": "CPU package temperature" },
+                  { "id": "coretemp_Core_8", "type": "FLOAT", "description": "CPU Core 8 temperature" },
+                  { "id": "coretemp_Core_12", "type": "FLOAT", "description": "CPU Core 12 temperature" },
+                  { "id": "coretemp_Core_16", "type": "FLOAT", "description": "CPU Core 16 temperature" },
+                  { "id": "coretemp_Core_0", "type": "FLOAT", "description": "CPU Core 0 temperature" },
+                  { "id": "coretemp_Core_20", "type": "FLOAT", "description": "CPU Core 20 temperature" },
+                  { "id": "coretemp_Core_24", "type": "FLOAT", "description": "CPU Core 24 temperature" },
+                  { "id": "coretemp_Core_28", "type": "FLOAT", "description": "CPU Core 28 temperature" },
+                  { "id": "coretemp_Core_32", "type": "FLOAT", "description": "CPU Core 32 temperature" },
+                  { "id": "coretemp_Core_33", "type": "FLOAT", "description": "CPU Core 33 temperature" },
+                  { "id": "coretemp_Core_34", "type": "FLOAT", "description": "CPU Core 34 temperature" },
+                  { "id": "coretemp_Core_35", "type": "FLOAT", "description": "CPU Core 35 temperature" },
+                  { "id": "coretemp_Core_36", "type": "FLOAT", "description": "CPU Core 36 temperature" },
+                  { "id": "coretemp_Core_37", "type": "FLOAT", "description": "CPU Core 37 temperature" },
+                  { "id": "coretemp_Core_38", "type": "FLOAT", "description": "CPU Core 38 temperature" },
+                  { "id": "coretemp_Core_39", "type": "FLOAT", "description": "CPU Core 39 temperature" },
+                  { "id": "coretemp_Core_4", "type": "FLOAT", "description": "CPU Core 4 temperature" },
+                  { "id": "iwlwifi_1_unknown", "type": "FLOAT", "description": "Intel WiFi temperature" }
+                ],
+                "tags": [{ "id": "name", "description": "System name", "values": ["my-host"] }]
+              }
+            ]
+          },
+          {
+            "id": "docker.health",
+            "name": "docker.health",
+            "publicKey": "",
+            "sensors": [
+              {
+                "id": "docker.health",
+                "description": "Docker container health status",
+                "fields": [
+                  { "id": "odyssey-mission-mongo-db", "type": "STRING", "description": "Container status" },
+                  { "id": "odyssey-mission", "type": "STRING", "description": "Container status" },
+                  { "id": "odyssey-mission-influx-db", "type": "STRING", "description": "Container status" },
+                  { "id": "odyssey-track-interface", "type": "STRING", "description": "Container status" },
+                  { "id": "odyssey-atlas", "type": "STRING", "description": "Container status" },
+                  { "id": "data-logging-system", "type": "STRING", "description": "Container status" },
+                  { "id": "hm-area-search-behavior", "type": "STRING", "description": "Container status" },
+                  { "id": "odyssey-usv-sim", "type": "STRING", "description": "Container status" },
+                  { "id": "odyssey-dds-tui", "type": "STRING", "description": "Container status" },
+                  { "id": "odyssey-ari", "type": "STRING", "description": "Container status" },
+                  { "id": "odyssey-station-keep", "type": "STRING", "description": "Container status" },
+                  { "id": "odyssey-mission-interface", "type": "STRING", "description": "Container status" },
+                  { "id": "odyssey-can-logger", "type": "STRING", "description": "Container status" },
+                  { "id": "odyssey-mission-execution-engine", "type": "STRING", "description": "Container status" },
+                  { "id": "odyssey-loiter-drift", "type": "STRING", "description": "Container status" },
+                  { "id": "map-server", "type": "STRING", "description": "Container status" },
+                  { "id": "odyssey-mobility-services", "type": "STRING", "description": "Container status" },
+                  { "id": "odyssey-mission-commander", "type": "STRING", "description": "Container status" },
+                  { "id": "data-playback-system", "type": "STRING", "description": "Container status" },
+                  { "id": "odyssey-engineering-toolbox", "type": "STRING", "description": "Container status" },
+                  { "id": "hii-image-relay-server", "type": "STRING", "description": "Container status" },
+                  { "id": "hii-image-server", "type": "STRING", "description": "Container status" },
+                  { "id": "hii-flir-interface", "type": "STRING", "description": "Container status" },
+                  { "id": "compose-influx-publisher-1", "type": "STRING", "description": "Container status" },
+                  { "id": "compose-odyssey-server-1", "type": "STRING", "description": "Container status" },
+                  { "id": "compose-system-health-monitor-1", "type": "STRING", "description": "Container status" },
+                  { "id": "compose-health-check-worker-1", "type": "STRING", "description": "Container status" },
+                  { "id": "compose-health-check-worker-2", "type": "STRING", "description": "Container status" },
+                  { "id": "compose-redis-1", "type": "STRING", "description": "Container status" },
+                  { "id": "compose-influxdb-1", "type": "STRING", "description": "Container status" }
+                ],
+                "tags": [{ "id": "module_name", "description": "Module name", "values": ["docker.health"] }]
+              }
+            ]
+          }
+        ],
+        "healthChecks": [
+          {
+            "id": "cpu_percent",
+            "type": "BOOL",
+            "prettyName": "CPU Usage",
+            "prettyDesc": "CPU usage is healthy when below 90%",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "cpu_stats",
+                "fieldId": "cpu_percent",
+                "rule": "LessThan",
+                "criteria": 90,
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "load_average_1m",
+            "type": "BOOL",
+            "prettyName": "Load Average (1m)",
+            "prettyDesc": "1-minute load average is healthy when below 100%",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "cpu_stats",
+                "fieldId": "load_average_percent_1m",
+                "rule": "LessThan",
+                "criteria": 100,
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "load_average_5m",
+            "type": "BOOL",
+            "prettyName": "Load Average (5m)",
+            "prettyDesc": "5-minute load average is healthy when below 100%",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "cpu_stats",
+                "fieldId": "load_average_percent_5m",
+                "rule": "LessThan",
+                "criteria": 100,
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "load_average_15m",
+            "type": "BOOL",
+            "prettyName": "Load Average (15m)",
+            "prettyDesc": "15-minute load average is healthy when below 100%",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "cpu_stats",
+                "fieldId": "load_average_percent_15m",
+                "rule": "LessThan",
+                "criteria": 100,
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "memory_usage",
+            "type": "BOOL",
+            "prettyName": "Memory Usage",
+            "prettyDesc": "Memory usage is healthy when below 90%",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "cpu_stats",
+                "fieldId": "percent_memory_used",
+                "rule": "LessThan",
+                "criteria": 90,
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "disk_root",
+            "type": "BOOL",
+            "prettyName": "Disk Usage (/)",
+            "prettyDesc": "Root disk usage is healthy when below 90%",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "cpu_stats",
+                "fieldId": "disk_space_percent_used_/",
+                "rule": "LessThan",
+                "criteria": 90,
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "disk_boot_efi",
+            "type": "BOOL",
+            "prettyName": "Disk Usage (/boot/efi)",
+            "prettyDesc": "Boot EFI disk usage is healthy when below 90%",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "cpu_stats",
+                "fieldId": "disk_space_percent_used_/boot/efi",
+                "rule": "LessThan",
+                "criteria": 90,
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "cpu_package_temp",
+            "type": "BOOL",
+            "prettyName": "CPU Package Temperature",
+            "prettyDesc": "CPU package temperature is healthy when below 85°C",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "cpu_stats",
+                "fieldId": "coretemp_Package_id_0",
+                "rule": "LessThan",
+                "criteria": 85,
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "nvme_temp",
+            "type": "BOOL",
+            "prettyName": "NVMe Temperature",
+            "prettyDesc": "NVMe drive temperature is healthy when below 70°C",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "cpu_stats",
+                "fieldId": "nvme_Composite",
+                "rule": "LessThan",
+                "criteria": 70,
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "acpi_temp",
+            "type": "BOOL",
+            "prettyName": "ACPI Temperature",
+            "prettyDesc": "ACPI thermal zone temperature is healthy when below 60°C",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "cpu_stats",
+                "fieldId": "acpitz_unknown",
+                "rule": "LessThan",
+                "criteria": 60,
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "wifi_temp",
+            "type": "BOOL",
+            "prettyName": "WiFi Temperature",
+            "prettyDesc": "Intel WiFi temperature is healthy when below 70°C",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "cpu_stats",
+                "fieldId": "iwlwifi_1_unknown",
+                "rule": "LessThan",
+                "criteria": 70,
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "docker_odyssey-mission-mongo-db",
+            "type": "BOOL",
+            "prettyName": "odyssey-mission-mongo-db",
+            "prettyDesc": "Container is healthy when running",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "docker.health",
+                "fieldId": "odyssey-mission-mongo-db",
+                "rule": "EqualTo",
+                "criteria": "running",
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "docker_odyssey-mission",
+            "type": "BOOL",
+            "prettyName": "odyssey-mission",
+            "prettyDesc": "Container is healthy when running",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "docker.health",
+                "fieldId": "odyssey-mission",
+                "rule": "EqualTo",
+                "criteria": "running",
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "docker_odyssey-mission-influx-db",
+            "type": "BOOL",
+            "prettyName": "odyssey-mission-influx-db",
+            "prettyDesc": "Container is healthy when running",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "docker.health",
+                "fieldId": "odyssey-mission-influx-db",
+                "rule": "EqualTo",
+                "criteria": "running",
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "docker_odyssey-track-interface",
+            "type": "BOOL",
+            "prettyName": "odyssey-track-interface",
+            "prettyDesc": "Container is healthy when running",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "docker.health",
+                "fieldId": "odyssey-track-interface",
+                "rule": "EqualTo",
+                "criteria": "running",
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "docker_odyssey-atlas",
+            "type": "BOOL",
+            "prettyName": "odyssey-atlas",
+            "prettyDesc": "Container is healthy when running",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "docker.health",
+                "fieldId": "odyssey-atlas",
+                "rule": "EqualTo",
+                "criteria": "running",
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "docker_data-logging-system",
+            "type": "BOOL",
+            "prettyName": "data-logging-system",
+            "prettyDesc": "Container is healthy when running",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "docker.health",
+                "fieldId": "data-logging-system",
+                "rule": "EqualTo",
+                "criteria": "running",
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "docker_hm-area-search-behavior",
+            "type": "BOOL",
+            "prettyName": "hm-area-search-behavior",
+            "prettyDesc": "Container is healthy when running",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "docker.health",
+                "fieldId": "hm-area-search-behavior",
+                "rule": "EqualTo",
+                "criteria": "running",
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "docker_odyssey-usv-sim",
+            "type": "BOOL",
+            "prettyName": "odyssey-usv-sim",
+            "prettyDesc": "Container is healthy when running",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "docker.health",
+                "fieldId": "odyssey-usv-sim",
+                "rule": "EqualTo",
+                "criteria": "running",
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "docker_odyssey-dds-tui",
+            "type": "BOOL",
+            "prettyName": "odyssey-dds-tui",
+            "prettyDesc": "Container is healthy when running",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "docker.health",
+                "fieldId": "odyssey-dds-tui",
+                "rule": "EqualTo",
+                "criteria": "running",
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "docker_odyssey-ari",
+            "type": "BOOL",
+            "prettyName": "odyssey-ari",
+            "prettyDesc": "Container is healthy when running",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "docker.health",
+                "fieldId": "odyssey-ari",
+                "rule": "EqualTo",
+                "criteria": "running",
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "docker_odyssey-station-keep",
+            "type": "BOOL",
+            "prettyName": "odyssey-station-keep",
+            "prettyDesc": "Container is healthy when running",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "docker.health",
+                "fieldId": "odyssey-station-keep",
+                "rule": "EqualTo",
+                "criteria": "running",
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "docker_odyssey-mission-interface",
+            "type": "BOOL",
+            "prettyName": "odyssey-mission-interface",
+            "prettyDesc": "Container is healthy when running",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "docker.health",
+                "fieldId": "odyssey-mission-interface",
+                "rule": "EqualTo",
+                "criteria": "running",
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "docker_odyssey-can-logger",
+            "type": "BOOL",
+            "prettyName": "odyssey-can-logger",
+            "prettyDesc": "Container is healthy when running",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "docker.health",
+                "fieldId": "odyssey-can-logger",
+                "rule": "EqualTo",
+                "criteria": "running",
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "docker_odyssey-mission-execution-engine",
+            "type": "BOOL",
+            "prettyName": "odyssey-mission-execution-engine",
+            "prettyDesc": "Container is healthy when running",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "docker.health",
+                "fieldId": "odyssey-mission-execution-engine",
+                "rule": "EqualTo",
+                "criteria": "running",
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "docker_odyssey-loiter-drift",
+            "type": "BOOL",
+            "prettyName": "odyssey-loiter-drift",
+            "prettyDesc": "Container is healthy when running",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "docker.health",
+                "fieldId": "odyssey-loiter-drift",
+                "rule": "EqualTo",
+                "criteria": "running",
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "docker_map-server",
+            "type": "BOOL",
+            "prettyName": "map-server",
+            "prettyDesc": "Container is healthy when running",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "docker.health",
+                "fieldId": "map-server",
+                "rule": "EqualTo",
+                "criteria": "running",
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "docker_odyssey-mobility-services",
+            "type": "BOOL",
+            "prettyName": "odyssey-mobility-services",
+            "prettyDesc": "Container is healthy when running",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "docker.health",
+                "fieldId": "odyssey-mobility-services",
+                "rule": "EqualTo",
+                "criteria": "running",
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "docker_odyssey-mission-commander",
+            "type": "BOOL",
+            "prettyName": "odyssey-mission-commander",
+            "prettyDesc": "Container is healthy when running",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "docker.health",
+                "fieldId": "odyssey-mission-commander",
+                "rule": "EqualTo",
+                "criteria": "running",
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "docker_data-playback-system",
+            "type": "BOOL",
+            "prettyName": "data-playback-system",
+            "prettyDesc": "Container is healthy when running",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "docker.health",
+                "fieldId": "data-playback-system",
+                "rule": "EqualTo",
+                "criteria": "running",
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "docker_odyssey-engineering-toolbox",
+            "type": "BOOL",
+            "prettyName": "odyssey-engineering-toolbox",
+            "prettyDesc": "Container is healthy when running",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "docker.health",
+                "fieldId": "odyssey-engineering-toolbox",
+                "rule": "EqualTo",
+                "criteria": "running",
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "docker_hii-image-relay-server",
+            "type": "BOOL",
+            "prettyName": "hii-image-relay-server",
+            "prettyDesc": "Container is healthy when running",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "docker.health",
+                "fieldId": "hii-image-relay-server",
+                "rule": "EqualTo",
+                "criteria": "running",
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "docker_hii-image-server",
+            "type": "BOOL",
+            "prettyName": "hii-image-server",
+            "prettyDesc": "Container is healthy when running",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "docker.health",
+                "fieldId": "hii-image-server",
+                "rule": "EqualTo",
+                "criteria": "running",
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "docker_hii-flir-interface",
+            "type": "BOOL",
+            "prettyName": "hii-flir-interface",
+            "prettyDesc": "Container is healthy when running",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "docker.health",
+                "fieldId": "hii-flir-interface",
+                "rule": "EqualTo",
+                "criteria": "running",
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "docker_compose-influx-publisher-1",
+            "type": "BOOL",
+            "prettyName": "compose-influx-publisher-1",
+            "prettyDesc": "Container is healthy when running",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "docker.health",
+                "fieldId": "compose-influx-publisher-1",
+                "rule": "EqualTo",
+                "criteria": "running",
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "docker_compose-odyssey-server-1",
+            "type": "BOOL",
+            "prettyName": "compose-odyssey-server-1",
+            "prettyDesc": "Container is healthy when running",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "docker.health",
+                "fieldId": "compose-odyssey-server-1",
+                "rule": "EqualTo",
+                "criteria": "running",
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "docker_compose-system-health-monitor-1",
+            "type": "BOOL",
+            "prettyName": "compose-system-health-monitor-1",
+            "prettyDesc": "Container is healthy when running",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "docker.health",
+                "fieldId": "compose-system-health-monitor-1",
+                "rule": "EqualTo",
+                "criteria": "running",
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "docker_compose-health-check-worker-1",
+            "type": "BOOL",
+            "prettyName": "compose-health-check-worker-1",
+            "prettyDesc": "Container is healthy when running",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "docker.health",
+                "fieldId": "compose-health-check-worker-1",
+                "rule": "EqualTo",
+                "criteria": "running",
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "docker_compose-health-check-worker-2",
+            "type": "BOOL",
+            "prettyName": "compose-health-check-worker-2",
+            "prettyDesc": "Container is healthy when running",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "docker.health",
+                "fieldId": "compose-health-check-worker-2",
+                "rule": "EqualTo",
+                "criteria": "running",
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "docker_compose-redis-1",
+            "type": "BOOL",
+            "prettyName": "compose-redis-1",
+            "prettyDesc": "Container is healthy when running",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "docker.health",
+                "fieldId": "compose-redis-1",
+                "rule": "EqualTo",
+                "criteria": "running",
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          },
+          {
+            "id": "docker_compose-influxdb-1",
+            "type": "BOOL",
+            "prettyName": "compose-influxdb-1",
+            "prettyDesc": "Container is healthy when running",
+            "defaultValue": false,
+            "scoringMethod": "RULE_BASED",
+            "scoringCriteria": [
+              {
+                "sensorId": "docker.health",
+                "fieldId": "compose-influxdb-1",
+                "rule": "EqualTo",
+                "criteria": "running",
+                "healthValue": true
+              }
+            ],
+            "lastModified": "2026-03-19T06:07:00.000Z"
+          }
+        ],
+        "healthCheckGroups": [
+          {
+            "id": "cpu_memory",
+            "name": "CPU & Memory",
+            "childIds": [],
+            "healthCheckIds": ["cpu_percent", "load_average_1m", "load_average_5m", "load_average_15m", "memory_usage"],
+            "created_at": "2026-03-19T05:54:00.000Z",
+            "updated_at": "2026-03-19T06:07:00.000Z",
+            "isVirtual": false
+          },
+          {
+            "id": "disk",
+            "name": "Disk",
+            "childIds": [],
+            "healthCheckIds": ["disk_root", "disk_boot_efi"],
+            "created_at": "2026-03-19T05:54:00.000Z",
+            "updated_at": "2026-03-19T06:07:00.000Z",
+            "isVirtual": false
+          },
+          {
+            "id": "temperature",
+            "name": "Temperature",
+            "childIds": [],
+            "healthCheckIds": ["cpu_package_temp", "nvme_temp", "acpi_temp", "wifi_temp"],
+            "created_at": "2026-03-19T05:54:00.000Z",
+            "updated_at": "2026-03-19T06:07:00.000Z",
+            "isVirtual": false
+          },
+          {
+            "id": "docker_containers",
+            "name": "Docker Containers",
+            "childIds": [],
+            "healthCheckIds": [
+              "docker_odyssey-mission-mongo-db",
+              "docker_odyssey-mission",
+              "docker_odyssey-mission-influx-db",
+              "docker_odyssey-track-interface",
+              "docker_odyssey-atlas",
+              "docker_data-logging-system",
+              "docker_hm-area-search-behavior",
+              "docker_odyssey-usv-sim",
+              "docker_odyssey-dds-tui",
+              "docker_odyssey-ari",
+              "docker_odyssey-station-keep",
+              "docker_odyssey-mission-interface",
+              "docker_odyssey-can-logger",
+              "docker_odyssey-mission-execution-engine",
+              "docker_odyssey-loiter-drift",
+              "docker_map-server",
+              "docker_odyssey-mobility-services",
+              "docker_odyssey-mission-commander",
+              "docker_data-playback-system",
+              "docker_odyssey-engineering-toolbox",
+              "docker_hii-image-relay-server",
+              "docker_hii-image-server",
+              "docker_hii-flir-interface",
+              "docker_compose-influx-publisher-1",
+              "docker_compose-odyssey-server-1",
+              "docker_compose-system-health-monitor-1",
+              "docker_compose-health-check-worker-1",
+              "docker_compose-health-check-worker-2",
+              "docker_compose-redis-1",
+              "docker_compose-influxdb-1"
+            ],
+            "created_at": "2026-03-19T06:07:00.000Z",
+            "updated_at": "2026-03-19T06:07:00.000Z",
+            "isVirtual": false
+          }
+        ]
+      }
+    ],
+    "dashboards": [
+      {
+        "id": "dashboard_system_health",
+        "name": "System Health",
+        "description": "CPU, Memory, Disk, and Temperature monitoring",
+        "healthCheckIds": [
+          { "serverId": "odyssey_server", "healthCheckId": "cpu_percent" },
+          { "serverId": "odyssey_server", "healthCheckId": "load_average_1m" },
+          { "serverId": "odyssey_server", "healthCheckId": "load_average_5m" },
+          { "serverId": "odyssey_server", "healthCheckId": "load_average_15m" },
+          { "serverId": "odyssey_server", "healthCheckId": "memory_usage" },
+          { "serverId": "odyssey_server", "healthCheckId": "disk_root" },
+          { "serverId": "odyssey_server", "healthCheckId": "disk_boot_efi" },
+          { "serverId": "odyssey_server", "healthCheckId": "cpu_package_temp" },
+          { "serverId": "odyssey_server", "healthCheckId": "nvme_temp" },
+          { "serverId": "odyssey_server", "healthCheckId": "acpi_temp" },
+          { "serverId": "odyssey_server", "healthCheckId": "wifi_temp" }
+        ]
+      },
+      {
+        "id": "dashboard_docker_containers",
+        "name": "Docker Containers",
+        "description": "Docker container status monitoring",
+        "healthCheckIds": [
+          { "serverId": "odyssey_server", "healthCheckId": "docker_odyssey-mission-mongo-db" },
+          { "serverId": "odyssey_server", "healthCheckId": "docker_odyssey-mission" },
+          { "serverId": "odyssey_server", "healthCheckId": "docker_odyssey-mission-influx-db" },
+          { "serverId": "odyssey_server", "healthCheckId": "docker_odyssey-track-interface" },
+          { "serverId": "odyssey_server", "healthCheckId": "docker_odyssey-atlas" },
+          { "serverId": "odyssey_server", "healthCheckId": "docker_data-logging-system" },
+          { "serverId": "odyssey_server", "healthCheckId": "docker_hm-area-search-behavior" },
+          { "serverId": "odyssey_server", "healthCheckId": "docker_odyssey-usv-sim" },
+          { "serverId": "odyssey_server", "healthCheckId": "docker_odyssey-dds-tui" },
+          { "serverId": "odyssey_server", "healthCheckId": "docker_odyssey-ari" },
+          { "serverId": "odyssey_server", "healthCheckId": "docker_odyssey-station-keep" },
+          { "serverId": "odyssey_server", "healthCheckId": "docker_odyssey-mission-interface" },
+          { "serverId": "odyssey_server", "healthCheckId": "docker_odyssey-can-logger" },
+          { "serverId": "odyssey_server", "healthCheckId": "docker_odyssey-mission-execution-engine" },
+          { "serverId": "odyssey_server", "healthCheckId": "docker_odyssey-loiter-drift" },
+          { "serverId": "odyssey_server", "healthCheckId": "docker_map-server" },
+          { "serverId": "odyssey_server", "healthCheckId": "docker_odyssey-mobility-services" },
+          { "serverId": "odyssey_server", "healthCheckId": "docker_odyssey-mission-commander" },
+          { "serverId": "odyssey_server", "healthCheckId": "docker_data-playback-system" },
+          { "serverId": "odyssey_server", "healthCheckId": "docker_odyssey-engineering-toolbox" },
+          { "serverId": "odyssey_server", "healthCheckId": "docker_hii-image-relay-server" },
+          { "serverId": "odyssey_server", "healthCheckId": "docker_hii-image-server" },
+          { "serverId": "odyssey_server", "healthCheckId": "docker_hii-flir-interface" },
+          { "serverId": "odyssey_server", "healthCheckId": "docker_compose-influx-publisher-1" },
+          { "serverId": "odyssey_server", "healthCheckId": "docker_compose-odyssey-server-1" },
+          { "serverId": "odyssey_server", "healthCheckId": "docker_compose-system-health-monitor-1" },
+          { "serverId": "odyssey_server", "healthCheckId": "docker_compose-health-check-worker-1" },
+          { "serverId": "odyssey_server", "healthCheckId": "docker_compose-health-check-worker-2" },
+          { "serverId": "odyssey_server", "healthCheckId": "docker_compose-redis-1" },
+          { "serverId": "odyssey_server", "healthCheckId": "docker_compose-influxdb-1" }
+        ]
+      }
+    ],
+    "description": "Sample mission with comprehensive system monitoring and Docker container health checks",
+    "created_at": "2026-03-18T12:54:21.328Z",
+    "updated_at": "2026-03-19T06:07:00.000Z"
+  }
+}

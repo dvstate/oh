@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Health Check Inspector — Odyssey Health Server</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @keyframes pulse-dot {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.4;
+        }
+      }
+      .pulse-dot {
+        animation: pulse-dot 2s ease-in-out infinite;
+      }
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f5f9;
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #94a3b8;
+      }
+      .expand-row {
+        cursor: pointer;
+      }
+      .expand-row:hover {
+        background: #f8fafc;
+      }
+      .detail-panel {
+        display: none;
+      }
+      .detail-panel.open {
+        display: table-row;
+      }
+    </style>
+  </head>
+  <body class="h-full bg-gray-50 text-gray-900">
+    <div class="min-h-full flex flex-col">
+      <!-- Header -->
+      <header class="bg-white border-b border-gray-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex items-center justify-between h-14">
+            <div class="flex items-center space-x-3">
+              <a
+                href="/"
+                class="flex items-center space-x-3 hover:opacity-80 transition-opacity"
+              >
+                <div
+                  class="w-9 h-9 bg-blue-600 rounded-lg flex items-center justify-center"
+                >
+                  <svg
+                    class="w-5 h-5 text-white"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <h1 class="text-lg font-bold text-gray-900 leading-tight">
+                    Health Check Inspector
+                  </h1>
+                  <p class="text-xs text-gray-500 leading-tight">
+                    Odyssey Health Server
+                  </p>
+                </div>
+              </a>
+            </div>
+
+            <div class="flex items-center space-x-4">
+              <!-- Auto-refresh toggle -->
+              <label
+                class="flex items-center space-x-2 text-xs text-gray-500 cursor-pointer select-none"
+              >
+                <input
+                  type="checkbox"
+                  id="auto-refresh"
+                  checked
+                  class="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                />
+                <span>Auto-refresh</span>
+              </label>
+
+              <!-- Refresh indicator -->
+              <div class="flex items-center space-x-1 text-xs text-gray-400">
+                <svg
+                  id="refresh-spinner"
+                  class="w-3.5 h-3.5 hidden animate-spin"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <circle
+                    class="opacity-25"
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    stroke-width="4"
+                  ></circle>
+                  <path
+                    class="opacity-75"
+                    fill="currentColor"
+                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+                  ></path>
+                </svg>
+                <span id="last-refresh">—</span>
+              </div>
+
+              <!-- Back link -->
+              <a
+                href="/"
+                class="text-sm text-gray-500 hover:text-blue-600 transition-colors"
+                >← Dashboard</a
+              >
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5">
+        <!-- Summary bar -->
+        <div
+          id="summary-bar"
+          class="bg-white rounded-lg shadow-sm border border-gray-200 p-4 mb-4"
+        >
+          <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-6">
+              <div>
+                <p class="text-xs text-gray-500 uppercase tracking-wider">
+                  Active Missions
+                </p>
+                <p id="stat-missions" class="text-2xl font-bold text-gray-900">
+                  —
+                </p>
+              </div>
+              <div>
+                <p class="text-xs text-gray-500 uppercase tracking-wider">
+                  Health Checks
+                </p>
+                <p id="stat-total-hc" class="text-2xl font-bold text-gray-900">
+                  —
+                </p>
+              </div>
+              <div>
+                <p class="text-xs text-gray-500 uppercase tracking-wider">
+                  Scored
+                </p>
+                <p id="stat-scored" class="text-2xl font-bold text-green-600">
+                  —
+                </p>
+              </div>
+              <div>
+                <p class="text-xs text-gray-500 uppercase tracking-wider">
+                  Not Scored
+                </p>
+                <p
+                  id="stat-not-scored"
+                  class="text-2xl font-bold text-gray-400"
+                >
+                  —
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center space-x-3">
+              <!-- Status filter -->
+              <select
+                id="status-filter"
+                class="text-xs border border-gray-300 rounded-md px-2 py-1 text-gray-600 focus:ring-blue-500 focus:border-blue-500"
+              >
+                <option value="all">All Statuses</option>
+                <option value="NOT_SCORED">Not Scored</option>
+                <option value="HEALTHY">Healthy</option>
+                <option value="DEGRADED">Degraded</option>
+                <option value="WARNING">Warning</option>
+                <option value="CRITICAL">Critical</option>
+                <option value="UNKNOWN">Unknown</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Missions container -->
+        <div id="missions-container">
+          <p class="text-sm text-gray-400 text-center py-12">
+            Loading health check data…
+          </p>
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="bg-white border-t border-gray-200 py-2">
+        <div
+          class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between text-xs text-gray-400"
+        >
+          <span>Health Check Inspector</span>
+          <div class="flex items-center space-x-3">
+            <a href="/" class="hover:text-blue-500">Dashboard</a>
+            <a href="/dashboard/queue" class="hover:text-blue-500">Queue</a>
+            <a href="/dashboard/logs" class="hover:text-blue-500">Logs</a>
+            <a href="/docs" target="_blank" class="hover:text-blue-500"
+              >API Docs</a
+            >
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="/dashboard/static/health-checks.js"></script>
+  </body>
+</html>

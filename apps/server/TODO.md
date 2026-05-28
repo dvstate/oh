@@ -1,0 +1,4 @@
+- Add optional ADMIN_USERNAME, ADMIN_PASSWORD env to allow local login for server admin.
+  - Local admin page should be limited to configuring trusted publishers and managers.
+  - Any other server config can be done through Manager using authenticated users.
+- Make sure influx_data and redis_data are created locally and persist data.

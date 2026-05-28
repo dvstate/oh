@@ -1,0 +1,60 @@
+# ===========================================
+# Docker Build Context Ignore File
+# ===========================================
+# Reduces build context size and prevents
+# unnecessary files from being sent to Docker
+
+# ----- Dependencies (rebuilt inside Docker) -----
+node_modules/
+**/node_modules/
+
+# ----- Build artifacts (rebuilt inside Docker) -----
+dist/
+**/dist/
+*.tsbuildinfo
+
+# ----- Version control -----
+.git/
+.gitignore
+
+# ----- Development environment -----
+.devcontainer/
+.memory-bank/
+.NO-COMMIT/
+.task/
+.clinerules/
+.vscode/
+
+# ----- OS artifacts -----
+*.DS_Store
+.DS_Store
+Thumbs.db
+
+# ----- Keys and secrets -----
+keys/
+services/backend/keys/
+.env*
+!services/backend/.env.development
+!services/backend/.env.testing
+
+# ----- Tests -----
+tests/
+**/tests/
+coverage/
+**/coverage/
+
+# ----- Documentation -----
+docs/
+*.md
+
+# ----- Logs -----
+*.log
+logs/
+
+# ----- PID files -----
+.backend.pid
+.frontend.pid
+
+# ----- Config files not needed in Docker -----
+.prettierrc
+TODO.md

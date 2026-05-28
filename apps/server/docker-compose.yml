@@ -1,0 +1,141 @@
+# Base Docker Compose configuration for Odyssey Health System
+# This file contains common services and settings shared between environments
+#
+# Usage:
+#   Development: docker-compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+#   Production:  docker-compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+
+services:
+  # Redis - Message queue and caching layer
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  # InfluxDB - Time-series database for sensor data
+  influxdb:
+    image: influxdb:2.7
+    ports:
+      - "8087:8087"
+    environment:
+      - DOCKER_INFLUXDB_INIT_MODE=setup
+      - DOCKER_INFLUXDB_INIT_USERNAME=admin
+      - DOCKER_INFLUXDB_INIT_PASSWORD=password123
+      - DOCKER_INFLUXDB_INIT_ORG=odyssey
+      - DOCKER_INFLUXDB_INIT_BUCKET=sensor_data
+      - DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=odyssey-token-123456789
+      - INFLUXD_HTTP_BIND_ADDRESS=:8087
+    volumes:
+      - influxdb_data:/var/lib/influxdb2
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8087/ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  # Odyssey Server - Main API server for sensor data ingestion
+  odyssey-server:
+    build:
+      context: .
+      dockerfile: ./services/odyssey-server/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - LOG_LEVEL=INFO
+      - BCRYPT_ROUNDS=12
+      - ADMIN_BOOTSTRAP_TOKEN=ODYSSEY
+      - BOOTSTRAP_TIMEOUT_HOURS=24
+      - MANAGER_CONFIG_FILE=config/managers.json
+      - PUBLISHER_CONFIG_FILE=config/publishers.json
+      # InfluxDB Configuration for Data Management API
+      - INFLUXDB_URL=http://influxdb:8087
+      - INFLUXDB_TOKEN=odyssey-token-123456789
+      - INFLUXDB_ORG=odyssey
+      - INFLUXDB_BUCKET=sensor_data
+      # Archive Configuration
+      - ARCHIVE_PATH=/archives
+    volumes:
+      - archives_data:/archives
+    depends_on:
+      redis:
+        condition: service_healthy
+      influxdb:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/system/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  # Health Check Worker - Processes sensor data for health checks
+  health-check-worker:
+    build:
+      context: .
+      dockerfile: ./services/health-check-worker/Dockerfile
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - LOG_LEVEL=INFO
+    depends_on:
+      redis:
+        condition: service_healthy
+    deploy:
+      replicas: 2
+
+  # Influx Publisher - Publishes sensor data to InfluxDB
+  influx-publisher:
+    build:
+      context: .
+      dockerfile: ./services/influx-publisher/Dockerfile
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - ODYSSEY_SERVER_URL=ws://odyssey-server:8000/stream
+      - INFLUXDB_URL=http://influxdb:8087
+      - INFLUXDB_TOKEN=odyssey-token-123456789
+      - INFLUXDB_ORG=odyssey
+      - INFLUXDB_BUCKET=sensor_data
+      - LOG_LEVEL=INFO
+    depends_on:
+      odyssey-server:
+        condition: service_healthy
+      influxdb:
+        condition: service_healthy
+
+  # System Health Monitor - Monitors system component health
+  system-health-monitor:
+    build:
+      context: .
+      dockerfile: ./services/system-health-monitor/Dockerfile
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - HEALTH_CHECK_INTERVAL=30
+      - LOG_LEVEL=INFO
+      - ODYSSEY_SERVER_URL=http://odyssey-server:8000
+      - INFLUXDB_URL=http://influxdb:8087
+    depends_on:
+      redis:
+        condition: service_healthy
+
+# Named volumes for data persistence
+volumes:
+  redis_data:
+    driver: local
+  influxdb_data:
+    driver: local
+  odyssey_config:
+    driver: local
+  archives_data:
+    driver: local
+
+# Default network configuration
+networks:
+  default:
+    name: odyssey-health-network

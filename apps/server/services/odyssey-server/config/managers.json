@@ -1,0 +1,10 @@
+[
+  {
+    "id": "manager_david",
+    "name": "Manager",
+    "description": "Bootstrapped on 4/29/2026, 12:12:16 AM",
+    "publicKey": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwPoTJqWtT2sdPicih8x0\nQPRePGsjdihohAyxB0YemHEt0E/smxf4gq6bQsolKqRnWQkLKVRTGE75EbjFzCA7\nGJHMVtsF6i2uoCeEPLd9oGtRR/XA0jelB/BQ1Ez+9/8l2yy/rD9b9Ag/dD7ffFOM\n2PKUTP5NHIvL/T+l0Ueky9uhaqfrZoN+6FwgcjkRbAVZznHa8zuuigNMwBjKOTYu\n4UpVJvb5Rrz/REahY+tVZe3f+kXNIfLuhNh2stvxG66wQoKtHg3I3hU+h6TooRe3\neOYaVA6cXQpXhNBLh1SQPjkw/3aFyRp7PtoXRtO/CrAA1c+rhOYo1UxoDAPdgaTq\nNwIDAQAB\n-----END PUBLIC KEY-----",
+    "createdAt": "2026-04-29 04:12:16.930607",
+    "updatedAt": "2026-04-29 04:12:16.930607"
+  }
+]

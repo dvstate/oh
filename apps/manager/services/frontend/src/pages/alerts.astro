@@ -1,0 +1,11 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import AuthenticationRequired from "../components/auth/AuthenticationRequired.tsx";
+import AlertsPage from "../components/alerts/AlertsPage.tsx";
+---
+
+<BaseLayout title="Alerts - Odyssey Health Monitor">
+  <AuthenticationRequired client:only="react">
+    <AlertsPage client:only="react" />
+  </AuthenticationRequired>
+</BaseLayout>
