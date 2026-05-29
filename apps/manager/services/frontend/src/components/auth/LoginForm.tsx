@@ -18,13 +18,7 @@ interface LoginFormProps {
   successMessage?: string | null;
 }
 
-export const LoginForm: React.FC<LoginFormProps> = ({
-  onSubmit,
-  isLoading,
-  error,
-  onShowRegister,
-  successMessage,
-}) => {
+export const LoginForm: React.FC<LoginFormProps> = ({ onSubmit, isLoading, error, onShowRegister, successMessage }) => {
   const {
     register,
     handleSubmit,
@@ -60,28 +54,18 @@ export const LoginForm: React.FC<LoginFormProps> = ({
               />
             </svg>
           </div>
-          <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900 dark:text-white">
-            Sign In
-          </h2>
+          <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900 dark:text-white">Sign In</h2>
           <p className="mt-2 text-center text-sm text-gray-600 dark:text-gray-400">
             Manage your Odyssey Health Network
           </p>
         </div>
 
-        <form
-          className="mt-8 space-y-6"
-          onSubmit={handleSubmit(handleFormSubmit)}
-        >
+        <form className="mt-8 space-y-6" onSubmit={handleSubmit(handleFormSubmit)}>
           {successMessage && (
             <div className="rounded-md bg-green-50 dark:bg-green-900/20 p-4">
               <div className="flex">
                 <div className="flex-shrink-0">
-                  <svg
-                    className="h-5 w-5 text-green-400"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
+                  <svg className="h-5 w-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -91,9 +75,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
                   </svg>
                 </div>
                 <div className="ml-3">
-                  <p className="text-sm text-green-800 dark:text-green-200">
-                    {successMessage}
-                  </p>
+                  <p className="text-sm text-green-800 dark:text-green-200">{successMessage}</p>
                 </div>
               </div>
             </div>
@@ -103,12 +85,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
             <div className="rounded-md bg-red-50 dark:bg-red-900/20 p-4">
               <div className="flex">
                 <div className="flex-shrink-0">
-                  <svg
-                    className="h-5 w-5 text-red-400"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
+                  <svg className="h-5 w-5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -118,9 +95,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
                   </svg>
                 </div>
                 <div className="ml-3">
-                  <p className="text-sm text-red-800 dark:text-red-200">
-                    {error}
-                  </p>
+                  <p className="text-sm text-red-800 dark:text-red-200">{error}</p>
                 </div>
               </div>
             </div>
@@ -140,9 +115,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
                 autoFocus
               />
               {errors.username && (
-                <p className="mt-1 text-sm text-red-600 dark:text-red-400">
-                  {errors.username.message}
-                </p>
+                <p className="mt-1 text-sm text-red-600 dark:text-red-400">{errors.username.message}</p>
               )}
             </div>
 
@@ -158,9 +131,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
                 placeholder="Password"
               />
               {errors.password && (
-                <p className="mt-1 text-sm text-red-600 dark:text-red-400">
-                  {errors.password.message}
-                </p>
+                <p className="mt-1 text-sm text-red-600 dark:text-red-400">{errors.password.message}</p>
               )}
             </div>
           </div>
@@ -173,11 +144,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
             >
               {isLoading ? (
                 <div className="flex items-center">
-                  <svg
-                    className="animate-spin -ml-1 mr-3 h-5 w-5 text-white"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                  >
+                  <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
                     <circle
                       className="opacity-25"
                       cx="12"

@@ -1,7 +1,7 @@
 ---
-import '../styles/global.css';
-import Header from '../components/layout/Header.tsx';
-import Footer from '../components/layout/Footer.tsx';
+import "../styles/global.css";
+import Header from "../components/layout/Header.tsx";
+import Footer from "../components/layout/Footer.tsx";
 
 export interface Props {
   title: string;
@@ -9,16 +9,16 @@ export interface Props {
   keywords?: string;
 }
 
-const { 
-  title, 
-  description = 'Odyssey Health Monitor is a comprehensive dashboard for monitoring the health and status of your Odyssey Health Server instances.',
-  keywords = 'health monitoring, system status, server monitoring, odyssey'
+const {
+  title,
+  description = "Odyssey Health Monitor is a comprehensive dashboard for monitoring the health and status of your Odyssey Health Server instances.",
+  keywords = "health monitoring, system status, server monitoring, odyssey",
 } = Astro.props;
 
-const fullTitle = title === 'Dashboard' ? 'Odyssey Health Monitor' : `${title} | Odyssey Health Monitor`;
+const fullTitle = title === "Dashboard" ? "Odyssey Health Monitor" : `${title} | Odyssey Health Monitor`;
 ---
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" class="h-full">
   <head>
     <meta charset="UTF-8" />
@@ -27,43 +27,46 @@ const fullTitle = title === 'Dashboard' ? 'Odyssey Health Monitor' : `${title} |
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
-    
+
     <!-- Preload fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-    
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
     <!-- Theme initialization script -->
     <script is:inline>
       // Initialize theme before page renders to prevent flash
-      (function() {
-        const savedTheme = localStorage.getItem('odyssey-theme');
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const theme = savedTheme || (prefersDark ? 'dark' : 'light');
-        
-        if (theme === 'dark') {
-          document.documentElement.classList.add('dark');
+      (function () {
+        const savedTheme = localStorage.getItem("odyssey-theme");
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const theme = savedTheme || (prefersDark ? "dark" : "light");
+
+        if (theme === "dark") {
+          document.documentElement.classList.add("dark");
         }
       })();
     </script>
-    
+
     <title>{fullTitle}</title>
   </head>
   <body class="h-full flex flex-col bg-gray-50 dark:bg-gray-900">
     <!-- Header -->
     <Header client:only="react" />
-    
+
     <!-- Main Content -->
     <main class="flex-1 flex flex-col">
       <slot />
     </main>
-    
+
     <!-- Footer -->
     <Footer client:only="react" />
-    
+
     <!-- Mobile menu overlay (will be controlled by navigation state) -->
     <div id="mobile-menu-overlay" class="mobile-menu-overlay hidden"></div>
-    
+
     <!-- Modal root for rendering modals via portals -->
     <div id="modal-root"></div>
   </body>
@@ -74,12 +77,12 @@ const fullTitle = title === 'Dashboard' ? 'Odyssey Health Monitor' : `${title} |
   html {
     transition: color-scheme 0.3s ease;
   }
-  
+
   /* Prevent flash of unstyled content */
   body {
     visibility: visible;
   }
-  
+
   /* Custom scrollbar for the entire page */
   html {
     scrollbar-gutter: stable;

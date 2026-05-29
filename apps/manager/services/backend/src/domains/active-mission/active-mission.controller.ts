@@ -76,7 +76,7 @@ export class ActiveMissionController {
       sendSuccess(
         res,
         activeMission,
-        activeMission ? "Active mission retrieved successfully" : "No active mission found"
+        activeMission ? "Active mission retrieved successfully" : "No active mission found",
       );
     } catch (error) {
       const duration = Date.now() - startTime;

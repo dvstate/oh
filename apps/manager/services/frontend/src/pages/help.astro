@@ -7,19 +7,13 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <div class="space-y-8">
       <!-- Header -->
       <div class="text-center">
-        <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-4">
-          Odyssey Health Help
-        </h1>
-        <p class="text-lg text-gray-600 dark:text-gray-400">
-          Complete guide to configuring and using Odyssey Health
-        </p>
+        <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-4">Odyssey Health Help</h1>
+        <p class="text-lg text-gray-600 dark:text-gray-400">Complete guide to configuring and using Odyssey Health</p>
       </div>
 
       <!-- Table of Contents -->
       <div class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
-        <h2 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">
-          Table of Contents
-        </h2>
+        <h2 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Table of Contents</h2>
         <nav class="space-y-2">
           <a href="#servers" class="block text-blue-600 dark:text-blue-400 hover:underline">
             1. Configuring Odyssey Servers
@@ -40,18 +34,25 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       </div>
 
       <!-- Odyssey Servers Section -->
-      <section id="servers" class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
+      <section
+        id="servers"
+        class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6"
+      >
         <h2 class="text-2xl font-semibold text-gray-900 dark:text-white mb-6 flex items-center">
-          <span class="bg-blue-100 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">1</span>
+          <span
+            class="bg-blue-100 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3"
+            >1</span
+          >
           Configuring Odyssey Servers
         </h2>
-        
+
         <div class="space-y-6">
           <div>
             <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-3">Overview</h3>
             <p class="text-gray-600 dark:text-gray-400 mb-4">
-              Odyssey Servers are the remote health monitoring endpoints that provide health data to this monitoring application. 
-              Each server exposes health information via a web-based API that this application polls for data.
+              Odyssey Servers are the remote health monitoring endpoints that provide health data to this monitoring
+              application. Each server exposes health information via a web-based API that this application polls for
+              data.
             </p>
           </div>
 
@@ -60,10 +61,13 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             <ol class="list-decimal list-inside space-y-2 text-gray-600 dark:text-gray-400">
               <li>Navigate to <strong>Settings → Server Management</strong></li>
               <li>Click the <strong>"Add Server"</strong> button</li>
-              <li>Fill in the required server information:
+              <li>
+                Fill in the required server information:
                 <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
                   <li><strong>Server Name:</strong> A descriptive name for identification</li>
-                  <li><strong>URL:</strong> The complete API endpoint URL (e.g., https://server.example.com/api/health)</li>
+                  <li>
+                    <strong>URL:</strong> The complete API endpoint URL (e.g., https://server.example.com/api/health)
+                  </li>
                   <li><strong>API Key:</strong> Authentication key if required by the server</li>
                   <li><strong>Timeout:</strong> Request timeout in milliseconds (default: 30000)</li>
                 </ul>
@@ -74,9 +78,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
           <div>
             <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-3">Server Requirements</h3>
-            <div class="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-4">
+            <div
+              class="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-4"
+            >
               <p class="text-yellow-800 dark:text-yellow-200">
-                <strong>Important:</strong> Odyssey Servers must expose their health data in JSON format via HTTP/HTTPS endpoints. 
+                <strong>Important:</strong> Odyssey Servers must expose their health data in JSON format via HTTP/HTTPS endpoints.
                 The server should return health metrics that can be evaluated against the configured health checks.
               </p>
             </div>
@@ -85,18 +91,25 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       </section>
 
       <!-- Health Check Groups Section -->
-      <section id="health-groups" class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
+      <section
+        id="health-groups"
+        class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6"
+      >
         <h2 class="text-2xl font-semibold text-gray-900 dark:text-white mb-6 flex items-center">
-          <span class="bg-green-100 dark:bg-green-900/20 text-green-600 dark:text-green-400 rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">2</span>
+          <span
+            class="bg-green-100 dark:bg-green-900/20 text-green-600 dark:text-green-400 rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3"
+            >2</span
+          >
           Managing Health Check Groups
         </h2>
-        
+
         <div class="space-y-6">
           <div>
             <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-3">What are Health Check Groups?</h3>
             <p class="text-gray-600 dark:text-gray-400 mb-4">
-              Health Check Groups are organizational containers that help you categorize and manage related health checks. 
-              Groups make it easier to organize health checks by system component, service type, or any logical grouping that makes sense for your infrastructure.
+              Health Check Groups are organizational containers that help you categorize and manage related health
+              checks. Groups make it easier to organize health checks by system component, service type, or any logical
+              grouping that makes sense for your infrastructure.
             </p>
           </div>
 
@@ -106,7 +119,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               <li>Navigate to <strong>Settings → General</strong></li>
               <li>Scroll down to the <strong>"Health Check Groups"</strong> section</li>
               <li>Click <strong>"Add Group"</strong></li>
-              <li>Enter a descriptive group name (e.g., "Database Services", "Web Servers", "Network Infrastructure")</li>
+              <li>
+                Enter a descriptive group name (e.g., "Database Services", "Web Servers", "Network Infrastructure")
+              </li>
               <li>Press <strong>Enter</strong> or click the save icon to create the group</li>
             </ol>
           </div>
@@ -125,7 +140,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-3">Managing Groups</h3>
             <ul class="list-disc list-inside space-y-2 text-gray-600 dark:text-gray-400">
               <li><strong>Edit:</strong> Click the edit icon next to a group to rename it</li>
-              <li><strong>Delete:</strong> Click the delete icon to remove a group (health checks will be unassigned, not deleted)</li>
+              <li>
+                <strong>Delete:</strong> Click the delete icon to remove a group (health checks will be unassigned, not deleted)
+              </li>
               <li><strong>View Usage:</strong> Each group shows how many health checks are assigned to it</li>
             </ul>
           </div>
@@ -133,18 +150,24 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       </section>
 
       <!-- Health Checks Section -->
-      <section id="health-checks" class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
+      <section
+        id="health-checks"
+        class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6"
+      >
         <h2 class="text-2xl font-semibold text-gray-900 dark:text-white mb-6 flex items-center">
-          <span class="bg-purple-100 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400 rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">3</span>
+          <span
+            class="bg-purple-100 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400 rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3"
+            >3</span
+          >
           Creating Health Checks
         </h2>
-        
+
         <div class="space-y-6">
           <div>
             <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-3">Health Check Overview</h3>
             <p class="text-gray-600 dark:text-gray-400 mb-4">
-              Health Checks define specific metrics or conditions to monitor on your Odyssey Servers. 
-              Each health check evaluates server data and produces a health status based on your configured criteria.
+              Health Checks define specific metrics or conditions to monitor on your Odyssey Servers. Each health check
+              evaluates server data and produces a health status based on your configured criteria.
             </p>
           </div>
 
@@ -153,7 +176,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             <ol class="list-decimal list-inside space-y-2 text-gray-600 dark:text-gray-400">
               <li>Navigate to <strong>Settings → Health Checks</strong></li>
               <li>Click <strong>"Add Health Check"</strong></li>
-              <li>Fill in the basic information:
+              <li>
+                Fill in the basic information:
                 <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
                   <li><strong>ID:</strong> Unique identifier (alphanumeric, underscores, hyphens only)</li>
                   <li><strong>Pretty Name:</strong> Human-readable display name</li>
@@ -176,13 +200,17 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                   Boolean values (true/false). Used for simple pass/fail checks like service availability.
                 </p>
               </div>
-              <div class="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg p-4">
+              <div
+                class="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg p-4"
+              >
                 <h4 class="font-semibold text-green-900 dark:text-green-100 mb-2">PERCENT</h4>
                 <p class="text-sm text-green-800 dark:text-green-200">
                   Percentage values (0-100). Used for metrics like CPU usage, memory utilization, or disk space.
                 </p>
               </div>
-              <div class="bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800 rounded-lg p-4">
+              <div
+                class="bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800 rounded-lg p-4"
+              >
                 <h4 class="font-semibold text-purple-900 dark:text-purple-100 mb-2">SCORE</h4>
                 <p class="text-sm text-purple-800 dark:text-purple-200">
                   Numeric scores. Used for custom metrics, response times, or composite health scores.
@@ -194,7 +222,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <div>
             <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-3">Scoring Methods</h3>
             <div class="grid md:grid-cols-2 gap-4">
-              <div class="bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-800 rounded-lg p-4">
+              <div
+                class="bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-800 rounded-lg p-4"
+              >
                 <h4 class="font-semibold text-orange-900 dark:text-orange-100 mb-2">RULE_BASED</h4>
                 <p class="text-sm text-orange-800 dark:text-orange-200 mb-2">
                   Evaluates server data against defined rules and criteria. Requires setting up scoring criteria.
@@ -218,18 +248,24 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       </section>
 
       <!-- Scoring Criteria Section -->
-      <section id="scoring-criteria" class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
+      <section
+        id="scoring-criteria"
+        class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6"
+      >
         <h2 class="text-2xl font-semibold text-gray-900 dark:text-white mb-6 flex items-center">
-          <span class="bg-red-100 dark:bg-red-900/20 text-red-600 dark:text-red-400 rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">4</span>
+          <span
+            class="bg-red-100 dark:bg-red-900/20 text-red-600 dark:text-red-400 rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3"
+            >4</span
+          >
           Understanding Scoring Criteria
         </h2>
-        
+
         <div class="space-y-6">
           <div>
             <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-3">What are Scoring Criteria?</h3>
             <p class="text-gray-600 dark:text-gray-400 mb-4">
-              Scoring Criteria define the rules for evaluating server data when using RULE_BASED scoring. 
-              Each criterion specifies what data to look for, how to evaluate it, and what health value to assign.
+              Scoring Criteria define the rules for evaluating server data when using RULE_BASED scoring. Each criterion
+              specifies what data to look for, how to evaluate it, and what health value to assign.
             </p>
           </div>
 
@@ -239,7 +275,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               <div class="border border-gray-200 dark:border-gray-600 rounded-lg p-4">
                 <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Sensor ID</h4>
                 <p class="text-sm text-gray-600 dark:text-gray-400">
-                  The identifier for the data source in the InfluxDB database (e.g., "cpu_monitor", "memory_usage", "disk_space").
+                  The identifier for the data source in the InfluxDB database (e.g., "cpu_monitor", "memory_usage",
+                  "disk_space").
                 </p>
               </div>
               <div class="border border-gray-200 dark:border-gray-600 rounded-lg p-4">
@@ -251,7 +288,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               <div class="border border-gray-200 dark:border-gray-600 rounded-lg p-4">
                 <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Tag Values (Optional)</h4>
                 <p class="text-sm text-gray-600 dark:text-gray-400">
-                  Additional key-value pairs to filter the data (e.g., &#123;"host": "web-server-01", "environment": "production"&#125;).
+                  Additional key-value pairs to filter the data (e.g., &#123;"host": "web-server-01", "environment":
+                  "production"&#125;).
                 </p>
               </div>
             </div>
@@ -277,7 +315,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                 </div>
                 <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-3">
                   <h4 class="font-semibold text-gray-900 dark:text-white text-sm">AgeOlderThan</h4>
-                  <p class="text-xs text-gray-600 dark:text-gray-400">Data timestamp must be older than criteria (in seconds)</p>
+                  <p class="text-xs text-gray-600 dark:text-gray-400">
+                    Data timestamp must be older than criteria (in seconds)
+                  </p>
                 </div>
               </div>
             </div>
@@ -296,7 +336,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                   <li><strong>Health Value:</strong> true (healthy if CPU &lt; 80%)</li>
                 </ul>
               </div>
-              <div class="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg p-4">
+              <div
+                class="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg p-4"
+              >
                 <h4 class="font-semibold text-green-900 dark:text-green-100 mb-2">Service Availability</h4>
                 <ul class="text-sm text-green-800 dark:text-green-200 space-y-1">
                   <li><strong>Sensor ID:</strong> service_status</li>
@@ -313,12 +355,18 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       </section>
 
       <!-- Troubleshooting Section -->
-      <section id="troubleshooting" class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
+      <section
+        id="troubleshooting"
+        class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6"
+      >
         <h2 class="text-2xl font-semibold text-gray-900 dark:text-white mb-6 flex items-center">
-          <span class="bg-yellow-100 dark:bg-yellow-900/20 text-yellow-600 dark:text-yellow-400 rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">5</span>
+          <span
+            class="bg-yellow-100 dark:bg-yellow-900/20 text-yellow-600 dark:text-yellow-400 rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3"
+            >5</span
+          >
           Troubleshooting
         </h2>
-        
+
         <div class="space-y-6">
           <div>
             <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-3">Common Issues</h3>
@@ -332,7 +380,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                   <li>• Verify network connectivity and firewall settings</li>
                 </ul>
               </div>
-              
+
               <div class="border-l-4 border-yellow-400 bg-yellow-50 dark:bg-yellow-900/20 p-4">
                 <h4 class="font-semibold text-yellow-800 dark:text-yellow-200 mb-2">Health Check Not Working</h4>
                 <ul class="text-sm text-yellow-700 dark:text-yellow-300 space-y-1">
@@ -342,7 +390,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                   <li>• Test with AS_REPORTED scoring first to verify data is being received</li>
                 </ul>
               </div>
-              
+
               <div class="border-l-4 border-blue-400 bg-blue-50 dark:bg-blue-900/20 p-4">
                 <h4 class="font-semibold text-blue-800 dark:text-blue-200 mb-2">Data Not Updating</h4>
                 <ul class="text-sm text-blue-700 dark:text-blue-300 space-y-1">
@@ -370,9 +418,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <div>
             <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-3">Getting Help</h3>
             <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
-              <p class="text-gray-600 dark:text-gray-400 mb-3">
-                If you continue to experience issues:
-              </p>
+              <p class="text-gray-600 dark:text-gray-400 mb-3">If you continue to experience issues:</p>
               <ul class="list-disc list-inside space-y-1 text-gray-600 dark:text-gray-400">
                 <li>Check the browser's developer console for error messages</li>
                 <li>Verify your Odyssey Server's API documentation</li>

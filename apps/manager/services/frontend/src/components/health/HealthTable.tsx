@@ -15,12 +15,7 @@ interface HealthRowProps {
   expandedItems: Set<string>;
 }
 
-const HealthRow: React.FC<HealthRowProps> = ({
-  item,
-  level,
-  onToggle,
-  expandedItems,
-}) => {
+const HealthRow: React.FC<HealthRowProps> = ({ item, level, onToggle, expandedItems }) => {
   const hasChildren = item.children && item.children.length > 0;
   const isExpanded = expandedItems.has(item.id);
   const indentClass = level > 0 ? `pl-${Math.min(level * 6, 24)}` : "";
@@ -63,36 +58,22 @@ const HealthRow: React.FC<HealthRowProps> = ({
               </button>
             )}
             {!hasChildren && <div className="w-6" />}
-            <span className="font-medium text-gray-900 dark:text-white">
-              {item.name}
-            </span>
+            <span className="font-medium text-gray-900 dark:text-white">{item.name}</span>
           </div>
         </td>
         <td>
           <StatusIndicator status={item.status} showLabel />
         </td>
-        <td className="text-gray-900 dark:text-white">
-          {formatValue(item.value, item.unit)}
-        </td>
-        <td className="text-gray-500 dark:text-gray-400 text-sm">
-          {item.message || "-"}
-        </td>
-        <td className="text-gray-500 dark:text-gray-400 text-sm">
-          {formatTimestamp(item.timestamp)}
-        </td>
+        <td className="text-gray-900 dark:text-white">{formatValue(item.value, item.unit)}</td>
+        <td className="text-gray-500 dark:text-gray-400 text-sm">{item.message || "-"}</td>
+        <td className="text-gray-500 dark:text-gray-400 text-sm">{formatTimestamp(item.timestamp)}</td>
       </tr>
 
       {/* Render children if expanded */}
       {hasChildren &&
         isExpanded &&
         item.children?.map((child) => (
-          <HealthRow
-            key={child.id}
-            item={child}
-            level={level + 1}
-            onToggle={onToggle}
-            expandedItems={expandedItems}
-          />
+          <HealthRow key={child.id} item={child} level={level + 1} onToggle={onToggle} expandedItems={expandedItems} />
         ))}
     </>
   );
@@ -132,9 +113,7 @@ const HealthTable: React.FC<HealthTableProps> = ({ data, className = "" }) => {
   if (!data || data.length === 0) {
     return (
       <div className={`text-center py-8 ${className}`}>
-        <p className="text-gray-500 dark:text-gray-400">
-          No health data available
-        </p>
+        <p className="text-gray-500 dark:text-gray-400">No health data available</p>
       </div>
     );
   }
@@ -170,13 +149,7 @@ const HealthTable: React.FC<HealthTableProps> = ({ data, className = "" }) => {
           </thead>
           <tbody className="bg-white dark:bg-gray-900 divide-y divide-gray-200 dark:divide-gray-700">
             {data.map((item) => (
-              <HealthRow
-                key={item.id}
-                item={item}
-                level={0}
-                onToggle={handleToggle}
-                expandedItems={expandedItems}
-              />
+              <HealthRow key={item.id} item={item} level={0} onToggle={handleToggle} expandedItems={expandedItems} />
             ))}
           </tbody>
         </table>

@@ -11,10 +11,7 @@ const registerSchema = z
       .string()
       .min(3, "Username must be at least 3 characters")
       .max(50, "Username must be less than 50 characters")
-      .regex(
-        /^[a-zA-Z0-9_-]+$/,
-        "Username can only contain letters, numbers, underscores, and hyphens"
-      ),
+      .regex(/^[a-zA-Z0-9_-]+$/, "Username can only contain letters, numbers, underscores, and hyphens"),
     first_name: z.string().optional(),
     last_name: z.string().optional(),
     password: z
@@ -23,7 +20,7 @@ const registerSchema = z
       .max(128, "Password must be less than 128 characters")
       .regex(
         /^(?=.*[0-9!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?])/,
-        "Password must contain at least one number or special character"
+        "Password must contain at least one number or special character",
       ),
     confirmPassword: z.string().min(1, "Please confirm your password"),
   })
@@ -41,12 +38,7 @@ interface RegisterFormProps {
   onShowLogin: () => void;
 }
 
-export const RegisterForm: React.FC<RegisterFormProps> = ({
-  onSubmit,
-  isLoading,
-  error,
-  onShowLogin,
-}) => {
+export const RegisterForm: React.FC<RegisterFormProps> = ({ onSubmit, isLoading, error, onShowLogin }) => {
   const {
     register,
     handleSubmit,
@@ -91,20 +83,12 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({
           </p>
         </div>
 
-        <form
-          className="mt-8 space-y-6"
-          onSubmit={handleSubmit(handleFormSubmit)}
-        >
+        <form className="mt-8 space-y-6" onSubmit={handleSubmit(handleFormSubmit)}>
           {error && (
             <div className="rounded-md bg-red-50 dark:bg-red-900/20 p-4">
               <div className="flex">
                 <div className="flex-shrink-0">
-                  <svg
-                    className="h-5 w-5 text-red-400"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
+                  <svg className="h-5 w-5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -114,9 +98,7 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({
                   </svg>
                 </div>
                 <div className="ml-3">
-                  <p className="text-sm text-red-800 dark:text-red-200">
-                    {error}
-                  </p>
+                  <p className="text-sm text-red-800 dark:text-red-200">{error}</p>
                 </div>
               </div>
             </div>
@@ -135,9 +117,7 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({
                 placeholder="Username"
               />
               {errors.username && (
-                <p className="mt-1 text-sm text-red-600 dark:text-red-400">
-                  {errors.username.message}
-                </p>
+                <p className="mt-1 text-sm text-red-600 dark:text-red-400">{errors.username.message}</p>
               )}
             </div>
 
@@ -154,9 +134,7 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({
                   placeholder="First Name (optional)"
                 />
                 {errors.first_name && (
-                  <p className="mt-1 text-sm text-red-600 dark:text-red-400">
-                    {errors.first_name.message}
-                  </p>
+                  <p className="mt-1 text-sm text-red-600 dark:text-red-400">{errors.first_name.message}</p>
                 )}
               </div>
 
@@ -172,9 +150,7 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({
                   placeholder="Last Name (optional)"
                 />
                 {errors.last_name && (
-                  <p className="mt-1 text-sm text-red-600 dark:text-red-400">
-                    {errors.last_name.message}
-                  </p>
+                  <p className="mt-1 text-sm text-red-600 dark:text-red-400">{errors.last_name.message}</p>
                 )}
               </div>
             </div>
@@ -191,9 +167,7 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({
                 placeholder="Password"
               />
               {errors.password && (
-                <p className="mt-1 text-sm text-red-600 dark:text-red-400">
-                  {errors.password.message}
-                </p>
+                <p className="mt-1 text-sm text-red-600 dark:text-red-400">{errors.password.message}</p>
               )}
             </div>
 
@@ -209,9 +183,7 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({
                 placeholder="Confirm Password"
               />
               {errors.confirmPassword && (
-                <p className="mt-1 text-sm text-red-600 dark:text-red-400">
-                  {errors.confirmPassword.message}
-                </p>
+                <p className="mt-1 text-sm text-red-600 dark:text-red-400">{errors.confirmPassword.message}</p>
               )}
             </div>
           </div>
@@ -233,11 +205,7 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({
             >
               {isLoading ? (
                 <div className="flex items-center">
-                  <svg
-                    className="animate-spin -ml-1 mr-3 h-5 w-5 text-white"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                  >
+                  <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
                     <circle
                       className="opacity-25"
                       cx="12"

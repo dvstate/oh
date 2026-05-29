@@ -317,7 +317,7 @@ echo ""
 # Build shared package first
 echo "📦 Building shared package..."
 cd "$PROJECT_ROOT/shared"
-if npm run build; then
+if pnpm run build; then
     echo "   ✅ Shared package built successfully"
 else
     echo "   ❌ Failed to build shared package"

@@ -24,8 +24,8 @@ export const AuthContainer: React.FC = () => {
       const registerResponse = await authActions.register(credentials);
       setRegistrationSuccess(
         `Account created successfully for ${getUserDisplayName(
-          registerResponse.data ? registerResponse.data.user : null
-        )}! Please sign in with your credentials.`
+          registerResponse.data ? registerResponse.data.user : null,
+        )}! Please sign in with your credentials.`,
       );
       setView("login");
     } catch (error) {

@@ -24,7 +24,7 @@ export const HealthCheckGroupSchema = z.object({
       {
         required_error: "Child IDs list is required",
         invalid_type_error: "Child IDs must be an array",
-      }
+      },
     )
     .default([]),
   healthCheckIds: z
@@ -35,7 +35,7 @@ export const HealthCheckGroupSchema = z.object({
       {
         required_error: "Health check IDs list is required",
         invalid_type_error: "Health check IDs must be an array",
-      }
+      },
     )
     .default([]),
   order: z

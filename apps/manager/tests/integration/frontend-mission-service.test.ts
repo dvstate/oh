@@ -289,7 +289,7 @@ describe("Frontend MissionService Integration Tests", () => {
         dashboards: [],
       };
       await expect(missionService.updateMission("non-existent", invalidUpdateData)).rejects.toThrow(
-        "Mission not found"
+        "Mission not found",
       );
     });
   });

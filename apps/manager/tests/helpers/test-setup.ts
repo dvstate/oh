@@ -25,7 +25,7 @@ afterAll(async () => {
 export async function waitForBackend(maxAttempts = 30): Promise<void> {
   for (let i = 0; i < maxAttempts; i++) {
     try {
-      const response = await fetch(`${TEST_CONFIG.BACKEND_URL}/system/health`);
+      const response = await fetch(`${TEST_CONFIG.BACKEND_URL}/health`);
       if (response.ok) {
         log.info("✅ Wait for backend: Backend is ready");
         return;

@@ -90,7 +90,7 @@ trap cleanup INT TERM EXIT
 
 # Build shared package
 echo "   Building shared package..."
-cd "$PROJECT_ROOT/shared" && npm run build
+cd "$PROJECT_ROOT/shared" && pnpm run build
 if [ $? -ne 0 ]; then
     echo "❌ Failed to build shared package"
     exit 1
@@ -98,7 +98,7 @@ fi
 cd "$PROJECT_ROOT/services/backend"
 
 # Start the backend on port 6501 and save its PID
-PORT=$BACKEND_PORT npm run dev &
+PORT=$BACKEND_PORT pnpm run dev &
 BACKEND_PID=$!
 
 # Save PID to file

@@ -12,7 +12,7 @@ echo "Validating shared package build..."
 # Check if dist directory exists
 if [ ! -d "$SHARED_DIST" ]; then
     echo "❌ Error: shared/dist directory does not exist"
-    echo "   Run: cd shared && npm run build"
+    echo "   Run: pnpm --dir shared build"
     exit 1
 fi
 
@@ -42,7 +42,7 @@ if [ ${#MISSING_DIRS[@]} -gt 0 ]; then
         echo "   - $dir"
     done
     echo ""
-    echo "   To fix, run: cd shared && npm run build"
+    echo "   To fix, run: pnpm --dir shared build"
     exit 1
 fi
 
@@ -66,7 +66,7 @@ if [ ${#MISSING_FILES[@]} -gt 0 ]; then
         echo "   - $file"
     done
     echo ""
-    echo "   To fix, run: cd shared && npm run build"
+    echo "   To fix, run: pnpm --dir shared build"
     exit 1
 fi
 

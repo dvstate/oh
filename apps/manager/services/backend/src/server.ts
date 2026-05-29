@@ -97,7 +97,7 @@ async function startServer(): Promise<void> {
     // Store server instance for graceful shutdown
     httpServer = app.listen(config.server.port, config.server.host, () => {
       log.startup(`${config.app.name} running on port ${config.server.port}`);
-      log.info(`📊 System health available at http://localhost:${config.server.port}/system/health`);
+      log.info(`📊 System health available at http://localhost:${config.server.port}/health`);
       log.info(`🔐 Authentication endpoints available at http://localhost:${config.server.port}/auth`);
       log.info(`🎯 Mission endpoints available at http://localhost:${config.server.port}/missions`);
       log.info(
@@ -124,4 +124,4 @@ async function startServer(): Promise<void> {
 process.on("SIGTERM", () => gracefulShutdown("SIGTERM"));
 process.on("SIGINT", () => gracefulShutdown("SIGINT"));
 
-startServer();
+await startServer();

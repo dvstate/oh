@@ -25,6 +25,8 @@ __pycache__/
 .env
 .env.*
 !.env.example
+!apps/manager/services/backend/.env.development
+!apps/manager/services/backend/.env.testing
 *.pem
 *.key
 
@@ -32,6 +34,8 @@ __pycache__/
 redis_data/
 influxdb_data/
 keys/
+.simulator.pid
+.simulator.log
 
 # Dev Containers
 .devcontainer/devcontainer-lock.json

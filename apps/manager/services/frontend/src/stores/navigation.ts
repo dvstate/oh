@@ -1,5 +1,5 @@
-import { atom } from 'nanostores';
-import type { NavigationState } from '../types';
+import { atom } from "nanostores";
+import type { NavigationState } from "../types";
 
 // Navigation state store
 export const navigationStore = atom<NavigationState>({
@@ -35,7 +35,7 @@ export const closeMobileMenu = () => {
 export const navigateAndCloseMobileMenu = (url: string) => {
   closeMobileMenu();
   // Navigation will be handled by Astro's routing
-  if (typeof window !== 'undefined') {
+  if (typeof window !== "undefined") {
     window.location.href = url;
   }
 };

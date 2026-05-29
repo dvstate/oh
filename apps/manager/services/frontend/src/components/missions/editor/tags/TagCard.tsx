@@ -13,17 +13,10 @@ const TagCard: React.FC<TagCardProps> = ({ tag, index, onEdit, onDelete }) => {
   return (
     <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4">
       <div className="flex items-center justify-between mb-3">
-        <h5 className="text-sm font-medium text-gray-900 dark:text-white">
-          {tag.id || `Tag ${index + 1}`}
-        </h5>
+        <h5 className="text-sm font-medium text-gray-900 dark:text-white">{tag.id || `Tag ${index + 1}`}</h5>
         <div className="flex items-center space-x-2">
           <ActionButton variant="secondary" size="sm" onClick={onEdit}>
-            <svg
-              className="w-3 h-3 mr-1"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
+            <svg className="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -34,12 +27,7 @@ const TagCard: React.FC<TagCardProps> = ({ tag, index, onEdit, onDelete }) => {
             Edit
           </ActionButton>
           <ActionButton variant="danger" size="sm" onClick={onDelete}>
-            <svg
-              className="w-3 h-3 mr-1"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
+            <svg className="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -54,26 +42,18 @@ const TagCard: React.FC<TagCardProps> = ({ tag, index, onEdit, onDelete }) => {
 
       <div className="space-y-2">
         <div>
-          <span className="text-xs font-medium text-gray-700 dark:text-gray-300">
-            Values:
-          </span>
+          <span className="text-xs font-medium text-gray-700 dark:text-gray-300">Values:</span>
           <span className="ml-2 inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200">
             {tag.values.length} value{tag.values.length !== 1 ? "s" : ""}
           </span>
         </div>
         <div>
-          <span className="text-xs font-medium text-gray-700 dark:text-gray-300">
-            Description:
-          </span>
-          <span className="ml-2 text-xs text-gray-600 dark:text-gray-400">
-            {tag.description || "No description"}
-          </span>
+          <span className="text-xs font-medium text-gray-700 dark:text-gray-300">Description:</span>
+          <span className="ml-2 text-xs text-gray-600 dark:text-gray-400">{tag.description || "No description"}</span>
         </div>
         {tag.values.length > 0 && (
           <div>
-            <span className="text-xs font-medium text-gray-700 dark:text-gray-300">
-              Sample Values:
-            </span>
+            <span className="text-xs font-medium text-gray-700 dark:text-gray-300">Sample Values:</span>
             <div className="mt-1 flex flex-wrap gap-1">
               {tag.values.slice(0, 3).map((value, valueIndex) => (
                 <span

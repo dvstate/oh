@@ -106,8 +106,8 @@ const ImportMissionModal: React.FC<ImportMissionModalProps> = ({ isOpen, onClose
         if (missingFields.length > 0) {
           throw new Error(
             `Invalid mission data: missing required field${missingFields.length > 1 ? "s" : ""}: ${missingFields.join(
-              ", "
-            )}`
+              ", ",
+            )}`,
           );
         }
 

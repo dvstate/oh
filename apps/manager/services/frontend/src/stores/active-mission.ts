@@ -52,7 +52,7 @@ export const activeMissionActions = {
   setActiveMission: (
     mission: Mission | null,
     activatedAt: string | null = null,
-    state?: "NO_ACTIVE_MISSION" | "ACTIVATING_MISSION" | "ACTIVATED_MISSION" | "DEACTIVATING_MISSION"
+    state?: "NO_ACTIVE_MISSION" | "ACTIVATING_MISSION" | "ACTIVATED_MISSION" | "DEACTIVATING_MISSION",
   ) => {
     const newState = state || (mission ? "ACTIVATED_MISSION" : "NO_ACTIVE_MISSION");
     activeMissionStore.set({

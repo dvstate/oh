@@ -1,0 +1,611 @@
+{
+  "exportVersion": "1.0",
+  "exportDate": "2026-04-13T13:00:00.000Z",
+  "schemaVersion": "1.0.0",
+  "mission": {
+    "id": "sample_mission",
+    "name": "Sample Mission",
+    "servers": [
+      {
+        "id": "odyssey_server",
+        "name": "Odyssey Server",
+        "url": "http://10.1.1.10",
+        "port": 8000,
+        "allowUnauthenticatedPublishers": true,
+        "publishers": [
+          {
+            "id": "cpu_stats",
+            "name": "cpu_stats",
+            "publicKey": "",
+            "sensors": [
+              {
+                "id": "cpu_stats",
+                "description": "",
+                "fields": [
+                  { "id": "cpu_percent", "type": "FLOAT", "description": "CPU usage percent" },
+                  { "id": "load_average_percent_1m", "type": "FLOAT", "description": "Load average 1 minute" },
+                  { "id": "load_average_percent_5m", "type": "FLOAT", "description": "Load average 5 minutes" },
+                  { "id": "load_average_percent_15m", "type": "FLOAT", "description": "Load average 15 minutes" },
+                  { "id": "total_memory", "type": "INT", "description": "Total memory bytes" },
+                  { "id": "percent_memory_used", "type": "FLOAT", "description": "Memory usage percent" },
+                  { "id": "disk_space_total_/", "type": "INT", "description": "Disk space total for /" },
+                  { "id": "disk_space_used_/", "type": "INT", "description": "Disk space used for /" },
+                  { "id": "disk_space_free_/", "type": "INT", "description": "Disk space free for /" },
+                  {
+                    "id": "disk_space_percent_used_/",
+                    "type": "FLOAT",
+                    "description": "Disk space percent used for /"
+                  },
+                  { "id": "coretemp_Package_id_0", "type": "FLOAT", "description": "CPU package temperature" },
+                  { "id": "nvme_Composite", "type": "FLOAT", "description": "NVMe composite temperature" },
+                  { "id": "acpitz_unknown", "type": "FLOAT", "description": "ACPI thermal zone temperature" },
+                  { "id": "iwlwifi_1_unknown", "type": "FLOAT", "description": "Intel WiFi temperature" }
+                ],
+                "tags": [{ "id": "name", "description": "System name", "values": ["my-host"] }]
+              }
+            ]
+          },
+          {
+            "id": "docker.health",
+            "name": "docker.health",
+            "publicKey": "",
+            "sensors": [
+              {
+                "id": "docker.health",
+                "description": "Docker container health status",
+                "fields": [
+                  { "id": "odyssey-mission-mongo-db", "type": "STRING", "description": "Container status" },
+                  { "id": "odyssey-mission", "type": "STRING", "description": "Container status" },
+                  { "id": "odyssey-mission-influx-db", "type": "STRING", "description": "Container status" },
+                  { "id": "odyssey-server", "type": "STRING", "description": "Container status" },
+                  { "id": "compose-redis-1", "type": "STRING", "description": "Container status" },
+                  { "id": "compose-influxdb-1", "type": "STRING", "description": "Container status" }
+                ],
+                "tags": [{ "id": "module_name", "description": "Module name", "values": ["docker.health"] }]
+              }
+            ]
+          }
+        ],
+        "healthChecks": [
+          {
+            "id": "cpu_percent",
+            "prettyName": "CPU Usage",
+            "prettyDesc": "CPU usage monitoring with multi-tier thresholds",
+            "defaultStatus": "UNKNOWN",
+            "ruleEvaluation": "WORST",
+            "rules": [
+              {
+                "conditions": [
+                  { "sensorId": "cpu_stats", "fieldId": "cpu_percent", "operator": "GreaterThanOrEqual", "value": 95 }
+                ],
+                "conditionLogic": "AND",
+                "status": "CRITICAL"
+              },
+              {
+                "conditions": [
+                  { "sensorId": "cpu_stats", "fieldId": "cpu_percent", "operator": "GreaterThanOrEqual", "value": 90 }
+                ],
+                "conditionLogic": "AND",
+                "status": "WARNING"
+              },
+              {
+                "conditions": [
+                  { "sensorId": "cpu_stats", "fieldId": "cpu_percent", "operator": "GreaterThanOrEqual", "value": 80 }
+                ],
+                "conditionLogic": "AND",
+                "status": "DEGRADED"
+              },
+              {
+                "conditions": [
+                  { "sensorId": "cpu_stats", "fieldId": "cpu_percent", "operator": "LessThan", "value": 80 }
+                ],
+                "conditionLogic": "AND",
+                "status": "HEALTHY"
+              }
+            ],
+            "lastModified": "2026-04-13T13:00:00.000Z"
+          },
+          {
+            "id": "load_average_1m",
+            "prettyName": "Load Average (1m)",
+            "prettyDesc": "1-minute load average monitoring",
+            "defaultStatus": "UNKNOWN",
+            "ruleEvaluation": "WORST",
+            "rules": [
+              {
+                "conditions": [
+                  {
+                    "sensorId": "cpu_stats",
+                    "fieldId": "load_average_percent_1m",
+                    "operator": "GreaterThanOrEqual",
+                    "value": 150
+                  }
+                ],
+                "conditionLogic": "AND",
+                "status": "CRITICAL"
+              },
+              {
+                "conditions": [
+                  {
+                    "sensorId": "cpu_stats",
+                    "fieldId": "load_average_percent_1m",
+                    "operator": "GreaterThanOrEqual",
+                    "value": 100
+                  }
+                ],
+                "conditionLogic": "AND",
+                "status": "WARNING"
+              },
+              {
+                "conditions": [
+                  {
+                    "sensorId": "cpu_stats",
+                    "fieldId": "load_average_percent_1m",
+                    "operator": "LessThan",
+                    "value": 100
+                  }
+                ],
+                "conditionLogic": "AND",
+                "status": "HEALTHY"
+              }
+            ],
+            "lastModified": "2026-04-13T13:00:00.000Z"
+          },
+          {
+            "id": "memory_usage",
+            "prettyName": "Memory Usage",
+            "prettyDesc": "Memory usage monitoring with multi-tier thresholds",
+            "defaultStatus": "UNKNOWN",
+            "ruleEvaluation": "WORST",
+            "rules": [
+              {
+                "conditions": [
+                  {
+                    "sensorId": "cpu_stats",
+                    "fieldId": "percent_memory_used",
+                    "operator": "GreaterThanOrEqual",
+                    "value": 95
+                  }
+                ],
+                "conditionLogic": "AND",
+                "status": "CRITICAL"
+              },
+              {
+                "conditions": [
+                  {
+                    "sensorId": "cpu_stats",
+                    "fieldId": "percent_memory_used",
+                    "operator": "GreaterThanOrEqual",
+                    "value": 90
+                  }
+                ],
+                "conditionLogic": "AND",
+                "status": "WARNING"
+              },
+              {
+                "conditions": [
+                  {
+                    "sensorId": "cpu_stats",
+                    "fieldId": "percent_memory_used",
+                    "operator": "GreaterThanOrEqual",
+                    "value": 80
+                  }
+                ],
+                "conditionLogic": "AND",
+                "status": "DEGRADED"
+              },
+              {
+                "conditions": [
+                  { "sensorId": "cpu_stats", "fieldId": "percent_memory_used", "operator": "LessThan", "value": 80 }
+                ],
+                "conditionLogic": "AND",
+                "status": "HEALTHY"
+              }
+            ],
+            "lastModified": "2026-04-13T13:00:00.000Z"
+          },
+          {
+            "id": "disk_root",
+            "prettyName": "Disk Usage (/)",
+            "prettyDesc": "Root partition disk usage with multi-tier thresholds",
+            "defaultStatus": "UNKNOWN",
+            "ruleEvaluation": "WORST",
+            "rules": [
+              {
+                "conditions": [
+                  {
+                    "sensorId": "cpu_stats",
+                    "fieldId": "disk_space_percent_used_/",
+                    "operator": "GreaterThanOrEqual",
+                    "value": 95
+                  }
+                ],
+                "conditionLogic": "AND",
+                "status": "CRITICAL"
+              },
+              {
+                "conditions": [
+                  {
+                    "sensorId": "cpu_stats",
+                    "fieldId": "disk_space_percent_used_/",
+                    "operator": "GreaterThanOrEqual",
+                    "value": 90
+                  }
+                ],
+                "conditionLogic": "AND",
+                "status": "WARNING"
+              },
+              {
+                "conditions": [
+                  {
+                    "sensorId": "cpu_stats",
+                    "fieldId": "disk_space_percent_used_/",
+                    "operator": "GreaterThanOrEqual",
+                    "value": 80
+                  }
+                ],
+                "conditionLogic": "AND",
+                "status": "DEGRADED"
+              },
+              {
+                "conditions": [
+                  {
+                    "sensorId": "cpu_stats",
+                    "fieldId": "disk_space_percent_used_/",
+                    "operator": "LessThan",
+                    "value": 80
+                  }
+                ],
+                "conditionLogic": "AND",
+                "status": "HEALTHY"
+              }
+            ],
+            "lastModified": "2026-04-13T13:00:00.000Z"
+          },
+          {
+            "id": "cpu_package_temp",
+            "prettyName": "CPU Package Temperature",
+            "prettyDesc": "CPU package temperature monitoring",
+            "defaultStatus": "UNKNOWN",
+            "ruleEvaluation": "WORST",
+            "rules": [
+              {
+                "conditions": [
+                  {
+                    "sensorId": "cpu_stats",
+                    "fieldId": "coretemp_Package_id_0",
+                    "operator": "GreaterThanOrEqual",
+                    "value": 95
+                  }
+                ],
+                "conditionLogic": "AND",
+                "status": "CRITICAL"
+              },
+              {
+                "conditions": [
+                  {
+                    "sensorId": "cpu_stats",
+                    "fieldId": "coretemp_Package_id_0",
+                    "operator": "GreaterThanOrEqual",
+                    "value": 85
+                  }
+                ],
+                "conditionLogic": "AND",
+                "status": "WARNING"
+              },
+              {
+                "conditions": [
+                  {
+                    "sensorId": "cpu_stats",
+                    "fieldId": "coretemp_Package_id_0",
+                    "operator": "GreaterThanOrEqual",
+                    "value": 75
+                  }
+                ],
+                "conditionLogic": "AND",
+                "status": "DEGRADED"
+              },
+              {
+                "conditions": [
+                  { "sensorId": "cpu_stats", "fieldId": "coretemp_Package_id_0", "operator": "LessThan", "value": 75 }
+                ],
+                "conditionLogic": "AND",
+                "status": "HEALTHY"
+              }
+            ],
+            "lastModified": "2026-04-13T13:00:00.000Z"
+          },
+          {
+            "id": "nvme_temp",
+            "prettyName": "NVMe Temperature",
+            "prettyDesc": "NVMe drive temperature monitoring",
+            "defaultStatus": "UNKNOWN",
+            "ruleEvaluation": "WORST",
+            "rules": [
+              {
+                "conditions": [
+                  {
+                    "sensorId": "cpu_stats",
+                    "fieldId": "nvme_Composite",
+                    "operator": "GreaterThanOrEqual",
+                    "value": 80
+                  }
+                ],
+                "conditionLogic": "AND",
+                "status": "CRITICAL"
+              },
+              {
+                "conditions": [
+                  {
+                    "sensorId": "cpu_stats",
+                    "fieldId": "nvme_Composite",
+                    "operator": "GreaterThanOrEqual",
+                    "value": 70
+                  }
+                ],
+                "conditionLogic": "AND",
+                "status": "WARNING"
+              },
+              {
+                "conditions": [
+                  {
+                    "sensorId": "cpu_stats",
+                    "fieldId": "nvme_Composite",
+                    "operator": "GreaterThanOrEqual",
+                    "value": 60
+                  }
+                ],
+                "conditionLogic": "AND",
+                "status": "DEGRADED"
+              },
+              {
+                "conditions": [
+                  { "sensorId": "cpu_stats", "fieldId": "nvme_Composite", "operator": "LessThan", "value": 60 }
+                ],
+                "conditionLogic": "AND",
+                "status": "HEALTHY"
+              }
+            ],
+            "lastModified": "2026-04-13T13:00:00.000Z"
+          },
+          {
+            "id": "docker_odyssey_server",
+            "prettyName": "Odyssey Server Container",
+            "prettyDesc": "Docker container health check using FIRST_MATCH evaluation",
+            "defaultStatus": "CRITICAL",
+            "ruleEvaluation": "FIRST_MATCH",
+            "rules": [
+              {
+                "conditions": [
+                  {
+                    "sensorId": "docker.health",
+                    "fieldId": "odyssey-server",
+                    "operator": "EqualTo",
+                    "value": "running"
+                  }
+                ],
+                "conditionLogic": "AND",
+                "status": "HEALTHY"
+              }
+            ],
+            "lastModified": "2026-04-13T13:00:00.000Z"
+          },
+          {
+            "id": "docker_mongo",
+            "prettyName": "MongoDB Container",
+            "prettyDesc": "MongoDB container health check",
+            "defaultStatus": "CRITICAL",
+            "ruleEvaluation": "FIRST_MATCH",
+            "rules": [
+              {
+                "conditions": [
+                  {
+                    "sensorId": "docker.health",
+                    "fieldId": "odyssey-mission-mongo-db",
+                    "operator": "EqualTo",
+                    "value": "running"
+                  }
+                ],
+                "conditionLogic": "AND",
+                "status": "HEALTHY"
+              }
+            ],
+            "lastModified": "2026-04-13T13:00:00.000Z"
+          },
+          {
+            "id": "docker_influxdb",
+            "prettyName": "InfluxDB Container",
+            "prettyDesc": "InfluxDB container health check",
+            "defaultStatus": "CRITICAL",
+            "ruleEvaluation": "FIRST_MATCH",
+            "rules": [
+              {
+                "conditions": [
+                  {
+                    "sensorId": "docker.health",
+                    "fieldId": "odyssey-mission-influx-db",
+                    "operator": "EqualTo",
+                    "value": "running"
+                  }
+                ],
+                "conditionLogic": "AND",
+                "status": "HEALTHY"
+              }
+            ],
+            "lastModified": "2026-04-13T13:00:00.000Z"
+          },
+          {
+            "id": "docker_redis",
+            "prettyName": "Redis Container",
+            "prettyDesc": "Redis container health check",
+            "defaultStatus": "CRITICAL",
+            "ruleEvaluation": "FIRST_MATCH",
+            "rules": [
+              {
+                "conditions": [
+                  {
+                    "sensorId": "docker.health",
+                    "fieldId": "compose-redis-1",
+                    "operator": "EqualTo",
+                    "value": "running"
+                  }
+                ],
+                "conditionLogic": "AND",
+                "status": "HEALTHY"
+              }
+            ],
+            "lastModified": "2026-04-13T13:00:00.000Z"
+          },
+          {
+            "id": "system_overall_health",
+            "prettyName": "Overall System Health",
+            "prettyDesc": "Multi-sensor health check using AND logic - all conditions must pass",
+            "defaultStatus": "WARNING",
+            "ruleEvaluation": "WORST",
+            "rules": [
+              {
+                "conditions": [
+                  { "sensorId": "cpu_stats", "fieldId": "cpu_percent", "operator": "LessThan", "value": 80 },
+                  { "sensorId": "cpu_stats", "fieldId": "percent_memory_used", "operator": "LessThan", "value": 80 },
+                  {
+                    "sensorId": "cpu_stats",
+                    "fieldId": "disk_space_percent_used_/",
+                    "operator": "LessThan",
+                    "value": 80
+                  }
+                ],
+                "conditionLogic": "AND",
+                "status": "HEALTHY"
+              }
+            ],
+            "lastModified": "2026-04-13T13:00:00.000Z"
+          },
+          {
+            "id": "thermal_warning",
+            "prettyName": "Thermal Warning",
+            "prettyDesc": "Multi-sensor thermal check using OR logic - any overheating triggers warning",
+            "defaultStatus": "HEALTHY",
+            "ruleEvaluation": "WORST",
+            "rules": [
+              {
+                "conditions": [
+                  {
+                    "sensorId": "cpu_stats",
+                    "fieldId": "coretemp_Package_id_0",
+                    "operator": "GreaterThanOrEqual",
+                    "value": 90
+                  },
+                  {
+                    "sensorId": "cpu_stats",
+                    "fieldId": "nvme_Composite",
+                    "operator": "GreaterThanOrEqual",
+                    "value": 75
+                  }
+                ],
+                "conditionLogic": "OR",
+                "status": "CRITICAL"
+              },
+              {
+                "conditions": [
+                  {
+                    "sensorId": "cpu_stats",
+                    "fieldId": "coretemp_Package_id_0",
+                    "operator": "GreaterThanOrEqual",
+                    "value": 80
+                  },
+                  {
+                    "sensorId": "cpu_stats",
+                    "fieldId": "nvme_Composite",
+                    "operator": "GreaterThanOrEqual",
+                    "value": 65
+                  }
+                ],
+                "conditionLogic": "OR",
+                "status": "WARNING"
+              }
+            ],
+            "lastModified": "2026-04-13T13:00:00.000Z"
+          }
+        ],
+        "healthCheckGroups": [
+          {
+            "id": "cpu_memory",
+            "name": "CPU & Memory",
+            "childIds": [],
+            "healthCheckIds": ["cpu_percent", "load_average_1m", "memory_usage"],
+            "created_at": "2026-04-13T13:00:00.000Z",
+            "updated_at": "2026-04-13T13:00:00.000Z",
+            "isVirtual": false
+          },
+          {
+            "id": "disk",
+            "name": "Disk",
+            "childIds": [],
+            "healthCheckIds": ["disk_root"],
+            "created_at": "2026-04-13T13:00:00.000Z",
+            "updated_at": "2026-04-13T13:00:00.000Z",
+            "isVirtual": false
+          },
+          {
+            "id": "temperature",
+            "name": "Temperature",
+            "childIds": [],
+            "healthCheckIds": ["cpu_package_temp", "nvme_temp", "thermal_warning"],
+            "created_at": "2026-04-13T13:00:00.000Z",
+            "updated_at": "2026-04-13T13:00:00.000Z",
+            "isVirtual": false
+          },
+          {
+            "id": "docker_containers",
+            "name": "Docker Containers",
+            "childIds": [],
+            "healthCheckIds": ["docker_odyssey_server", "docker_mongo", "docker_influxdb", "docker_redis"],
+            "created_at": "2026-04-13T13:00:00.000Z",
+            "updated_at": "2026-04-13T13:00:00.000Z",
+            "isVirtual": false
+          },
+          {
+            "id": "system_overview",
+            "name": "System Overview",
+            "childIds": [],
+            "healthCheckIds": ["system_overall_health"],
+            "created_at": "2026-04-13T13:00:00.000Z",
+            "updated_at": "2026-04-13T13:00:00.000Z",
+            "isVirtual": false
+          }
+        ]
+      }
+    ],
+    "dashboards": [
+      {
+        "id": "dashboard_system_health",
+        "name": "System Health",
+        "description": "CPU, Memory, Disk, and Temperature monitoring",
+        "healthCheckIds": [
+          { "serverId": "odyssey_server", "healthCheckId": "cpu_percent" },
+          { "serverId": "odyssey_server", "healthCheckId": "load_average_1m" },
+          { "serverId": "odyssey_server", "healthCheckId": "memory_usage" },
+          { "serverId": "odyssey_server", "healthCheckId": "disk_root" },
+          { "serverId": "odyssey_server", "healthCheckId": "cpu_package_temp" },
+          { "serverId": "odyssey_server", "healthCheckId": "nvme_temp" },
+          { "serverId": "odyssey_server", "healthCheckId": "system_overall_health" },
+          { "serverId": "odyssey_server", "healthCheckId": "thermal_warning" }
+        ]
+      },
+      {
+        "id": "dashboard_docker_containers",
+        "name": "Docker Containers",
+        "description": "Docker container status monitoring",
+        "healthCheckIds": [
+          { "serverId": "odyssey_server", "healthCheckId": "docker_odyssey_server" },
+          { "serverId": "odyssey_server", "healthCheckId": "docker_mongo" },
+          { "serverId": "odyssey_server", "healthCheckId": "docker_influxdb" },
+          { "serverId": "odyssey_server", "healthCheckId": "docker_redis" }
+        ]
+      }
+    ],
+    "description": "Sample mission demonstrating the health check schema with multi-tier thresholds, AND/OR condition logic, and WORST/FIRST_MATCH rule evaluation",
+    "created_at": "2026-04-13T12:00:00.000Z",
+    "updated_at": "2026-04-13T13:00:00.000Z"
+  }
+}

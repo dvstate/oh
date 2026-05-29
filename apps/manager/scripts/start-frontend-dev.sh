@@ -94,7 +94,7 @@ cd "$PROJECT_ROOT/services/frontend"
 # Start the frontend on port 6500 with --host to bind to all interfaces
 # and --strictPort to prevent Astro from using a different port
 echo "   Starting Astro with strict port binding..."
-npm run dev -- --host --port $FRONTEND_PORT --strictPort &
+pnpm run dev -- --host --port $FRONTEND_PORT --strictPort &
 FRONTEND_PID=$!
 
 # Save PID to file

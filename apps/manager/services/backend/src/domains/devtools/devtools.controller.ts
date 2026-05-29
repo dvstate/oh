@@ -162,7 +162,7 @@ export const getLogFile = (req: Request, res: Response): void => {
     if (!fs.existsSync(logFilePath)) {
       res.setHeader("Content-Type", "text/plain");
       res.send(
-        `Log file not found: ${logFilePath}\n\nLogs directory: ${logsDir}\nEnvironment: ${nodeEnv}\nLog type: ${logType}`
+        `Log file not found: ${logFilePath}\n\nLogs directory: ${logsDir}\nEnvironment: ${nodeEnv}\nLog type: ${logType}`,
       );
       return;
     }

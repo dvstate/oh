@@ -4,7 +4,7 @@ import { FiUsers, FiDatabase, FiServer, FiInfo, FiLayers, FiKey } from "react-ic
 interface VerticalSubsectionMenuProps {
   activeSubsection: "managers" | "publishers" | "redis" | "server-info" | "sensor-queue" | "redis-keys" | "redis-dump";
   onSubsectionChange: (
-    subsection: "managers" | "publishers" | "redis" | "server-info" | "sensor-queue" | "redis-keys" | "redis-dump"
+    subsection: "managers" | "publishers" | "redis" | "server-info" | "sensor-queue" | "redis-keys" | "redis-dump",
   ) => void;
   managerCount: number;
   publisherCount: number;

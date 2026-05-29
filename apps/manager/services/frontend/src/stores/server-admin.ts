@@ -100,7 +100,7 @@ export const updateServerManager = (serverId: string, managerId: string, updates
   const current = serverAdminState.get();
   const currentManagers = current.managers[serverId] || [];
   const updatedManagers = currentManagers.map((manager) =>
-    manager.id === managerId ? { ...manager, ...updates } : manager
+    manager.id === managerId ? { ...manager, ...updates } : manager,
   );
   serverAdminState.set({
     ...current,
@@ -151,7 +151,7 @@ export const updateServerPublisher = (serverId: string, publisherId: string, upd
   const current = serverAdminState.get();
   const currentPublishers = current.publishers[serverId] || [];
   const updatedPublishers = currentPublishers.map((publisher) =>
-    publisher.id === publisherId ? { ...publisher, ...updates } : publisher
+    publisher.id === publisherId ? { ...publisher, ...updates } : publisher,
   );
   serverAdminState.set({
     ...current,

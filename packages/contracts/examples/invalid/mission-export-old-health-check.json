@@ -1,0 +1,29 @@
+{
+  "exportVersion": "1.0",
+  "exportDate": "2026-05-28T00:00:00.000Z",
+  "schemaVersion": "1.0.0",
+  "mission": {
+    "id": "old_mission",
+    "name": "Old Mission",
+    "servers": [
+      {
+        "id": "odyssey_server",
+        "name": "Odyssey Server",
+        "url": "http://127.0.0.1",
+        "port": 8000,
+        "publishers": [],
+        "healthChecks": [
+          {
+            "id": "legacy_check",
+            "prettyName": "Legacy Check",
+            "prettyDesc": "Old non-rules health check",
+            "type": "BOOL",
+            "defaultValue": false,
+            "scoringMethod": "AS_REPORTED"
+          }
+        ]
+      }
+    ],
+    "dashboards": []
+  }
+}

@@ -28,12 +28,25 @@
       ],
       "settings": {
         "docker.dockerPath": "/usr/local/bin/docker",
+        "editor.codeActionsOnSave": {
+          "source.fixAll.eslint": "always"
+        },
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.formatOnSave": true,
+        "eslint.useFlatConfig": true,
+        "eslint.workingDirectories": [{ "mode": "auto" }],
+        "[astro]": {
+          "editor.defaultFormatter": "astro-build.astro-vscode"
+        },
+        "[python]": {
+          "editor.defaultFormatter": "ms-python.python"
+        },
         "python.defaultInterpreterPath": "${workspaceFolder}/apps/server/.venv/bin/python",
         "terminal.integrated.defaultProfile.linux": "bash"
       }
     }
   },
-  "forwardPorts": [6500, 6501, 6379, 8000, 8087],
+  "forwardPorts": [6500, 6501, 6379, 8000, 8087, 5678],
   "portsAttributes": {
     "6500": {
       "label": "Manager Frontend",
@@ -54,13 +67,18 @@
     "8087": {
       "label": "InfluxDB",
       "onAutoForward": "notify"
+    },
+    "5678": {
+      "label": "Python Debugger",
+      "onAutoForward": "silent"
     }
   },
-  "postCreateCommand": "bash scripts/bootstrap-devcontainer.sh",
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y redis-tools && bash scripts/bootstrap-devcontainer.sh",
   "postStartCommand": "sudo chmod 666 /var/run/docker.sock 2>/dev/null || true",
   "containerEnv": {
     "DOCKER_BUILDKIT": "1",
     "COMPOSE_DOCKER_CLI_BUILD": "1",
+    "OH_REPO_ROOT": "${localWorkspaceFolder}",
     "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1"
   },
   "remoteUser": "vscode",

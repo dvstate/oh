@@ -407,7 +407,7 @@ export class HealthCheckGroupsRepository {
   // Update an existing group
   async updateGroup(
     groupId: string,
-    updateData: { name?: string; parentId?: string | null }
+    updateData: { name?: string; parentId?: string | null },
   ): Promise<HealthCheckGroup | null> {
     const groups = await this.getAllGroups();
     const groupIndex = groups.findIndex((g) => g.id === groupId);

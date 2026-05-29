@@ -60,14 +60,11 @@ describe("Backend Active Mission API Integration Tests", () => {
         responseType: "ActiveMissionResponse",
         auth: true,
         customValidator: (data) => {
-          expect(data.success).toBe(true);
-          expect(data.activeMission).toBeNull();
-          expect(data.message).toBe("No active mission found");
+          expect(data).toBeNull();
         },
       });
 
-      expect(response.success).toBe(true);
-      expect(response.activeMission).toBeNull();
+      expect(response).toBeNull();
     });
 
     it("should return active mission data when mission is set", async () => {
@@ -100,15 +97,13 @@ describe("Backend Active Mission API Integration Tests", () => {
         responseType: "ActiveMissionResponse",
         auth: true,
         customValidator: (data) => {
-          expect(data.success).toBe(true);
-          expect(data.activeMission).toBeDefined();
-          expect(data.activeMission?.missionId).toBe(missionData.id.toLowerCase());
-          expect(data.activeMission?.activatedAt).toBeDefined();
-          expect(data.message).toBe("Active mission retrieved successfully");
+          expect(data).toBeDefined();
+          expect(data?.missionId).toBe(missionData.id.toLowerCase());
+          expect(data?.activatedAt).toBeDefined();
         },
       });
 
-      expect(response.activeMission?.missionId).toBe(missionData.id.toLowerCase());
+      expect(response?.missionId).toBe(missionData.id.toLowerCase());
     });
 
     it("should handle service errors gracefully", async () => {
@@ -121,9 +116,7 @@ describe("Backend Active Mission API Integration Tests", () => {
         auth: true,
       });
 
-      expect(response).toHaveProperty("success");
-      expect(response).toHaveProperty("activeMission");
-      expect(response).toHaveProperty("message");
+      expect(response === null || typeof response === "object").toBe(true);
     });
   });
 
@@ -149,17 +142,13 @@ describe("Backend Active Mission API Integration Tests", () => {
         responseType: "ActiveMissionResponse",
         auth: true,
         customValidator: (data) => {
-          expect(data.success).toBe(true);
-          expect(data.activeMission).toBeDefined();
-          expect(data.activeMission?.missionId).toBe(missionData.id.toLowerCase());
-          expect(data.activeMission?.activatedAt).toBeDefined();
-          expect(data.activatedAt).toBeDefined();
-          expect(data.message).toBe("Mission activated successfully");
+          expect(data).toBeDefined();
+          expect(data?.missionId).toBe(missionData.id.toLowerCase());
+          expect(data?.activatedAt).toBeDefined();
         },
       });
 
-      expect(response.success).toBe(true);
-      expect(response.activeMission?.missionId).toBe(missionData.id.toLowerCase());
+      expect(response?.missionId).toBe(missionData.id.toLowerCase());
     });
 
     it("should reject mission creation with uppercase ID", async () => {
@@ -248,7 +237,7 @@ describe("Backend Active Mission API Integration Tests", () => {
         auth: true,
       });
 
-      expect(secondResponse.activeMission?.activatedAt).not.toBe(firstResponse.activeMission?.activatedAt);
+      expect(secondResponse?.activatedAt).not.toBe(firstResponse?.activatedAt);
     });
 
     it("should switch between different missions", async () => {
@@ -294,7 +283,7 @@ describe("Backend Active Mission API Integration Tests", () => {
         auth: true,
       });
 
-      expect(response.activeMission?.missionId).toBe(mission2.id.toLowerCase());
+      expect(response?.missionId).toBe(mission2.id.toLowerCase());
     });
   });
 
@@ -328,15 +317,11 @@ describe("Backend Active Mission API Integration Tests", () => {
         responseType: "ActiveMissionResponse",
         auth: true,
         customValidator: (data) => {
-          expect(data.success).toBe(true);
-          expect(data.activeMission).toBeNull();
-          expect(data.deactivatedAt).toBeDefined();
-          expect(data.message).toBe("Mission deactivated successfully");
+          expect(data).toBeNull();
         },
       });
 
-      expect(response.success).toBe(true);
-      expect(response.activeMission).toBeNull();
+      expect(response).toBeNull();
     });
 
     it("should handle clearing when no active mission exists", async () => {
@@ -347,14 +332,11 @@ describe("Backend Active Mission API Integration Tests", () => {
         responseType: "ActiveMissionResponse",
         auth: true,
         customValidator: (data) => {
-          expect(data.success).toBe(true);
-          expect(data.activeMission).toBeNull();
-          expect(data.deactivatedAt).toBeDefined();
-          expect(data.message).toBe("Mission deactivated successfully");
+          expect(data).toBeNull();
         },
       });
 
-      expect(response.success).toBe(true);
+      expect(response).toBeNull();
     });
 
     it("should verify mission is actually cleared", async () => {
@@ -396,7 +378,7 @@ describe("Backend Active Mission API Integration Tests", () => {
         auth: true,
       });
 
-      expect(getResponse.activeMission).toBeNull();
+      expect(getResponse).toBeNull();
     });
   });
 
@@ -421,7 +403,7 @@ describe("Backend Active Mission API Integration Tests", () => {
         responseType: "ActiveMissionResponse",
         auth: true,
       });
-      expect(initialGet.activeMission).toBeNull();
+      expect(initialGet).toBeNull();
 
       // Set active mission
       const setResponse = await testEndpoint({
@@ -432,7 +414,7 @@ describe("Backend Active Mission API Integration Tests", () => {
         responseType: "ActiveMissionResponse",
         auth: true,
       });
-      expect(setResponse.activeMission?.missionId).toBe(createdMission.id);
+      expect(setResponse?.missionId).toBe(createdMission.id);
 
       // Get active mission
       const getResponse = await testEndpoint({
@@ -442,8 +424,8 @@ describe("Backend Active Mission API Integration Tests", () => {
         responseType: "ActiveMissionResponse",
         auth: true,
       });
-      expect(getResponse.activeMission?.missionId).toBe(createdMission.id);
-      expect(getResponse.activeMission?.activatedAt).toBe(setResponse.activeMission?.activatedAt);
+      expect(getResponse?.missionId).toBe(createdMission.id);
+      expect(getResponse?.activatedAt).toBe(setResponse?.activatedAt);
 
       // Clear active mission
       const clearResponse = await testEndpoint({
@@ -453,7 +435,7 @@ describe("Backend Active Mission API Integration Tests", () => {
         responseType: "ActiveMissionResponse",
         auth: true,
       });
-      expect(clearResponse.activeMission).toBeNull();
+      expect(clearResponse).toBeNull();
 
       // Verify cleared
       const finalGet = await testEndpoint({
@@ -463,7 +445,7 @@ describe("Backend Active Mission API Integration Tests", () => {
         responseType: "ActiveMissionResponse",
         auth: true,
       });
-      expect(finalGet.activeMission).toBeNull();
+      expect(finalGet).toBeNull();
     });
 
     it("should handle multiple mission switches", async () => {
@@ -504,8 +486,8 @@ describe("Backend Active Mission API Integration Tests", () => {
           auth: true,
         });
 
-        expect(getResponse.activeMission?.missionId).toBe(mission.id.toLowerCase());
-        expect(getResponse.activeMission?.missionId).toBe(setResponse.activeMission?.missionId);
+        expect(getResponse?.missionId).toBe(mission.id.toLowerCase());
+        expect(getResponse?.missionId).toBe(setResponse?.missionId);
       }
     });
   });
@@ -519,19 +501,14 @@ describe("Backend Active Mission API Integration Tests", () => {
         responseType: "ActiveMissionResponse",
         auth: true,
         customValidator: (data) => {
-          // Validate required fields
-          expect(data).toHaveProperty("success");
-          expect(data).toHaveProperty("activeMission");
-          expect(data).toHaveProperty("message");
-          expect(typeof data.success).toBe("boolean");
-          expect(typeof data.message).toBe("string");
-
-          // activeMission can be null or object
-          if (data.activeMission !== null) {
-            expect(data.activeMission).toHaveProperty("missionId");
-            expect(data.activeMission).toHaveProperty("activatedAt");
-            expect(typeof data.activeMission.missionId).toBe("string");
-            expect(typeof data.activeMission.activatedAt).toBe("string");
+          // Data can be null or the direct active mission object.
+          if (data !== null) {
+            expect(data).toHaveProperty("missionId");
+            expect(data).toHaveProperty("activatedAt");
+            expect(data).toHaveProperty("state");
+            expect(data).toHaveProperty("lastStateUpdate");
+            expect(typeof data.missionId).toBe("string");
+            expect(typeof data.activatedAt).toBe("string");
           }
         },
       });
@@ -610,8 +587,8 @@ describe("Backend Active Mission API Integration Tests", () => {
 
       // Both operations should complete successfully
       const [setResult, clearResult] = await Promise.all([setPromise, clearPromise]);
-      expect(setResult.success).toBe(true);
-      expect(clearResult.success).toBe(true);
+      expect(setResult?.missionId).toBe(missionData.id.toLowerCase());
+      expect(clearResult).toBeNull();
     });
 
     it("should maintain data consistency across operations", async () => {
@@ -645,8 +622,8 @@ describe("Backend Active Mission API Integration Tests", () => {
           auth: true,
         });
 
-        expect(getResponse.activeMission?.missionId).toBe(setResponse.activeMission?.missionId);
-        expect(getResponse.activeMission?.activatedAt).toBe(setResponse.activeMission?.activatedAt);
+        expect(getResponse?.missionId).toBe(setResponse?.missionId);
+        expect(getResponse?.activatedAt).toBe(setResponse?.activatedAt);
       }
     });
 
@@ -671,7 +648,7 @@ describe("Backend Active Mission API Integration Tests", () => {
         auth: true,
       });
 
-      expect(response.activeMission?.missionId).toBe(missionData.id.toLowerCase());
+      expect(response?.missionId).toBe(missionData.id.toLowerCase());
     });
   });
 
@@ -710,7 +687,7 @@ describe("Backend Active Mission API Integration Tests", () => {
         auth: true,
       });
 
-      expect(response.activeMission?.missionId).toBe(missionData.id.toLowerCase());
+      expect(response?.missionId).toBe(missionData.id.toLowerCase());
     });
   });
 });

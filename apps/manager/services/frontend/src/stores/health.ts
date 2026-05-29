@@ -1,6 +1,6 @@
-import { atom } from 'nanostores';
-import type { HealthState, HealthServer } from '../types';
-import { config } from '../config';
+import { atom } from "nanostores";
+import type { HealthState, HealthServer } from "../types";
+import { config } from "../config";
 
 // Health state store
 export const healthStore = atom<HealthState>({
@@ -29,10 +29,10 @@ export const addServer = (server: HealthServer) => {
 
 export const updateServer = (serverId: string, updatedServer: Partial<HealthServer>) => {
   const currentState = healthStore.get();
-  const updatedServers = currentState.servers.map(server =>
-    server.id === serverId ? { ...server, ...updatedServer } : server
+  const updatedServers = currentState.servers.map((server) =>
+    server.id === serverId ? { ...server, ...updatedServer } : server,
   );
-  
+
   healthStore.set({
     ...currentState,
     servers: updatedServers,
@@ -42,8 +42,8 @@ export const updateServer = (serverId: string, updatedServer: Partial<HealthServ
 
 export const removeServer = (serverId: string) => {
   const currentState = healthStore.get();
-  const filteredServers = currentState.servers.filter(server => server.id !== serverId);
-  
+  const filteredServers = currentState.servers.filter((server) => server.id !== serverId);
+
   healthStore.set({
     ...currentState,
     servers: filteredServers,
@@ -77,34 +77,34 @@ export const refreshHealthData = async () => {
 // Helper functions
 export const getServerById = (serverId: string): HealthServer | undefined => {
   const currentState = healthStore.get();
-  return currentState.servers.find(server => server.id === serverId);
+  return currentState.servers.find((server) => server.id === serverId);
 };
 
 export const getHealthyServersCount = (): number => {
   const currentState = healthStore.get();
-  return currentState.servers.filter(server => server.status === 'healthy').length;
+  return currentState.servers.filter((server) => server.status === "healthy").length;
 };
 
 export const getWarningServersCount = (): number => {
   const currentState = healthStore.get();
-  return currentState.servers.filter(server => server.status === 'warning').length;
+  return currentState.servers.filter((server) => server.status === "warning").length;
 };
 
 export const getCriticalServersCount = (): number => {
   const currentState = healthStore.get();
-  return currentState.servers.filter(server => server.status === 'critical').length;
+  return currentState.servers.filter((server) => server.status === "critical").length;
 };
 
 export const getOverallHealthStatus = () => {
   const currentState = healthStore.get();
   const servers = currentState.servers;
-  
-  if (servers.length === 0) return 'unknown';
-  
-  const hasCritical = servers.some(server => server.status === 'critical');
-  const hasWarning = servers.some(server => server.status === 'warning');
-  
-  if (hasCritical) return 'critical';
-  if (hasWarning) return 'warning';
-  return 'healthy';
+
+  if (servers.length === 0) return "unknown";
+
+  const hasCritical = servers.some((server) => server.status === "critical");
+  const hasWarning = servers.some((server) => server.status === "warning");
+
+  if (hasCritical) return "critical";
+  if (hasWarning) return "warning";
+  return "healthy";
 };

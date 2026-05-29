@@ -14,7 +14,7 @@ export const TagSchema = z.object({
       {
         required_error: "Tag values list is required",
         invalid_type_error: "Tag values must be an array",
-      }
+      },
     )
     .default([]),
 });

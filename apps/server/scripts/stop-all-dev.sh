@@ -113,15 +113,7 @@ if [[ ! -f "docker-compose.dev.yml" ]]; then
     exit 1
 fi
 
-# Detect devcontainer environment (docker-outside-of-docker)
 COMPOSE_FILES="-f docker-compose.yml -f docker-compose.dev.yml"
-
-if [[ -n "${REMOTE_CONTAINERS:-}" ]] || [[ "$PWD" == /workspaces/* ]]; then
-    if [[ -f "docker-compose.devcontainer.yml" ]]; then
-        # Use devcontainer.yml INSTEAD of dev.yml (not in addition to)
-        COMPOSE_FILES="-f docker-compose.yml -f docker-compose.devcontainer.yml"
-    fi
-fi
 
 print_status "Stopping Odyssey Health Development Environment..."
 echo ""

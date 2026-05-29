@@ -157,8 +157,8 @@ export function performanceMonitor(req: Request, res: Response, next: NextFuncti
     const logMessage = isError
       ? "Request completed with error"
       : isSlowRequest
-      ? "Slow request detected"
-      : "Request completed";
+        ? "Slow request detected"
+        : "Request completed";
 
     log[logLevel](logMessage, {
       requestId,

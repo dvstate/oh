@@ -1,15 +1,27 @@
 {
   "name": "@odyssey/contracts",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "Shared Odyssey Health wire/data contracts.",
   "type": "module",
+  "exports": {
+    "./schemas": {
+      "types": "./generated/typescript/types.d.ts",
+      "import": "./generated/typescript/schemas.js"
+    }
+  },
+  "typesVersions": {
+    "*": {
+      "schemas": ["generated/typescript/types.d.ts"]
+    }
+  },
   "scripts": {
-    "build": "node ./scripts/placeholder.mjs build",
+    "build": "pnpm run contracts:generate",
     "clean": "node ./scripts/placeholder.mjs clean",
-    "contracts:check": "node ./scripts/placeholder.mjs contracts:check",
-    "lint": "node ./scripts/placeholder.mjs lint",
-    "test": "node ./scripts/placeholder.mjs test",
-    "typecheck": "node ./scripts/placeholder.mjs typecheck"
+    "contracts:check": "node ./scripts/check.mjs",
+    "contracts:generate": "node ./scripts/generate.mjs",
+    "lint": "node ./scripts/check.mjs --banners-only",
+    "test": "node ./scripts/check.mjs",
+    "typecheck": "node ./scripts/check.mjs --banners-only"
   }
 }

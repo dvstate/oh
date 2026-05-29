@@ -32,12 +32,7 @@ const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
       case "danger":
         return {
           icon: (
-            <svg
-              className="w-6 h-6 text-red-600"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
+            <svg className="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -46,19 +41,13 @@ const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
               />
             </svg>
           ),
-          confirmButtonClass:
-            "bg-red-600 hover:bg-red-700 focus:ring-red-500 text-white",
+          confirmButtonClass: "bg-red-600 hover:bg-red-700 focus:ring-red-500 text-white",
           iconBgClass: "bg-red-100 dark:bg-red-900",
         };
       case "warning":
         return {
           icon: (
-            <svg
-              className="w-6 h-6 text-yellow-600"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
+            <svg className="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -67,19 +56,13 @@ const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
               />
             </svg>
           ),
-          confirmButtonClass:
-            "bg-yellow-600 hover:bg-yellow-700 focus:ring-yellow-500 text-white",
+          confirmButtonClass: "bg-yellow-600 hover:bg-yellow-700 focus:ring-yellow-500 text-white",
           iconBgClass: "bg-yellow-100 dark:bg-yellow-900",
         };
       default:
         return {
           icon: (
-            <svg
-              className="w-6 h-6 text-blue-600"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
+            <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -88,8 +71,7 @@ const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
               />
             </svg>
           ),
-          confirmButtonClass:
-            "bg-blue-600 hover:bg-blue-700 focus:ring-blue-500 text-white",
+          confirmButtonClass: "bg-blue-600 hover:bg-blue-700 focus:ring-blue-500 text-white",
           iconBgClass: "bg-blue-100 dark:bg-blue-900",
         };
     }
@@ -107,9 +89,7 @@ const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
         </div>
         <div className="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
           <div className="mt-2">
-            <p className="text-sm text-gray-500 dark:text-gray-400">
-              {message}
-            </p>
+            <p className="text-sm text-gray-500 dark:text-gray-400">{message}</p>
           </div>
         </div>
       </div>

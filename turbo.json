@@ -35,7 +35,7 @@
     },
     "test": {
       "dependsOn": ["^build"],
-      "outputs": ["coverage/**", "test-results/**"]
+      "outputs": ["coverage/**", "test-results/**", ".pytest_cache/**"]
     },
     "typecheck": {
       "dependsOn": ["^build"],

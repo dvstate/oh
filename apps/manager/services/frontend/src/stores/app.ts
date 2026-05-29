@@ -1,6 +1,6 @@
-import { atom } from 'nanostores';
-import type { AppState } from '../types';
-import { config } from '../config';
+import { atom } from "nanostores";
+import type { AppState } from "../types";
+import { config } from "../config";
 
 // App state store
 export const appStore = atom<AppState>({
@@ -28,7 +28,7 @@ export const clearError = () => {
   setError(null);
 };
 
-export const setAppTheme = (theme: 'light' | 'dark') => {
+export const setAppTheme = (theme: "light" | "dark") => {
   appStore.set({
     ...appStore.get(),
     theme,
@@ -38,7 +38,7 @@ export const setAppTheme = (theme: 'light' | 'dark') => {
 // Helper functions
 export const showError = (message: string, duration: number = 5000) => {
   setError(message);
-  
+
   // Auto-clear error after duration
   if (duration > 0) {
     setTimeout(() => {
@@ -54,7 +54,7 @@ export const withLoading = async <T>(asyncFn: () => Promise<T>): Promise<T> => {
     clearError(); // Clear any previous errors on success
     return result;
   } catch (error) {
-    const errorMessage = error instanceof Error ? error.message : 'An unexpected error occurred';
+    const errorMessage = error instanceof Error ? error.message : "An unexpected error occurred";
     setError(errorMessage);
     throw error;
   } finally {

@@ -79,11 +79,11 @@ const ServerConfiguration: React.FC<ServerConfigurationProps> = ({ serverId }) =
         setError(
           `Server authorization failed: The remote server does not recognize this Manager's public key. ` +
             `This is expected for newly added servers that haven't been configured yet. ` +
-            `You may need to bootstrap the server or add this Manager's public key to the server's configuration.`
+            `You may need to bootstrap the server or add this Manager's public key to the server's configuration.`,
         );
       } else if (errorMessage.includes("Connection timeout") || errorMessage.includes("Failed to fetch")) {
         setError(
-          `Unable to connect to server at ${server.baseUrl}:${server.port}. Please check the server address and ensure it's running.`
+          `Unable to connect to server at ${server.baseUrl}:${server.port}. Please check the server address and ensure it's running.`,
         );
       } else {
         setError(errorMessage);

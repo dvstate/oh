@@ -1,0 +1,53 @@
+{
+  "exportVersion": "1.0",
+  "exportDate": "2026-05-28T00:00:00.000Z",
+  "schemaVersion": "1.0.0",
+  "mission": {
+    "id": "demo_mission",
+    "name": "Demo Mission",
+    "servers": [
+      {
+        "id": "odyssey_server",
+        "name": "Odyssey Server",
+        "url": "http://127.0.0.1",
+        "port": 8000,
+        "publishers": [
+          {
+            "id": "cpu_stats",
+            "name": "CPU Stats",
+            "sensors": [
+              {
+                "id": "cpu_stats",
+                "fields": [{ "id": "cpu_percent", "type": "FLOAT" }],
+                "tags": [{ "id": "host", "values": ["demo"] }]
+              }
+            ]
+          }
+        ],
+        "healthChecks": [
+          {
+            "id": "cpu_percent",
+            "prettyName": "CPU Usage",
+            "prettyDesc": "CPU usage threshold",
+            "defaultStatus": "UNKNOWN",
+            "ruleEvaluation": "WORST",
+            "rules": [
+              {
+                "conditions": [{ "sensorId": "cpu_stats", "fieldId": "cpu_percent", "operator": "LessThan", "value": 80 }],
+                "conditionLogic": "AND",
+                "status": "HEALTHY"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "dashboards": [
+      {
+        "id": "overview",
+        "name": "Overview",
+        "healthCheckIds": [{ "serverId": "odyssey_server", "healthCheckId": "cpu_percent" }]
+      }
+    ]
+  }
+}

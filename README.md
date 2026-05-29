@@ -1,97 +1,79 @@
 # Odyssey Health
 
-Monorepo for Odyssey Health manager, server, shared contracts, infrastructure,
-and integration tests.
+Odyssey Health is a distributed health monitoring system for missions,
+publishers, sensors, alerts, and operational health checks. This repository
+contains the Manager web application, the Odyssey Server services, shared
+contracts, infrastructure, and integration tooling.
 
-## Status
+## Start Here
 
-The monorepo shell exists and application code has been copied into
-`apps/manager` and `apps/server`. The manager builds and unit tests run from the
-new location. Server syntax compilation runs from the new location; server lint
-and pytest require the root devcontainer or another Python 3.10+ environment.
-See [MONOREPO_MIGRATION_PLAN.md](./MONOREPO_MIGRATION_PLAN.md) for detailed
-phase status and progress notes.
+- [Documentation Home](./docs/README.md)
+- [Manager Overview](./docs/user/manager-overview.md)
+- [Odyssey Server Overview](./docs/user/server-overview.md)
+- [Architecture Overview](./docs/architecture/overview.md)
+- [Developer Getting Started](./docs/developer/getting-started.md)
+- [Commands Reference](./docs/developer/commands.md)
+- [Publisher Simulator](./docs/tools/publisher-simulator.md)
 
-## Layout
+## Repository Layout
 
 ```text
 apps/
-  manager/        # Odyssey Health Manager app
-  server/         # Odyssey Health Server app
+  manager/        # Manager browser app, backend API, nginx config, shared TS models
+  server/         # Odyssey Server API, workers, shared Python models, server tools
 packages/
-  contracts/      # Shared language-neutral contracts
+  contracts/      # Canonical cross-app JSON Schema contracts and generated artifacts
 infra/
-  compose/        # Docker Compose orchestration
-  docker/         # Shared Docker support assets
+  compose/        # Root Docker Compose orchestration
+  docker/         # Shared Docker build assets
 tests/
-  integration/    # Full-system integration tests
+  integration/    # Full-system smoke and browser tests
 scripts/          # Repo-level automation
-docs/             # Monorepo and system documentation
+docs/             # User, operator, developer, and tool documentation
+examples/         # Reusable sample data for demos, docs, and manual testing
 ```
 
-## Tooling
+## Common Commands
 
-- pnpm workspaces for package layout.
-- Turborepo for task orchestration and caching.
-- Changesets for package/app versioning and changelogs.
-- GitLab CI for CI/CD execution.
-- Docker and Docker Compose for runtime packaging and integration environments.
-
-## Planned Commands
-
-Common root commands:
+Run commands from the repository root, preferably inside the devcontainer.
 
 ```sh
 pnpm install
-pnpm lint
-pnpm test
-pnpm build
-pnpm typecheck
-pnpm contracts:build
-pnpm integration:test
-pnpm changeset
-```
-
-Migration-stage app commands:
-
-```sh
-pnpm build:apps
-pnpm typecheck:apps
-pnpm manager:build
-pnpm manager:test
-pnpm server:build
 pnpm server:install
-pnpm server:lint
-pnpm server:test
-pnpm compose:config
+pnpm check
 pnpm compose:up
-pnpm compose:down
+pnpm integration:test
+pnpm integration:test:browser
 ```
 
-## Devcontainer
+Use `pnpm check` as the normal pre-commit gate. Use `pnpm check:full` when the
+Compose stack is available and live-stack smoke/browser verification is needed.
 
-Open the monorepo root in VS Code and use the root `.devcontainer/`
-configuration. Its post-create bootstrap installs pnpm dependencies, creates
-`apps/server/.venv`, installs server Python development dependencies, and builds
-the manager shared package.
+## Local Services
 
-The server dependency installer requires Python 3.10 or newer because the test
-tooling uses `pytest>=9`. The root devcontainer uses Python 3.11.
+When the development stack is running, the primary endpoints are:
 
-## Compose
+| Service        | URL                                   |
+| -------------- | ------------------------------------- |
+| Manager UI     | `http://localhost:6500`               |
+| Manager API    | Proxied through Manager UI/nginx      |
+| Odyssey Server | `http://localhost:8000/system/health` |
+| InfluxDB       | `http://localhost:8087/ping`          |
 
-Root compose commands use the files under `infra/compose/`.
+See [Services and Ports](./docs/operator/services-and-ports.md) for the full
+runtime map.
 
-- `pnpm compose:config` renders the development stack configuration.
-- `pnpm compose:up` starts the development stack with builds.
-- `pnpm compose:down` stops the development stack.
-- `pnpm compose:config:test` renders the test stack configuration.
+## Documentation Sets
 
-The initial compose migration keeps the original app compose files in place
-while the root stack is verified. The root stack image build has been verified;
-container startup and runtime health checks still need a separate pass.
-
-## Migration Principle
-
-Deployable units live under `apps/`. Shared contracts and libraries live under
-`packages/`. Runtime orchestration lives under `infra/`.
+- [User Docs](./docs/user/overview.md): concepts and workflows for using
+  Manager and understanding Odyssey Server.
+- [Operator Docs](./docs/operator/overview.md): configuration, services,
+  Docker Compose, credentials, health checks, and troubleshooting.
+- [Developer Docs](./docs/developer/overview.md): repository structure,
+  commands, devcontainer setup, testing, contracts, generated files, and
+  contribution rules.
+- [Architecture Docs](./docs/architecture/overview.md): runtime topology,
+  system data flow, Manager architecture, Server architecture, and Mermaid
+  diagrams.
+- [Tool Docs](./docs/tools/README.md): publisher simulator and integration test
+  tooling.

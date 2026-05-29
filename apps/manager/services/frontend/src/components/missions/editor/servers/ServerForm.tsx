@@ -21,7 +21,7 @@ const ServerForm: React.FC<ServerFormProps> = ({ server, onSave, onCancel, editM
       allowUnauthenticatedPublishers: false,
       publishers: [],
       healthChecks: [],
-    }
+    },
   );
 
   const [errors, setErrors] = useState<Record<string, string>>({});

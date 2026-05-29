@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://odyssey-health.local/contracts/mission-export.schema.json",
+  "title": "MissionExport",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["exportVersion", "exportDate", "schemaVersion", "mission"],
+  "properties": {
+    "exportVersion": { "type": "string" },
+    "exportDate": { "type": "string", "format": "date-time" },
+    "schemaVersion": { "type": "string" },
+    "mission": { "$ref": "./mission.schema.json" }
+  }
+}

@@ -245,7 +245,7 @@ export const settingsActions = {
       settings: {
         ...current.settings,
         servers: current.settings.servers.map((server) =>
-          server.id === serverId ? { ...server, ...updates } : server
+          server.id === serverId ? { ...server, ...updates } : server,
         ),
       },
     });

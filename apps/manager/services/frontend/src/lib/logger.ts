@@ -117,10 +117,10 @@ class BrowserLogger {
       level === LogLevel.ERROR
         ? "error"
         : level === LogLevel.WARN
-        ? "warn"
-        : level === LogLevel.DEBUG
-        ? "debug"
-        : "log";
+          ? "warn"
+          : level === LogLevel.DEBUG
+            ? "debug"
+            : "log";
 
     if (config.enableStructured && (metadata || error)) {
       // Structured logging with metadata

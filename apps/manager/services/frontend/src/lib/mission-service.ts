@@ -70,7 +70,7 @@ export class MissionService {
   // Get specific mission
   async getMission(missionId: string): Promise<Mission> {
     const response = await this.authService.authenticatedFetch(
-      `${this.baseUrl}/api/missions/${encodeURIComponent(missionId)}`
+      `${this.baseUrl}/api/missions/${encodeURIComponent(missionId)}`,
     );
 
     if (!response.ok) {
@@ -96,7 +96,7 @@ export class MissionService {
           "Content-Type": "application/json",
         },
         body: JSON.stringify(updateData),
-      }
+      },
     );
 
     if (!response.ok) {
@@ -118,7 +118,7 @@ export class MissionService {
       `${this.baseUrl}/api/missions/${encodeURIComponent(missionId)}`,
       {
         method: "DELETE",
-      }
+      },
     );
 
     if (!response.ok) {

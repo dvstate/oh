@@ -180,6 +180,14 @@ class RuleEvaluation(str, Enum):
     FIRST_MATCH = "FIRST_MATCH"  # Return status of first matching rule
 
 
+class FieldType(str, Enum):
+    """Publisher sensor field types accepted in mission configuration."""
+    STRING = "STRING"
+    INT = "INT"
+    FLOAT = "FLOAT"
+    BOOL = "BOOL"
+
+
 # Priority mapping for determining worst status
 HEALTH_STATUS_PRIORITY = {
     "UNKNOWN": 0,    # Lowest (indeterminate)
@@ -439,7 +447,7 @@ class PerformanceMetrics(BaseModel):
 class SensorField(BaseModel):
     """Sensor field definition"""
     id: str = Field(..., description="Field identifier")
-    type: str = Field(..., description="Field data type")
+    type: FieldType = Field(..., description="Field data type")
     description: Optional[str] = Field(None, description="Field description")
 
     @validator('id')

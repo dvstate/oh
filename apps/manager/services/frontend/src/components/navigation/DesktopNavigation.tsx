@@ -19,10 +19,7 @@ const DesktopNavigation: React.FC = () => {
     const handleClickOutside = (event: MouseEvent) => {
       if (openDropdown) {
         const dropdownElement = dropdownRefs.current[openDropdown];
-        if (
-          dropdownElement &&
-          !dropdownElement.contains(event.target as Node)
-        ) {
+        if (dropdownElement && !dropdownElement.contains(event.target as Node)) {
           setOpenDropdown(null);
         }
       }
@@ -126,9 +123,7 @@ const DesktopNavigation: React.FC = () => {
           <span>{item.label}</span>
           {hasChildren && (
             <Icons.FiChevronDown
-              className={`w-4 h-4 transition-transform duration-200 ${
-                isOpen ? "rotate-180" : ""
-              }`}
+              className={`w-4 h-4 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
             />
           )}
         </button>
@@ -139,12 +134,7 @@ const DesktopNavigation: React.FC = () => {
             <div className="py-1">
               {item.children?.map((subItem) => {
                 if (subItem.type === "separator") {
-                  return (
-                    <div
-                      key={subItem.id}
-                      className="border-t border-gray-200 dark:border-gray-600 my-1"
-                    />
-                  );
+                  return <div key={subItem.id} className="border-t border-gray-200 dark:border-gray-600 my-1" />;
                 }
 
                 return (
@@ -158,9 +148,7 @@ const DesktopNavigation: React.FC = () => {
                       <div className="flex-1">
                         <div className="font-medium">{subItem.label}</div>
                         {subItem.description && (
-                          <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                            {subItem.description}
-                          </div>
+                          <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">{subItem.description}</div>
                         )}
                       </div>
                     </div>
@@ -176,11 +164,7 @@ const DesktopNavigation: React.FC = () => {
 
   const filteredItems = filterMenuItems(desktopNavigationConfig.items);
 
-  return (
-    <nav className="flex items-center space-x-1">
-      {filteredItems.map(renderMenuItem)}
-    </nav>
-  );
+  return <nav className="flex items-center space-x-1">{filteredItems.map(renderMenuItem)}</nav>;
 };
 
 export default DesktopNavigation;

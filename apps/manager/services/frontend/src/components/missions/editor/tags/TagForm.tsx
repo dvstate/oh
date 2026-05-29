@@ -15,7 +15,7 @@ const TagForm: React.FC<TagFormProps> = ({ initialData, onSave, onCancel, existi
       id: "",
       description: "",
       values: [],
-    }
+    },
   );
   const [errors, setErrors] = useState<Record<string, string>>({});
 

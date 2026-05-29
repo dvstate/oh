@@ -16,8 +16,8 @@ import {
   HealthCheckGroupSchema,
   ApiResponseSchema,
   PaginatedResponseSchema,
-  ActiveMissionResponseSchema,
-} from "../../shared/schemas/index";
+  ActiveMissionSchema,
+} from "@odyssey/shared";
 
 // Type registry for runtime validation
 export type ValidatableType =
@@ -90,7 +90,7 @@ export function validateType(data: any, expectedType: ValidatableType): boolean 
       case "PaginatedResponse":
         return PaginatedResponseSchema.safeParse(data).success;
       case "ActiveMissionResponse":
-        return ActiveMissionResponseSchema.safeParse(data).success;
+        return ActiveMissionSchema.nullable().safeParse(data).success;
       default:
         throw new Error(`Unknown type: ${expectedType}`);
     }
@@ -168,7 +168,7 @@ export function getValidationError(data: any, expectedType: ValidatableType): st
         result = PaginatedResponseSchema.safeParse(data);
         break;
       case "ActiveMissionResponse":
-        result = ActiveMissionResponseSchema.safeParse(data);
+        result = ActiveMissionSchema.nullable().safeParse(data);
         break;
       default:
         return `Unknown type: ${expectedType}`;

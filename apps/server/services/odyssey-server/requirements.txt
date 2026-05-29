@@ -7,5 +7,5 @@ python-multipart==0.0.6
 bcrypt==4.1.2
 PyJWT==2.8.0
 cryptography==41.0.7
-psutil==5.9.6
+psutil==7.0.0
 influxdb-client==1.38.0

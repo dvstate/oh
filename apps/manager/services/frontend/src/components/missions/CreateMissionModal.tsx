@@ -1,8 +1,5 @@
 import React, { useState, useEffect } from "react";
-import {
-  generateMissionId,
-  validateMissionName,
-} from "../../util/mission-utils";
+import { generateMissionId, validateMissionName } from "../../util/mission-utils";
 import { missionActions } from "../../stores/missions";
 
 interface CreateMissionModalProps {
@@ -11,11 +8,7 @@ interface CreateMissionModalProps {
   onSuccess: (missionId: string) => void;
 }
 
-export const CreateMissionModal: React.FC<CreateMissionModalProps> = ({
-  isOpen,
-  onClose,
-  onSuccess,
-}) => {
+export const CreateMissionModal: React.FC<CreateMissionModalProps> = ({ isOpen, onClose, onSuccess }) => {
   const [missionName, setMissionName] = useState("");
   const [generatedId, setGeneratedId] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -65,8 +58,7 @@ export const CreateMissionModal: React.FC<CreateMissionModalProps> = ({
       onSuccess(newMission.id);
       onClose();
     } catch (err) {
-      const errorMessage =
-        err instanceof Error ? err.message : "Failed to create mission";
+      const errorMessage = err instanceof Error ? err.message : "Failed to create mission";
       setError(errorMessage);
     } finally {
       setIsLoading(false);
@@ -97,26 +89,14 @@ export const CreateMissionModal: React.FC<CreateMissionModalProps> = ({
       <div className="bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-md w-full">
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
-            Create New Mission
-          </h2>
+          <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Create New Mission</h2>
           <button
             onClick={handleClose}
             disabled={isLoading}
             className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 disabled:opacity-50"
           >
-            <svg
-              className="w-6 h-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M6 18L18 6M6 6l12 12"
-              />
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
@@ -124,10 +104,7 @@ export const CreateMissionModal: React.FC<CreateMissionModalProps> = ({
         {/* Form */}
         <form onSubmit={handleSubmit} className="p-6">
           <div className="mb-6">
-            <label
-              htmlFor="missionName"
-              className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
-            >
+            <label htmlFor="missionName" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
               Mission Name
             </label>
             <input
@@ -146,9 +123,7 @@ export const CreateMissionModal: React.FC<CreateMissionModalProps> = ({
               <div className="mt-2">
                 <span className="text-xs text-gray-500 dark:text-gray-400">
                   Mission ID:{" "}
-                  <code className="bg-gray-100 dark:bg-gray-700 px-1 py-0.5 rounded text-xs">
-                    {generatedId}
-                  </code>
+                  <code className="bg-gray-100 dark:bg-gray-700 px-1 py-0.5 rounded text-xs">{generatedId}</code>
                 </span>
               </div>
             )}
@@ -158,20 +133,14 @@ export const CreateMissionModal: React.FC<CreateMissionModalProps> = ({
           {error && (
             <div className="mb-4 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-md">
               <div className="flex">
-                <svg
-                  className="w-5 h-5 text-red-400 mr-2 flex-shrink-0"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                >
+                <svg className="w-5 h-5 text-red-400 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                   <path
                     fillRule="evenodd"
                     d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
                     clipRule="evenodd"
                   />
                 </svg>
-                <span className="text-sm text-red-700 dark:text-red-400">
-                  {error}
-                </span>
+                <span className="text-sm text-red-700 dark:text-red-400">{error}</span>
               </div>
             </div>
           )}

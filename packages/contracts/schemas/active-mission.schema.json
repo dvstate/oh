@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://odyssey-health.local/contracts/active-mission.schema.json",
+  "title": "ActiveMission",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["missionId", "activatedAt", "state", "lastStateUpdate"],
+  "properties": {
+    "missionId": { "type": ["string", "null"], "minLength": 1 },
+    "activatedAt": { "type": ["string", "null"], "format": "date-time" },
+    "state": { "$ref": "#/$defs/missionActivationState" },
+    "lastStateUpdate": { "type": "string", "format": "date-time" }
+  },
+  "$defs": {
+    "missionActivationState": {
+      "type": "string",
+      "enum": ["NO_ACTIVE_MISSION", "ACTIVATING_MISSION", "ACTIVATED_MISSION", "DEACTIVATING_MISSION"]
+    },
+    "setActiveMissionRequest": {
+      "title": "SetActiveMissionRequest",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["missionId"],
+      "properties": {
+        "missionId": { "type": "string", "minLength": 1 }
+      }
+    },
+    "updateActiveMissionStateRequest": {
+      "title": "UpdateActiveMissionStateRequest",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state"],
+      "properties": {
+        "state": { "$ref": "#/$defs/missionActivationState" }
+      }
+    }
+  }
+}

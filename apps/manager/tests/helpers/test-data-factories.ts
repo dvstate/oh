@@ -122,12 +122,20 @@ export function createTestServerData(overrides: Partial<Server> = {}): Server {
  * Create test Mission data
  */
 export function createTestMissionData(overrides: Partial<Mission> = {}): Mission {
+  const server = createTestServerData();
+  const dashboard = createTestDashboardData({
+    healthCheckIds: server.healthChecks.map((healthCheck) => ({
+      serverId: server.id,
+      healthCheckId: healthCheck.id,
+    })),
+  });
+
   return {
     id: generateId("mission"),
     name: "Test Mission",
     description: "A test mission for integration testing",
-    servers: [createTestServerData()],
-    dashboards: [createTestDashboardData()],
+    servers: [server],
+    dashboards: [dashboard],
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString(),
     ...overrides,
@@ -142,7 +150,7 @@ export function createTestDashboardData(overrides: Partial<Dashboard> = {}): Das
     id: generateId("dashboard"),
     name: "Test Dashboard",
     description: "A test dashboard for integration testing",
-    healthCheckIds: [generateId("healthcheck")],
+    healthCheckIds: [{ serverId: "test-server", healthCheckId: generateId("healthcheck") }],
     ...overrides,
   };
 }
@@ -255,14 +263,23 @@ export const MinimalTestData = {
     user_group: UserGroupSchema.enum.ReadOnlyUser,
   }),
 
-  mission: (): Mission => ({
-    id: generateId("mission"),
-    name: "Minimal Test Mission",
-    servers: [MinimalTestData.server()],
-    dashboards: [MinimalTestData.dashboard()],
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
-  }),
+  mission: (): Mission => {
+    const server = MinimalTestData.server();
+    const dashboard = MinimalTestData.dashboard();
+    dashboard.healthCheckIds = server.healthChecks.map((healthCheck) => ({
+      serverId: server.id,
+      healthCheckId: healthCheck.id,
+    }));
+
+    return {
+      id: generateId("mission"),
+      name: "Minimal Test Mission",
+      servers: [server],
+      dashboards: [dashboard],
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+    };
+  },
 
   server: (): Server => ({
     id: generateId("server"),
@@ -323,7 +340,7 @@ export const MinimalTestData = {
     id: "test",
     name: "Minimal Test Dashboard",
     description: "A minimal test dashboard",
-    healthCheckIds: [MinimalTestData.healthCheck().id],
+    healthCheckIds: [{ serverId: "test-server", healthCheckId: MinimalTestData.healthCheck().id }],
   }),
 
   activeMission: (): ActiveMission => ({
@@ -382,10 +399,20 @@ export const RelatedTestData = {
   completeMission: (): Mission => {
     const serverId = generateId("server");
     const dashboardId = generateId("dashboard");
+    const healthCheck = createTestHealthCheckData();
+    const server = createTestServerData({
+      id: serverId,
+      healthChecks: [healthCheck],
+    });
 
     return createTestMissionData({
-      servers: [createTestServerData({ id: serverId })],
-      dashboards: [createTestDashboardData({ id: dashboardId })],
+      servers: [server],
+      dashboards: [
+        createTestDashboardData({
+          id: dashboardId,
+          healthCheckIds: [{ serverId, healthCheckId: healthCheck.id }],
+        }),
+      ],
     });
   },
 

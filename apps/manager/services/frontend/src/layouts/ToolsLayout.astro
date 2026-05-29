@@ -1,5 +1,5 @@
 ---
-import BaseLayout from './BaseLayout.astro';
+import BaseLayout from "./BaseLayout.astro";
 
 export interface Props {
   title: string;
@@ -12,12 +12,12 @@ const { title, description } = Astro.props;
 <BaseLayout title={title} description={description}>
   <div class="min-h-screen bg-gray-50 dark:bg-gray-900">
     <!-- Header will be included from BaseLayout -->
-    
+
     <!-- Full-width main content area -->
     <main class="w-full">
       <slot />
     </main>
-    
+
     <!-- Footer will be included from BaseLayout -->
   </div>
 </BaseLayout>

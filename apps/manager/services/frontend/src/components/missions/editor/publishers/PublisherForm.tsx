@@ -26,7 +26,7 @@ const PublisherForm: React.FC<PublisherFormProps> = ({
       name: "",
       publicKey: "",
       sensors: [],
-    }
+    },
   );
   logger.debug("PublisherForm initialized", {
     publisherName: localPublisher.name,

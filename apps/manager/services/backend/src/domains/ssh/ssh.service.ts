@@ -50,7 +50,7 @@ export class SSHService {
     userId: string,
     username: string,
     params: SSHConnectionParams,
-    sendMessage: SendMessageCallback
+    sendMessage: SendMessageCallback,
   ): string {
     const sessionId = randomUUID();
 

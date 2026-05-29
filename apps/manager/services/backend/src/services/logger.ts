@@ -35,7 +35,7 @@ const developmentFormat = winston.format.combine(
     }
 
     return log;
-  })
+  }),
 );
 
 // Production format (structured JSON for log aggregation)
@@ -61,7 +61,7 @@ const productionFormat = winston.format.combine(
     };
 
     return JSON.stringify(logEntry);
-  })
+  }),
 );
 
 // Testing format (simple file format)
@@ -81,7 +81,7 @@ const testingFormat = winston.format.combine(
     }
 
     return log;
-  })
+  }),
 );
 
 // Create transports based on environment
@@ -93,7 +93,7 @@ if (nodeEnv !== "testing" || process.env.ENABLE_CONSOLE_LOGS === "true") {
     new winston.transports.Console({
       silent: silentLogs,
       format: nodeEnv === "production" ? productionFormat : developmentFormat,
-    })
+    }),
   );
 }
 
@@ -106,7 +106,7 @@ if (nodeEnv === "testing") {
     new winston.transports.File({
       filename: path.join(logsDir, `backend-test-${timestamp}.log`),
       format: testingFormat,
-    })
+    }),
   );
 
   // Separate error log for testing
@@ -115,7 +115,7 @@ if (nodeEnv === "testing") {
       filename: path.join(logsDir, `backend-test-errors-${timestamp}.log`),
       level: "error",
       format: testingFormat,
-    })
+    }),
   );
 } else if (nodeEnv === "production") {
   // Production: rotating logs with JSON format
@@ -126,7 +126,7 @@ if (nodeEnv === "testing") {
       maxSize: "20m",
       maxFiles: "14d",
       format: productionFormat,
-    })
+    }),
   );
 
   // Separate error log with rotation
@@ -138,7 +138,7 @@ if (nodeEnv === "testing") {
       maxFiles: "30d",
       level: "error",
       format: productionFormat,
-    })
+    }),
   );
 } else {
   // Development: simple file logging
@@ -146,7 +146,7 @@ if (nodeEnv === "testing") {
     new winston.transports.File({
       filename: path.join(logsDir, "app.log"),
       format: developmentFormat,
-    })
+    }),
   );
 
   transports.push(
@@ -154,7 +154,7 @@ if (nodeEnv === "testing") {
       filename: path.join(logsDir, "error.log"),
       level: "error",
       format: developmentFormat,
-    })
+    }),
   );
 }
 

@@ -21,7 +21,7 @@ const SensorForm: React.FC<SensorFormProps> = ({ sensor, onSave, onCancel, exist
       description: "",
       fields: [],
       tags: [],
-    }
+    },
   );
   const [errors, setErrors] = useState<Record<string, string>>({});
 

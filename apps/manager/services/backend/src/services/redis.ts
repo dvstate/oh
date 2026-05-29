@@ -130,7 +130,7 @@ export async function disconnectRedis(): Promise<void> {
  * Execute a Redis transaction
  */
 export async function executeTransaction<T>(
-  operations: (multi: ReturnType<RedisClientType["multi"]>) => void
+  operations: (multi: ReturnType<RedisClientType["multi"]>) => void,
 ): Promise<T[]> {
   const client = requireRedisClient();
   const multi = client.multi();

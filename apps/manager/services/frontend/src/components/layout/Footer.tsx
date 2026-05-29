@@ -14,9 +14,7 @@ const Footer: React.FC = () => {
               <span className="font-medium">{config.app.name}</span>
               <span className="ml-2">{config.app.version}</span>
             </div>
-            <div className="text-sm text-gray-500 dark:text-gray-500">
-              {config.app.description}
-            </div>
+            <div className="text-sm text-gray-500 dark:text-gray-500">{config.app.description}</div>
           </div>
 
           {/* Right side - Copyright and stage info */}
@@ -29,22 +27,18 @@ const Footer: React.FC = () => {
                     config.isDevelopment
                       ? "bg-green-500"
                       : config.isTesting
-                      ? "bg-yellow-500"
-                      : config.isStaging
-                      ? "bg-orange-500"
-                      : "bg-gray-500"
+                        ? "bg-yellow-500"
+                        : config.isStaging
+                          ? "bg-orange-500"
+                          : "bg-gray-500"
                   }`}
                 ></div>
-                <span className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">
-                  {config.stage}
-                </span>
+                <span className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">{config.stage}</span>
               </div>
             )}
 
             {/* Copyright */}
-            <div className="text-sm text-gray-500 dark:text-gray-500">
-              © {currentYear} HII
-            </div>
+            <div className="text-sm text-gray-500 dark:text-gray-500">© {currentYear} HII</div>
           </div>
         </div>
       </div>

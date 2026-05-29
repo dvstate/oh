@@ -335,8 +335,10 @@ describe("Missions API Integration Tests", () => {
             expect(Array.isArray(data.servers[0].healthChecks)).toBe(true);
             if (data.servers[0].healthChecks && data.servers[0].healthChecks.length > 0) {
               expect(data.servers[0].healthChecks[0]).toHaveProperty("id");
-              expect(data.servers[0].healthChecks[0]).toHaveProperty("type");
               expect(data.servers[0].healthChecks[0]).toHaveProperty("prettyName");
+              expect(data.servers[0].healthChecks[0]).toHaveProperty("defaultStatus");
+              expect(data.servers[0].healthChecks[0]).toHaveProperty("rules");
+              expect(data.servers[0].healthChecks[0]).toHaveProperty("ruleEvaluation");
             }
 
             // Validate nested publishers

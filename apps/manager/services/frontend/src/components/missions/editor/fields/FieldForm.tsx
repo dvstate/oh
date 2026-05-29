@@ -15,7 +15,7 @@ const FieldForm: React.FC<FieldFormProps> = ({ initialData, onSave, onCancel, ex
       id: "",
       description: "",
       type: "STRING",
-    }
+    },
   );
   const [errors, setErrors] = useState<Record<string, string>>({});
 

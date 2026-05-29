@@ -155,7 +155,7 @@ const SSHTerminalComponent: React.FC = () => {
     const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
     const wsHost = window.location.host;
     const wsUrl = `${protocol}//${wsHost}/api/ssh/ws?server=${encodeURIComponent(serverIp)}&port=${encodeURIComponent(
-      serverPort
+      serverPort,
     )}&username=${encodeURIComponent(sshUsername)}&token=${encodeURIComponent(token)}`;
 
     logger.websocket("Connecting to SSH WebSocket", wsHost, {

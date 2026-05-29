@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+.turbo/
+.astro/
+test-results/
+apps/manager/services/frontend/src/generated/
+packages/contracts/generated/
+apps/server/.venv/

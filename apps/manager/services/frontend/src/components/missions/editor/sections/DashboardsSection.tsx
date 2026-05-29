@@ -53,7 +53,7 @@ const DashboardsSection: React.FC<DashboardsSectionProps> = ({ mission, onMissio
 
     // Check if already added
     const alreadyExists = dashboard.healthCheckIds.some(
-      (ref) => ref.serverId === serverId && ref.healthCheckId === healthCheckId
+      (ref) => ref.serverId === serverId && ref.healthCheckId === healthCheckId,
     );
 
     if (alreadyExists) {
@@ -86,7 +86,7 @@ const DashboardsSection: React.FC<DashboardsSectionProps> = ({ mission, onMissio
     const updatedDashboard = {
       ...dashboard,
       healthCheckIds: dashboard.healthCheckIds.filter(
-        (ref) => !(ref.serverId === serverId && ref.healthCheckId === healthCheckId)
+        (ref) => !(ref.serverId === serverId && ref.healthCheckId === healthCheckId),
       ),
     };
 
@@ -127,7 +127,7 @@ const DashboardsSection: React.FC<DashboardsSectionProps> = ({ mission, onMissio
       healthCheckId: healthCheck.id,
       healthCheckName: healthCheck.prettyName,
       healthCheckType: healthCheck.type,
-    }))
+    })),
   );
 
   return (
@@ -379,7 +379,7 @@ const DashboardsSection: React.FC<DashboardsSectionProps> = ({ mission, onMissio
                                   </p>
                                   <span
                                     className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium flex-shrink-0 ${getTypeColor(
-                                      healthCheck.type
+                                      healthCheck.type,
                                     )}`}
                                   >
                                     {healthCheck.type}

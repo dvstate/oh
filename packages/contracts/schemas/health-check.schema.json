@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://odyssey-health.local/contracts/health-check.schema.json",
+  "title": "HealthCheck",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "prettyName", "prettyDesc", "defaultStatus", "rules", "ruleEvaluation"],
+  "properties": {
+    "id": { "$ref": "#/$defs/id" },
+    "prettyName": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "prettyDesc": { "type": "string", "minLength": 1, "maxLength": 1000 },
+    "defaultStatus": { "$ref": "#/$defs/healthStatus", "default": "UNKNOWN" },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/healthRule" }
+    },
+    "ruleEvaluation": { "$ref": "#/$defs/ruleEvaluation", "default": "WORST" },
+    "hash": { "type": "string" },
+    "lastModified": { "type": "string", "format": "date-time" }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "pattern": "^[a-z0-9_.-]+$"
+    },
+    "fieldId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^[a-zA-Z0-9_/-]+$"
+    },
+    "scalarValue": {
+      "type": ["string", "number", "boolean"]
+    },
+    "healthStatus": {
+      "type": "string",
+      "enum": ["HEALTHY", "DEGRADED", "WARNING", "CRITICAL", "UNKNOWN"]
+    },
+    "ruleStatus": {
+      "type": "string",
+      "enum": ["HEALTHY", "DEGRADED", "WARNING", "CRITICAL"]
+    },
+    "conditionOperator": {
+      "type": "string",
+      "enum": ["EqualTo", "NotEqualTo", "LessThan", "GreaterThan", "LessThanOrEqual", "GreaterThanOrEqual"]
+    },
+    "conditionLogic": {
+      "type": "string",
+      "enum": ["AND", "OR"],
+      "default": "AND"
+    },
+    "ruleEvaluation": {
+      "type": "string",
+      "enum": ["WORST", "FIRST_MATCH"],
+      "default": "WORST"
+    },
+    "condition": {
+      "title": "Condition",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sensorId", "fieldId", "operator", "value"],
+      "properties": {
+        "sensorId": { "type": "string", "minLength": 1 },
+        "fieldId": { "$ref": "#/$defs/fieldId" },
+        "tagValues": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "operator": { "$ref": "#/$defs/conditionOperator" },
+        "value": { "$ref": "#/$defs/scalarValue" }
+      }
+    },
+    "healthRule": {
+      "title": "HealthRule",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["conditions", "conditionLogic", "status"],
+      "properties": {
+        "conditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/condition" }
+        },
+        "conditionLogic": { "$ref": "#/$defs/conditionLogic" },
+        "status": { "$ref": "#/$defs/ruleStatus" }
+      }
+    }
+  }
+}

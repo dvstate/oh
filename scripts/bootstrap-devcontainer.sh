@@ -16,5 +16,7 @@ fi
 pnpm install
 bash scripts/install-server-python-deps.sh
 pnpm --dir apps/manager build:shared
+pnpm --dir tests/integration exec playwright install-deps chromium
+pnpm --dir tests/integration exec playwright install chromium
 
 echo "Devcontainer bootstrap complete."

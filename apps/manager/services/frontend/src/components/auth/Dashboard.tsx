@@ -23,12 +23,9 @@ export const Dashboard: React.FC = () => {
           Welcome back, {getUserShortDisplayName(user)}!
         </h1>
         <p className="mt-2 text-gray-600 dark:text-gray-400">
-          Monitor the health and status of all your Odyssey Health Server
-          instances.
+          Monitor the health and status of all your Odyssey Health Server instances.
         </p>
-        <div className="mt-2 text-sm text-gray-500 dark:text-gray-500">
-          Last login: {formatDate(user.last_login)}
-        </div>
+        <div className="mt-2 text-sm text-gray-500 dark:text-gray-500">Last login: {formatDate(user.last_login)}</div>
       </div>
 
       {/* Status Overview Cards */}
@@ -55,12 +52,8 @@ export const Dashboard: React.FC = () => {
                 </div>
               </div>
               <div className="ml-4">
-                <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
-                  Total Servers
-                </p>
-                <p className="text-2xl font-semibold text-gray-900 dark:text-white">
-                  0
-                </p>
+                <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Total Servers</p>
+                <p className="text-2xl font-semibold text-gray-900 dark:text-white">0</p>
               </div>
             </div>
           </div>
@@ -88,12 +81,8 @@ export const Dashboard: React.FC = () => {
                 </div>
               </div>
               <div className="ml-4">
-                <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
-                  Healthy
-                </p>
-                <p className="text-2xl font-semibold text-green-600 dark:text-green-400">
-                  0
-                </p>
+                <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Healthy</p>
+                <p className="text-2xl font-semibold text-green-600 dark:text-green-400">0</p>
               </div>
             </div>
           </div>
@@ -121,12 +110,8 @@ export const Dashboard: React.FC = () => {
                 </div>
               </div>
               <div className="ml-4">
-                <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
-                  Warning
-                </p>
-                <p className="text-2xl font-semibold text-yellow-600 dark:text-yellow-400">
-                  0
-                </p>
+                <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Warning</p>
+                <p className="text-2xl font-semibold text-yellow-600 dark:text-yellow-400">0</p>
               </div>
             </div>
           </div>
@@ -154,12 +139,8 @@ export const Dashboard: React.FC = () => {
                 </div>
               </div>
               <div className="ml-4">
-                <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
-                  Critical
-                </p>
-                <p className="text-2xl font-semibold text-red-600 dark:text-red-400">
-                  0
-                </p>
+                <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Critical</p>
+                <p className="text-2xl font-semibold text-red-600 dark:text-red-400">0</p>
               </div>
             </div>
           </div>
@@ -172,18 +153,11 @@ export const Dashboard: React.FC = () => {
         <div className="lg:col-span-2">
           <div className="card">
             <div className="card-header">
-              <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
-                Server Health Status
-              </h2>
+              <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Server Health Status</h2>
             </div>
             <div className="card-body">
               <div className="text-center py-12">
-                <svg
-                  className="mx-auto h-12 w-12 text-gray-400"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
+                <svg className="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -191,9 +165,7 @@ export const Dashboard: React.FC = () => {
                     d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"
                   ></path>
                 </svg>
-                <h3 className="mt-2 text-sm font-medium text-gray-900 dark:text-white">
-                  No servers configured
-                </h3>
+                <h3 className="mt-2 text-sm font-medium text-gray-900 dark:text-white">No servers configured</h3>
                 <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
                   Get started by adding your first Odyssey Health Server.
                 </p>
@@ -209,18 +181,11 @@ export const Dashboard: React.FC = () => {
         <div className="lg:col-span-1">
           <div className="card">
             <div className="card-header">
-              <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
-                Recent Activity
-              </h2>
+              <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Recent Activity</h2>
             </div>
             <div className="card-body">
               <div className="text-center py-8">
-                <svg
-                  className="mx-auto h-8 w-8 text-gray-400"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
+                <svg className="mx-auto h-8 w-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -228,9 +193,7 @@ export const Dashboard: React.FC = () => {
                     d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
                   ></path>
                 </svg>
-                <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-                  No recent activity
-                </p>
+                <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">No recent activity</p>
               </div>
             </div>
           </div>

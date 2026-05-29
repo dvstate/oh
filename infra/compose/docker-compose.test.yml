@@ -43,8 +43,6 @@ services:
       NODE_ENV: test
       BCRYPT_ROUNDS: "4"
       LOG_LEVEL: debug
-    volumes:
-      - manager_backend_keys_test:/app/keys
 
   manager-nginx:
     ports:
@@ -55,4 +53,3 @@ volumes:
   influxdb_test_data:
   server_archives_test_data:
   manager_redis_test_data:
-  manager_backend_keys_test:

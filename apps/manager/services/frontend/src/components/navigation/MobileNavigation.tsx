@@ -2,11 +2,7 @@ import React, { useEffect } from "react";
 import { useStore } from "@nanostores/react";
 import { FiX } from "react-icons/fi";
 import * as Icons from "react-icons/fi";
-import {
-  navigationStore,
-  closeMobileMenu,
-  setActiveMenuItem,
-} from "../../stores/navigation";
+import { navigationStore, closeMobileMenu, setActiveMenuItem } from "../../stores/navigation";
 import { isAuthenticated, currentUser, isAdminStore } from "../../stores/auth";
 import { mobileNavigationConfig } from "../../config/navigation-mobile";
 import type { MenuItem } from "../../types";
@@ -86,12 +82,7 @@ const MobileNavigation: React.FC = () => {
 
   const renderMenuItem = (item: MenuItem) => {
     if (item.type === "separator") {
-      return (
-        <div
-          key={item.id}
-          className="border-t border-gray-200 dark:border-gray-600 my-2"
-        />
-      );
+      return <div key={item.id} className="border-t border-gray-200 dark:border-gray-600 my-2" />;
     }
 
     const isActive = navigationState.activeMenuItem === item.id;
@@ -122,25 +113,13 @@ const MobileNavigation: React.FC = () => {
   return (
     <>
       {/* Overlay */}
-      <div
-        className="mobile-menu-overlay"
-        onClick={handleOverlayClick}
-        aria-hidden="true"
-      />
+      <div className="mobile-menu-overlay" onClick={handleOverlayClick} aria-hidden="true" />
 
       {/* Mobile Menu */}
-      <div
-        className={`mobile-menu ${
-          navigationState.isMobileMenuOpen
-            ? "translate-x-0"
-            : "translate-x-full"
-        }`}
-      >
+      <div className={`mobile-menu ${navigationState.isMobileMenuOpen ? "translate-x-0" : "translate-x-full"}`}>
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
-          <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
-            Menu
-          </h2>
+          <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Menu</h2>
           <button
             onClick={closeMobileMenu}
             className="p-2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200"
@@ -157,9 +136,7 @@ const MobileNavigation: React.FC = () => {
 
         {/* Footer */}
         <div className="p-4 border-t border-gray-200 dark:border-gray-700">
-          <div className="text-xs text-gray-500 dark:text-gray-400 text-center">
-            Odyssey Health Monitor
-          </div>
+          <div className="text-xs text-gray-500 dark:text-gray-400 text-center">Odyssey Health Monitor</div>
         </div>
       </div>
     </>

@@ -47,6 +47,7 @@ export const MissionSchema = z.object({
 
 // Type exports
 export type Server = z.infer<typeof ServerSchema>;
+export type DashboardHealthCheckRef = z.infer<typeof DashboardHealthCheckRefSchema>;
 export type Dashboard = z.infer<typeof DashboardSchema>;
 export type Mission = z.infer<typeof MissionSchema>;
 export type MissionHealthCheck = z.infer<typeof HealthCheckSchema>;

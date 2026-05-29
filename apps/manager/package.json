@@ -24,6 +24,9 @@
     "clean:shared": "pnpm --dir shared clean",
     "clean:backend": "pnpm --dir services/backend clean 2>/dev/null || true",
     "clean:frontend": "pnpm --dir services/frontend clean 2>/dev/null || true",
+    "lint": "eslint \"./**/*.{js,mjs,ts,tsx}\"",
+    "format": "prettier --plugin=prettier-plugin-astro --write \"./**/*.{js,mjs,ts,tsx,astro,json,css,md}\"",
+    "format:check": "prettier --plugin=prettier-plugin-astro --check \"./**/*.{js,mjs,ts,tsx,astro,json,css,md}\"",
     "test": "pnpm run build:shared && node tests/scripts/test-runner.js unit",
     "test:unit": "pnpm run build:shared && node tests/scripts/test-runner.js unit",
     "test:integration": "pnpm run build:shared && node tests/scripts/test-runner.js integration",
@@ -40,11 +43,7 @@
     "typecheck": "pnpm run build:shared && pnpm --dir services/backend type-check",
     "test:setup": "docker-compose -f tests/docker-compose.test.yml up -d",
     "test:teardown": "docker-compose -f tests/docker-compose.test.yml down -v",
-    "test:clean": "npm run test:teardown && rm -rf coverage .nyc_output",
-    "docker:build": "docker-compose build",
-    "docker:up": "docker-compose up -d",
-    "docker:down": "docker-compose down",
-    "docker:logs": "docker-compose logs -f",
+    "test:clean": "pnpm run test:teardown && rm -rf coverage .nyc_output",
     "install:all": "pnpm install"
   },
   "devDependencies": {
@@ -79,8 +78,10 @@
   ],
   "author": "Odyssey Health Manager Team",
   "dependencies": {
+    "@odyssey/shared": "workspace:*",
     "ioredis": "^5.7.0",
     "ssh2": "^1.17.0",
-    "ws": "^8.19.0"
+    "ws": "^8.19.0",
+    "zod": "^3.22.0"
   }
 }

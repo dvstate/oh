@@ -4,6 +4,7 @@ from pydantic import ValidationError
 from shared.models import (
     Condition,
     ConditionOperator,
+    FieldType,
     HealthCheck,
     HealthCheckStatus,
     HealthRule,
@@ -54,7 +55,15 @@ def test_health_check_schema_rejects_field_ids_outside_manager_pattern():
 
 
 def test_sensor_field_schema_matches_manager_field_id_pattern():
-    assert SensorField(id="disk_space_total_/boot/efi", type="float").id == "disk_space_total_/boot/efi"
+    field = SensorField(id="disk_space_total_/boot/efi", type=FieldType.FLOAT)
+
+    assert field.id == "disk_space_total_/boot/efi"
+    assert field.type == FieldType.FLOAT
 
     with pytest.raises(ValidationError):
-        SensorField(id="disk.space.total", type="float")
+        SensorField(id="disk.space.total", type=FieldType.FLOAT)
+
+
+def test_sensor_field_schema_rejects_non_contract_field_types():
+    with pytest.raises(ValidationError):
+        SensorField(id="disk_space_total_/boot/efi", type="float")

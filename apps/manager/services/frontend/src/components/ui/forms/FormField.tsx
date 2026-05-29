@@ -24,22 +24,13 @@ const FormField: React.FC<FormFieldProps> = ({
         {required && <span className="text-red-500 ml-1">*</span>}
       </label>
 
-      {description && (
-        <p className="text-xs text-gray-500 dark:text-gray-400">
-          {description}
-        </p>
-      )}
+      {description && <p className="text-xs text-gray-500 dark:text-gray-400">{description}</p>}
 
       <div className="relative">{children}</div>
 
       {error && (
         <div className="flex items-center space-x-1">
-          <svg
-            className="w-4 h-4 text-red-500 flex-shrink-0"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
+          <svg className="w-4 h-4 text-red-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
               strokeLinecap="round"
               strokeLinejoin="round"

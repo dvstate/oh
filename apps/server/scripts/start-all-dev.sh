@@ -108,22 +108,7 @@ if [[ ! -f "docker-compose.dev.yml" ]]; then
     exit 1
 fi
 
-# Detect devcontainer environment (docker-outside-of-docker)
-# In this environment, bind mounts from /workspaces/... paths don't work
-# because Docker runs on the host and cannot see container filesystem paths
 COMPOSE_FILES="-f docker-compose.yml -f docker-compose.dev.yml"
-IN_DEVCONTAINER=false
-
-if [[ -n "${REMOTE_CONTAINERS:-}" ]] || [[ "$PWD" == /workspaces/* ]]; then
-    if [[ -f "docker-compose.devcontainer.yml" ]]; then
-        IN_DEVCONTAINER=true
-        # Use devcontainer.yml INSTEAD of dev.yml (not in addition to)
-        # This is because docker-compose merges arrays, so we can't "clear" volume mounts
-        COMPOSE_FILES="-f docker-compose.yml -f docker-compose.devcontainer.yml"
-        print_warning "Detected devcontainer environment - volume mounts disabled"
-        print_warning "Code changes require rebuild: $0 --build"
-    fi
-fi
 
 print_status "Starting Odyssey Health Development Environment..."
 echo ""

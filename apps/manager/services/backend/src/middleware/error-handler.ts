@@ -155,7 +155,7 @@ export function errorHandler(err: Error | AppError, req: Request, res: Response,
       : {
           errorId: errorId,
           requestId: requestId,
-        }
+        },
   );
 }
 

@@ -7,10 +7,7 @@ interface AuthenticationRequiredProps {
   fallback?: React.ReactNode;
 }
 
-export const AuthenticationRequired: React.FC<AuthenticationRequiredProps> = ({
-  children,
-  fallback,
-}) => {
+export const AuthenticationRequired: React.FC<AuthenticationRequiredProps> = ({ children, fallback }) => {
   const authenticated = useStore(isAuthenticated);
   const loading = useStore(isAuthLoading);
 

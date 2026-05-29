@@ -98,10 +98,13 @@ export function createValidator<T>(zodSchema: z.ZodSchema<T>) {
       const error = {
         details,
         // Create a structured field map for easy access
-        fields: details.reduce((acc, detail) => {
-          acc[detail.field] = detail.message;
-          return acc;
-        }, {} as Record<string, string>),
+        fields: details.reduce(
+          (acc, detail) => {
+            acc[detail.field] = detail.message;
+            return acc;
+          },
+          {} as Record<string, string>,
+        ),
         count: details.length,
       };
 
@@ -136,10 +139,13 @@ export function createPartialValidator<T extends Record<string, any>>(zodSchema:
       const error = {
         details,
         // Create a structured field map for easy access
-        fields: details.reduce((acc, detail) => {
-          acc[detail.field] = detail.message;
-          return acc;
-        }, {} as Record<string, string>),
+        fields: details.reduce(
+          (acc, detail) => {
+            acc[detail.field] = detail.message;
+            return acc;
+          },
+          {} as Record<string, string>,
+        ),
         count: details.length,
       };
 

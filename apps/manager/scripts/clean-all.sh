@@ -67,13 +67,9 @@ safe_remove "coverage"
 safe_remove "tests/coverage"
 echo ""
 
-# Note: package-lock.json files are NOT removed because:
-# - They are committed to the repository
-# - They ensure reproducible builds across environments
-# - npm ci requires them to be present
 if [ "$CLEAN_CACHE" = true ]; then
-  echo -e "${BLUE}🗑️  Cleaning npm cache...${NC}"
-  npm cache clean --force 2>/dev/null || true
+  echo -e "${BLUE}🗑️  Pruning pnpm store...${NC}"
+  pnpm store prune 2>/dev/null || true
   echo ""
 fi
 
@@ -87,5 +83,5 @@ echo ""
 echo -e "${GREEN}✅ Clean complete!${NC}"
 echo ""
 echo -e "${BLUE}Next step:${NC}"
-echo -e "  Run: ${YELLOW}./scripts/test-clean-build.sh${NC} to validate builds"
+echo -e "  Run: ${YELLOW}pnpm build${NC} to validate builds"
 echo ""

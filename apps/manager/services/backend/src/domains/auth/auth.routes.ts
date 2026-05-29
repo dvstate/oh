@@ -24,35 +24,35 @@ router.get("/me", authenticate, (req: Request, res: Response) => getAuthControll
 router.get("/public-key", authenticate, (req: Request, res: Response) => getAuthController().getPublicKey(req, res));
 router.get("/issuer-id", authenticate, (req: Request, res: Response) => getAuthController().getIssuerId(req, res));
 router.post("/refresh-token", authenticate, (req: Request, res: Response) =>
-  getAuthController().refreshToken(req, res)
+  getAuthController().refreshToken(req, res),
 );
 
 // Admin-only routes
 router.get("/users", authenticate, authorize(UserGroupSchema.enum.Admin), (req: Request, res: Response) =>
-  getAuthController().getAllUsers(req, res)
+  getAuthController().getAllUsers(req, res),
 );
 router.post("/users", authenticate, authorize(UserGroupSchema.enum.Admin), (req: Request, res: Response) =>
-  getAuthController().createUser(req, res)
+  getAuthController().createUser(req, res),
 );
 router.put(
   "/users/:username/group",
   authenticate,
   authorize(UserGroupSchema.enum.Admin),
-  (req: Request, res: Response) => getAuthController().updateUserGroup(req, res)
+  (req: Request, res: Response) => getAuthController().updateUserGroup(req, res),
 );
 router.put(
   "/users/:username/password",
   authenticate,
   authorize(UserGroupSchema.enum.Admin),
-  (req: Request, res: Response) => getAuthController().resetUserPassword(req, res)
+  (req: Request, res: Response) => getAuthController().resetUserPassword(req, res),
 );
 router.delete("/users/:username", authenticate, authorize(UserGroupSchema.enum.Admin), (req: Request, res: Response) =>
-  getAuthController().deleteUser(req, res)
+  getAuthController().deleteUser(req, res),
 );
 
 // Manager configuration endpoint (Admin only)
 router.get("/manager-config", authenticate, authorize(UserGroupSchema.enum.Admin), (req: Request, res: Response) =>
-  getAuthController().getManagerConfig(req, res)
+  getAuthController().getManagerConfig(req, res),
 );
 
 export default router;

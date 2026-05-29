@@ -119,7 +119,7 @@ export function sendPaginated<T = any>(
   page: number,
   pageSize: number,
   total: number,
-  message = "Success"
+  message = "Success",
 ): Response {
   const totalPages = Math.ceil(total / pageSize);
 

@@ -44,6 +44,7 @@
     "clean": "rm -rf dist tsconfig.tsbuildinfo"
   },
   "dependencies": {
+    "@odyssey/contracts": "workspace:*",
     "zod": "^3.22.0",
     "joi": "^17.9.0"
   },

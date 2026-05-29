@@ -20,7 +20,7 @@ function validateApiResponseSchema(responseData: any, description: string): void
 
   if (typeof responseData.success !== "boolean") {
     throw new Error(
-      `${description} - ApiResponse 'success' field must be boolean, got: ${typeof responseData.success}`
+      `${description} - ApiResponse 'success' field must be boolean, got: ${typeof responseData.success}`,
     );
   }
 
@@ -137,7 +137,7 @@ export async function testEndpoint(options: EndpointTestOptions): Promise<any> {
 
   // Validate status code
   expect(response.status, `${description} - Expected status ${expectedStatus}, got ${response.status}`).toBe(
-    expectedStatus
+    expectedStatus,
   );
 
   // Parse response
@@ -158,9 +158,9 @@ export async function testEndpoint(options: EndpointTestOptions): Promise<any> {
           typeof responseData === "object" && responseData === null
             ? "null"
             : Array.isArray(responseData)
-            ? "array"
-            : typeof responseData
-        }`
+              ? "array"
+              : typeof responseData
+        }`,
       );
     }
 
@@ -223,7 +223,7 @@ export async function testEndpointError(
   options: Omit<EndpointTestOptions, "skipTypeValidation"> & {
     /** Expected error message (partial match) */
     expectedErrorMessage?: string;
-  }
+  },
 ): Promise<any> {
   const { expectedErrorMessage, ...testOptions } = options;
 

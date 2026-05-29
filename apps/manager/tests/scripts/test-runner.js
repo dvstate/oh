@@ -11,6 +11,7 @@ const path = require("path");
 const fs = require("fs");
 
 const execAsync = promisify(exec);
+let dockerComposeCommand = process.env.DOCKER_COMPOSE_COMMAND || null;
 
 // Parse command line arguments
 const args = process.argv.slice(2);
@@ -45,6 +46,63 @@ function logSection(title) {
   log(`  ${title}`, "bright");
   log(`${"=".repeat(60)}`, "cyan");
   console.log("");
+}
+
+async function getDockerComposeCommand() {
+  if (dockerComposeCommand) {
+    return dockerComposeCommand;
+  }
+
+  try {
+    await execAsync("docker compose version");
+    dockerComposeCommand = "docker compose";
+    return dockerComposeCommand;
+  } catch (error) {
+    await execAsync("docker-compose version");
+    dockerComposeCommand = "docker-compose";
+    return dockerComposeCommand;
+  }
+}
+
+function isRunningInContainer() {
+  return fs.existsSync("/.dockerenv");
+}
+
+function dockerGatewayHost() {
+  try {
+    const routes = fs.readFileSync("/proc/net/route", "utf8").trim().split("\n").slice(1);
+    const defaultRoute = routes
+      .map((line) => line.trim().split(/\s+/))
+      .find((columns) => columns[1] === "00000000" && columns[2] !== "00000000");
+
+    if (!defaultRoute) {
+      return null;
+    }
+
+    const octets = defaultRoute[2].match(/../g);
+    if (!octets) {
+      return null;
+    }
+
+    return octets
+      .reverse()
+      .map((octet) => Number.parseInt(octet, 16))
+      .join(".");
+  } catch (error) {
+    return null;
+  }
+}
+
+function getRedisHostForBackend() {
+  if (process.env.TEST_REDIS_HOST) {
+    return process.env.TEST_REDIS_HOST;
+  }
+
+  if (isRunningInContainer()) {
+    return dockerGatewayHost() || "localhost";
+  }
+
+  return "localhost";
 }
 
 /**
@@ -172,7 +230,7 @@ async function startRedisContainer() {
   try {
     // Check if container already exists (running or stopped)
     const { stdout: existingContainer } = await execAsync(
-      'docker ps -a --filter name=odyssey-test-redis --format "{{.Names}}"'
+      'docker ps -a --filter name=odyssey-test-redis --format "{{.Names}}"',
     );
 
     if (existingContainer.trim() === "odyssey-test-redis") {
@@ -182,7 +240,8 @@ async function startRedisContainer() {
     }
 
     // Start fresh container
-    await execAsync("docker-compose -f tests/docker-compose.test.yml up -d");
+    const compose = await getDockerComposeCommand();
+    await execAsync(`${compose} -f tests/docker-compose.test.yml up -d`);
 
     // Wait for Redis to be ready using Docker health check
     log("Waiting for Redis to be ready...", "yellow");
@@ -364,7 +423,7 @@ async function waitForBackendReady(port = 7501, timeout = 15000) {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 2000); // 2 second request timeout
 
-      const response = await fetch(`http://localhost:${port}/system/health`, {
+      const response = await fetch(`http://localhost:${port}/health`, {
         signal: controller.signal,
         headers: {
           Accept: "application/json",
@@ -403,14 +462,14 @@ async function startBackendServer() {
       ...process.env,
       NODE_ENV: "testing",
       PORT: "7501",
-      REDIS_HOST: "localhost",
+      REDIS_HOST: getRedisHostForBackend(),
       REDIS_PORT: "7502",
       REDIS_DB: "14",
       ADMIN_USERNAME: "testadmin",
       ADMIN_PASSWORD: "Test123!",
     };
 
-    const backend = spawn("npx", ["tsx", "services/backend/src/server.ts"], {
+    const backend = spawn("pnpm", ["--dir", "services/backend", "exec", "tsx", "src/server.ts"], {
       env,
       stdio: ["ignore", "pipe", "pipe"],
       cwd: process.cwd(),
@@ -560,7 +619,8 @@ async function cleanup() {
   log("Cleaning up test environment...", "yellow");
 
   try {
-    await execAsync("docker-compose -f tests/docker-compose.test.yml down -v");
+    const compose = await getDockerComposeCommand();
+    await execAsync(`${compose} -f tests/docker-compose.test.yml down -v`);
     log("✓ Cleanup complete", "green");
   } catch (error) {
     log(`Warning: Cleanup failed: ${error.message}`, "yellow");
@@ -578,7 +638,8 @@ async function preTestCleanup() {
 
   // Clean up any existing test containers
   try {
-    await execAsync("docker-compose -f tests/docker-compose.test.yml down -v 2>/dev/null || true");
+    const compose = await getDockerComposeCommand();
+    await execAsync(`${compose} -f tests/docker-compose.test.yml down -v 2>/dev/null || true`);
     log("✅ Cleaned up existing test containers", "green");
   } catch (error) {
     // Ignore cleanup errors - not critical

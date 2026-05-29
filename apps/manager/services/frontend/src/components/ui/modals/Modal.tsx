@@ -121,7 +121,7 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, size = 
         <div className="p-6 overflow-y-auto max-h-[calc(90vh-100px)]">{children}</div>
       </div>
     </div>,
-    portalTarget
+    portalTarget,
   );
 };
 

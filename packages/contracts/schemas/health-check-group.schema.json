@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://odyssey-health.local/contracts/health-check-group.schema.json",
+  "title": "HealthCheckGroup",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "childIds", "healthCheckIds"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "pattern": "^[a-z0-9_.-]+$"
+    },
+    "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "description": { "type": "string", "maxLength": 1000 },
+    "parentId": { "type": ["string", "null"] },
+    "childIds": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": []
+    },
+    "healthCheckIds": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": []
+    },
+    "order": { "type": "number" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "isVirtual": { "type": "boolean" }
+  }
+}
