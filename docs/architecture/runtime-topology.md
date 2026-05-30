@@ -7,19 +7,19 @@ uses the Compose files under `infra/compose`.
 
 ```mermaid
 flowchart TB
-    Browser[Browser] --> Nginx[manager-nginx<br/>localhost:6500]
+    Browser[Browser] --> Nginx[manager<br/>nginx, localhost:6500]
     Nginx --> Frontend[Manager Frontend<br/>static Astro build]
-    Nginx --> ManagerAPI[manager-backend<br/>Express API]
+    Nginx --> ManagerAPI[manager-api<br/>Express API]
     ManagerAPI --> ManagerRedis[(manager-redis)]
 
-    Browser --> ServerAPI[odyssey-server<br/>localhost:8000]
+    Browser --> ServerAPI[server<br/>localhost:8000]
     Publisher[Publisher Simulator<br/>optional localhost:8080] --> ServerAPI
     ServerAPI --> ServerRedis[(server-redis)]
     ServerAPI --> Influx[(InfluxDB<br/>localhost:8087)]
-    ServerRedis --> Worker[health-check-worker]
-    ServerAPI -. WebSocket .-> InfluxPublisher[influx-publisher]
+    ServerRedis --> Worker[server-health-check-worker]
+    ServerAPI -. WebSocket .-> InfluxPublisher[server-influx-publisher]
     InfluxPublisher --> Influx
-    SystemMonitor[system-health-monitor] --> ServerAPI
+    SystemMonitor[server-system-health-monitor] --> ServerAPI
     SystemMonitor --> ServerRedis
     SystemMonitor --> Influx
 ```

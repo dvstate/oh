@@ -7,7 +7,7 @@ GREEN='\033[0;32m'
 BLUE='\033[0;34m'
 NC='\033[0m'
 
-CONTAINER_NAME="publisher-simulator"
+CONTAINER_NAME="oh-tools-publisher-simulator"
 
 if docker ps -a --format '{{.Names}}' | grep -q "^${CONTAINER_NAME}$"; then
     echo -e "${BLUE}[INFO]${NC} Stopping ${CONTAINER_NAME}..."

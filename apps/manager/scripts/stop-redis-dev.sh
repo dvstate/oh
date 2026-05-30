@@ -4,7 +4,7 @@
 
 set -e
 
-CONTAINER_NAME="odyssey-health-manager-redis-dev"
+CONTAINER_NAME="oh-dev-manager-redis"
 
 echo "Stopping Redis container..."
 

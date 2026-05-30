@@ -1,6 +1,6 @@
 # System Health Monitor
 
-The System Health Monitor is a server-side service that checks component health
+The System Health Monitor is a server-side service that checks internal health
 and publishes overall status into Redis for server APIs and operators.
 
 ## Monitor Flow

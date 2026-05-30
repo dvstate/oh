@@ -94,7 +94,7 @@ Before running integration tests, ensure the system is running:
 
 ```bash
 # Start all services
-./scripts/start-all-dev.sh
+pnpm server:dev:all
 
 # Check service status
 docker compose ps

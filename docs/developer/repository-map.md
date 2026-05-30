@@ -7,8 +7,8 @@
 | `apps/manager`       | Manager frontend, backend, nginx config, tests, shared TS.  |
 | `apps/server`        | Odyssey Server services, workers, tools, tests, shared Py.  |
 | `packages/contracts` | Canonical cross-app JSON Schema contracts and generated IO. |
-| `infra/compose`      | Root Docker Compose files.                                  |
-| `infra/docker`       | Shared Dockerfiles and build support.                       |
+| `infra/compose`      | Cross-app Docker Compose orchestration files.               |
+| `infra/docker`       | Cross-app Dockerfiles and repo-level image assembly.        |
 | `tests/integration`  | Full-stack smoke and browser tests.                         |
 | `scripts`            | Root automation scripts.                                    |
 | `docs`               | User, operator, developer, and tool docs.                   |
@@ -39,3 +39,4 @@
 | Reusable demo/sample data                       | `examples`                       |
 | Standalone server-side dev/test tools           | `apps/server/tools`              |
 | Root orchestration and Docker runtime           | `infra`                          |
+| Service-specific Dockerfiles                    | Owning service directory         |

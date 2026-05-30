@@ -1,5 +1,5 @@
-# Production override configuration
-# Usage: docker-compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+# Server-only production override configuration.
+# Usage: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
 
 services:
   odyssey-server:
@@ -176,7 +176,7 @@ services:
       retries: 3
       start_period: 60s
 
-# Network inherited from base docker-compose.yml (odyssey-health-network)
+# Network inherited from docker-compose.yml (odyssey-health-network)
 
 # Production volume configuration
 # Uses named volumes by default for simplicity

@@ -19,7 +19,7 @@
     "dev:backend": "pnpm --dir services/backend dev",
     "dev:frontend": "pnpm --dir services/frontend dev",
     "dev:all": "./scripts/start-all-dev.sh",
-    "stop:all": "./scripts/stop-all-dev.sh",
+    "dev:all:stop": "./scripts/stop-all-dev.sh",
     "clean": "pnpm run clean:shared && pnpm run clean:backend && pnpm run clean:frontend",
     "clean:shared": "pnpm --dir shared clean",
     "clean:backend": "pnpm --dir services/backend clean 2>/dev/null || true",
@@ -30,11 +30,9 @@
     "test": "pnpm run build:shared && node tests/scripts/test-runner.js unit",
     "test:unit": "pnpm run build:shared && node tests/scripts/test-runner.js unit",
     "test:integration": "pnpm run build:shared && node tests/scripts/test-runner.js integration",
-    "test:e2e": "pnpm run build:shared && node tests/scripts/test-runner.js e2e",
     "test:all": "pnpm run build:shared && node tests/scripts/test-runner.js all",
     "test:unit:bail": "pnpm run build:shared && node tests/scripts/test-runner.js unit --bail",
     "test:integration:bail": "pnpm run build:shared && node tests/scripts/test-runner.js integration --bail",
-    "test:e2e:bail": "pnpm run build:shared && node tests/scripts/test-runner.js e2e --bail",
     "test:all:bail": "pnpm run build:shared && node tests/scripts/test-runner.js all --bail",
     "test:watch": "vitest watch --config tests/vitest.config.ts",
     "test:ui": "vitest --ui --config tests/vitest.config.ts",
@@ -64,7 +62,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-org/odyssey-health-manager.git"
+    "url": ""
   },
   "keywords": [
     "health-monitoring",

@@ -13,8 +13,9 @@ developing, and run the root gate before committing.
 | Type checks             | `pnpm typecheck`                | No             |
 | Package tests           | `pnpm test`                     | No             |
 | Build                   | `pnpm build`                    | No             |
-| API smoke               | `pnpm integration:test`         | Yes            |
-| Browser smoke           | `pnpm integration:test:browser` | Yes            |
+| Cold build              | `pnpm build:cold`               | No             |
+| API smoke               | `pnpm test:integration`         | Yes            |
+| Browser smoke           | `pnpm test:integration:browser` | Yes            |
 | Full local verification | `pnpm check:full`               | Yes            |
 
 ## Normal Pre-Commit Gate
@@ -36,8 +37,8 @@ pnpm compose:up
 Then run:
 
 ```sh
-pnpm integration:test
-pnpm integration:test:browser
+pnpm test:integration
+pnpm test:integration:browser
 ```
 
 ## Current Warnings

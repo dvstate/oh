@@ -3,7 +3,7 @@ version: "3.8"
 services:
   test-redis:
     image: redis:7-alpine
-    container_name: odyssey-test-redis
+    container_name: oh-manager-test-redis
     ports:
       - "7502:6379" # Map container 6379 to host 7502
     command: redis-server --appendonly yes --tcp-keepalive 60 --timeout 0

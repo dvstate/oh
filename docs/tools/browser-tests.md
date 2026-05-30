@@ -12,7 +12,7 @@ tests/integration/playwright.config.ts
 ## Command
 
 ```sh
-pnpm integration:test:browser
+pnpm test:integration:browser
 ```
 
 ## Prerequisites

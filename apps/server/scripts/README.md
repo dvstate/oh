@@ -1,6 +1,28 @@
 # Odyssey Health Management Scripts
 
-This directory contains convenient shell scripts for managing the Odyssey Health Docker Compose environments.
+This directory contains Server-only shell scripts for managing Odyssey Health
+Server Docker Compose environments. Prefer the monorepo root `pnpm` commands
+for day-to-day development.
+
+## Preferred Monorepo Commands
+
+Run these from the repository root:
+
+```bash
+pnpm server:dev
+pnpm server:dev:all
+pnpm server:dev:all:stop
+pnpm server:build
+pnpm server:test
+pnpm compose:up
+pnpm compose:down
+```
+
+`pnpm server:dev` and `pnpm server:dev:all` currently start the same
+containerized Server development environment. It uses Docker Compose for Redis,
+InfluxDB, the Server API, and workers. Source code is bind-mounted into the
+containers, and the FastAPI API runs with reload enabled, so normal Server API
+code changes are picked up without rebuilding the image.
 
 ## Build Validation Scripts
 
@@ -74,6 +96,8 @@ Starts the development environment with live code changes and debugging features
 
 **Features:**
 
+- Docker Compose based development environment
+- Source bind mounts into service containers
 - Volume mounts for live code changes (no rebuild needed)
 - Debug logging and ports
 - FastAPI auto-reload
@@ -83,10 +107,10 @@ Starts the development environment with live code changes and debugging features
 **Usage:**
 
 ```bash
-./scripts/start-all-dev.sh                # Start development environment
-./scripts/start-all-dev.sh --follow-logs  # Start and follow logs
-./scripts/start-all-dev.sh --build        # Force rebuild containers
-./scripts/start-all-dev.sh --help         # Show help
+pnpm server:dev:all                       # Start development environment
+pnpm --dir apps/server run dev:all -- --follow-logs  # Start and follow logs
+pnpm --dir apps/server run dev:all -- --build    # Force rebuild containers
+pnpm --dir apps/server run dev:all -- --help     # Show help
 ```
 
 #### `stop-all-dev.sh`
@@ -103,11 +127,11 @@ Stops the development environment with optional cleanup options.
 **Usage:**
 
 ```bash
-./scripts/stop-all-dev.sh                 # Stop development environment
-./scripts/stop-all-dev.sh --cleanup       # Stop with full cleanup
-./scripts/stop-all-dev.sh --remove-volumes # Stop and remove data volumes
-./scripts/stop-all-dev.sh --force         # Stop without confirmations
-./scripts/stop-all-dev.sh --help          # Show help
+pnpm server:dev:all:stop                  # Stop development environment
+pnpm --dir apps/server run dev:all:stop -- --cleanup  # Stop with full cleanup
+pnpm --dir apps/server run dev:all:stop -- --remove-volumes # Stop and remove data volumes
+pnpm --dir apps/server run dev:all:stop -- --force    # Stop without confirmations
+pnpm --dir apps/server run dev:all:stop -- --help     # Show help
 ```
 
 ### Production Environment
@@ -170,13 +194,13 @@ Stops the production environment with safety checks and backup reminders.
 
 ```bash
 # Start development environment
-./scripts/start-all-dev.sh --follow-logs
+pnpm --dir apps/server run dev:all -- --follow-logs
 
 # Make code changes (they'll be reflected immediately)
 # ... edit files in services/ or shared/ directories ...
 
 # Stop when done
-./scripts/stop-all-dev.sh
+pnpm --dir apps/server run dev:all:stop
 ```
 
 ### Production Deployment
@@ -238,9 +262,9 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml logs -f
 Each script includes comprehensive help documentation:
 
 ```bash
-./scripts/start-all-dev.sh --help
+pnpm --dir apps/server run dev:all -- --help
 ./scripts/start-all-prod.sh --help
-./scripts/stop-all-dev.sh --help
+pnpm --dir apps/server run dev:all:stop -- --help
 ./scripts/stop-all-prod.sh --help
 ```
 
@@ -249,10 +273,11 @@ Each script includes comprehensive help documentation:
 These scripts are wrappers around Docker Compose commands and can be used alongside direct Docker Compose commands:
 
 ```bash
-# Using scripts (recommended)
-./scripts/start-all-dev.sh
+# Using pnpm scripts from the monorepo root (recommended)
+pnpm server:dev:all
 
-# Using Docker Compose directly
+# Using Docker Compose directly for the same server dev stack
+cd apps/server
 docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
 
 # Both approaches are compatible and can be mixed as needed

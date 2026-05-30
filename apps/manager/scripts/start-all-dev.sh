@@ -15,7 +15,7 @@ PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 FRONTEND_PORT=6500
 BACKEND_PORT=6501
 # Note: Redis runs in devcontainer's network namespace, no external port needed
-REDIS_CONTAINER_NAME="odyssey-health-manager-redis-dev"
+REDIS_CONTAINER_NAME="oh-dev-manager-redis"
 
 # ============================================================================
 # CLEANUP FUNCTIONS

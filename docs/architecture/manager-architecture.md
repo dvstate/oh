@@ -8,7 +8,7 @@ tools.
 
 ```mermaid
 flowchart TB
-    User[User Browser] --> Nginx[manager-nginx<br/>port 6500]
+    User[User Browser] --> Nginx[manager<br/>nginx, port 6500]
     Nginx --> Frontend[Astro/React Frontend]
     Nginx --> Backend[Express Backend<br/>port 6501]
 

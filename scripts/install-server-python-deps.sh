@@ -1,5 +1,10 @@
 #!/usr/bin/env bash
 
+# Purpose: create or refresh the Python virtual environment for the server app.
+# Used by: devcontainer bootstrap and server test/check scripts.
+# Notes: ODYSSEY_SERVER_VENV can override the venv location, and
+# ODYSSEY_SERVER_PYTHON can select a specific Python 3.10+ executable.
+
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

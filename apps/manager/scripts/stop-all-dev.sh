@@ -13,7 +13,7 @@ PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # Define constants
 FRONTEND_PORT=6500
 BACKEND_PORT=6501
-REDIS_CONTAINER_NAME="odyssey-health-manager-redis-dev"
+REDIS_CONTAINER_NAME="oh-dev-manager-redis"
 
 # Track overall success
 ALL_STOPPED=true

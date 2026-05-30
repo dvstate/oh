@@ -13,23 +13,21 @@ This page describes the local development service map.
 
 ## Common Containers
 
-| Container/Service       | Purpose                                      |
-| ----------------------- | -------------------------------------------- |
-| `manager-nginx`         | Serves frontend and proxies Manager backend. |
-| `manager-backend`       | Manager API, auth, missions, settings.       |
-| `odyssey-server`        | Server API and publisher data receiver.      |
-| `manager-redis`         | Manager state/cache.                         |
-| `server-redis`          | Server state/queue support.                  |
-| `influxdb`              | Time-series data storage.                    |
-| `health-check-worker`   | Server-side background health processing.    |
-| `influx-publisher`      | Server-side Influx publishing service.       |
-| `system-health-monitor` | Server/system health monitoring service.     |
-| `publisher-simulator`   | Optional standalone simulator container.     |
+In development, Compose prefixes these names with the project name. Full-stack
+dev uses `oh-dev`; server-only dev uses `oh-dev-server`.
 
-## Debugging Ports
-
-The devcontainer also forwards Python debugger port `5678` for server-side
-debugging workflows.
+| Container/Service              | Purpose                                   |
+| ------------------------------ | ----------------------------------------- |
+| `manager`                      | Manager nginx frontend/API proxy.         |
+| `manager-api`                  | Manager API, auth, missions, settings.    |
+| `manager-redis`                | Manager Redis state/cache.                |
+| `server`                       | Server API and publisher data receiver.   |
+| `server-redis`                 | Server Redis state/queue support.         |
+| `server-influxdb`              | Server InfluxDB time-series data storage. |
+| `server-health-check-worker`   | Server-side background health processing. |
+| `server-influx-publisher`      | Server-side Influx publishing service.    |
+| `server-system-health-monitor` | Server/system health monitoring service.  |
+| `oh-tools-publisher-simulator` | Optional standalone simulator container.  |
 
 ## Related Docs
 

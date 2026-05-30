@@ -12,7 +12,13 @@
       "version": "22"
     }
   },
-  "runArgs": ["--network=bridge"],
+  "runArgs": [
+    "--network=bridge",
+    "-p",
+    "0.0.0.0:6500:6500",
+    "-p",
+    "0.0.0.0:6501:6501"
+  ],
   "mounts": ["source=/var/run/docker.sock,target=/var/run/docker.sock,type=bind"],
   "customizations": {
     "vscode": {
@@ -75,6 +81,7 @@
   },
   "postCreateCommand": "sudo apt-get update && sudo apt-get install -y redis-tools && bash scripts/bootstrap-devcontainer.sh",
   "postStartCommand": "sudo chmod 666 /var/run/docker.sock 2>/dev/null || true",
+  "postAttachCommand": "bash scripts/devcontainer-welcome.sh",
   "containerEnv": {
     "DOCKER_BUILDKIT": "1",
     "COMPOSE_DOCKER_CLI_BUILD": "1",

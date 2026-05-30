@@ -1,5 +1,7 @@
-# Development override configuration
-# Usage: docker-compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+# Server-only development override configuration.
+# Usage: docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+
+name: oh-dev-server
 
 services:
   odyssey-server:
@@ -7,15 +9,15 @@ services:
       context: .
       dockerfile: ./services/odyssey-server/Dockerfile
     volumes:
-      # Mount source code for live changes
-      - ./services/odyssey-server:/app
-      - ./shared:/app/shared
+      # Docker-outside-of-Docker needs host-visible source paths in devcontainer.
+      - ${OH_REPO_ROOT:-../..}/apps/server/services/odyssey-server:/app
+      - ${OH_REPO_ROOT:-../..}/apps/server/shared:/app/shared
     environment:
       - SERVER_ID=odyssey-server-dev
       - REDIS_URL=redis://redis:6379
-      - LOG_LEVEL=DEBUG # More verbose logging for development
-      - BCRYPT_ROUNDS=4 # Faster hashing for development
-      - RELOAD=true # Enable auto-reload for FastAPI
+      - LOG_LEVEL=DEBUG
+      - BCRYPT_ROUNDS=4
+      - RELOAD=true
       - ADMIN_BOOTSTRAP_TOKEN=ODYSSEY
     command:
       [
@@ -31,8 +33,7 @@ services:
       ]
     ports:
       - "8000:8000"
-      - "5678:5678" # Debug port for Python debugger
-    # Override healthcheck for faster feedback in development
+      - "5678:5678"
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/system/health"]
       interval: 5s
@@ -44,14 +45,12 @@ services:
       context: .
       dockerfile: ./services/health-check-worker/Dockerfile
     volumes:
-      # Mount source code for live changes
-      - ./services/health-check-worker:/app
-      - ./shared:/app/shared
+      - ${OH_REPO_ROOT:-../..}/apps/server/services/health-check-worker:/app
+      - ${OH_REPO_ROOT:-../..}/apps/server/shared:/app/shared
     environment:
       - REDIS_URL=redis://redis:6379
       - LOG_LEVEL=DEBUG
-      - WORKER_SLEEP_INTERVAL=1 # Faster processing for development
-    # Single replica for easier debugging
+      - WORKER_SLEEP_INTERVAL=1
     deploy:
       replicas: 1
 
@@ -60,9 +59,8 @@ services:
       context: .
       dockerfile: ./services/influx-publisher/Dockerfile
     volumes:
-      # Mount source code for live changes
-      - ./services/influx-publisher:/app
-      - ./shared:/app/shared
+      - ${OH_REPO_ROOT:-../..}/apps/server/services/influx-publisher:/app
+      - ${OH_REPO_ROOT:-../..}/apps/server/shared:/app/shared
     environment:
       - REDIS_URL=redis://redis:6379
       - ODYSSEY_SERVER_URL=ws://odyssey-server:8000/stream
@@ -71,22 +69,21 @@ services:
       - INFLUXDB_ORG=odyssey
       - INFLUXDB_BUCKET=sensor_data
       - LOG_LEVEL=DEBUG
-      - RECONNECT_INTERVAL=5 # Faster reconnection for development
+      - RECONNECT_INTERVAL=5
       - ADMIN_BOOTSTRAP_TOKEN=ODYSSEY
       - BOOTSTRAP_TIMEOUT_HOURS=24
       - MANAGERS_CONFIG_FILE=config/managers.json
       - PUBLISHER_CONFIG_FILE=config/publishers.json
 
-  # Development-specific services
   redis:
     image: redis:7-alpine
     ports:
-      - "6379:6379" # Expose Redis port for direct access
+      - "6379:6379"
     command: redis-server --appendonly yes --loglevel verbose
 
   influxdb:
     ports:
-      - "8087:8087" # Expose InfluxDB port for direct access
+      - "8087:8087"
     environment:
       - DOCKER_INFLUXDB_INIT_MODE=setup
       - DOCKER_INFLUXDB_INIT_USERNAME=admin
@@ -98,13 +95,10 @@ services:
 
   system-health-monitor:
     volumes:
-      # Mount source code for live changes
-      - ./services/system-health-monitor:/app
-      - ./shared:/app/shared
+      - ${OH_REPO_ROOT:-../..}/apps/server/services/system-health-monitor:/app
+      - ${OH_REPO_ROOT:-../..}/apps/server/shared:/app/shared
       - /var/run/docker.sock:/var/run/docker.sock:ro
     environment:
       - REDIS_URL=redis://redis:6379
-      - HEALTH_CHECK_INTERVAL=15 # Faster checks for development
+      - HEALTH_CHECK_INTERVAL=15
       - LOG_LEVEL=DEBUG
-
-# Network inherited from base docker-compose.yml (odyssey-health-network)

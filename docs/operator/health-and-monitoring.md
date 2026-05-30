@@ -28,8 +28,8 @@ curl http://localhost:8087/ping
 Use root integration tests to verify behavior:
 
 ```sh
-pnpm integration:test
-pnpm integration:test:browser
+pnpm test:integration
+pnpm test:integration:browser
 ```
 
 Use the full local gate when the stack is running:

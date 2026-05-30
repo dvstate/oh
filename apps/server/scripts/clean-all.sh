@@ -194,5 +194,5 @@ fi
 
 print_status "Next steps:"
 echo "  • Run ./scripts/test-clean-build.sh to validate builds"
-echo "  • Or start development: ./scripts/start-all-dev.sh"
+echo "  • Or start development from the monorepo root: pnpm server:dev:all"
 echo ""

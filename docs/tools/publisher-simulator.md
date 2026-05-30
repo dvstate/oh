@@ -64,17 +64,17 @@ Odyssey Health Docker network, and points it at Odyssey Server by default.
 
 ## Environment Variables
 
-| Variable             | Default                      | Meaning                        |
-| -------------------- | ---------------------------- | ------------------------------ |
-| `ODYSSEY_SERVER_URL` | `http://odyssey-server:8000` | Server URL from inside Docker. |
-| `PORT`               | `8080`                       | Host port for simulator UI.    |
-| `LOG_LEVEL`          | `DEBUG`                      | Simulator logging verbosity.   |
+| Variable             | Default              | Meaning                        |
+| -------------------- | -------------------- | ------------------------------ |
+| `ODYSSEY_SERVER_URL` | `http://server:8000` | Server URL from inside Docker. |
+| `PORT`               | `8080`               | Host port for simulator UI.    |
+| `LOG_LEVEL`          | `DEBUG`              | Simulator logging verbosity.   |
 
 Examples:
 
 ```sh
 PORT=8081 ./start.sh
-ODYSSEY_SERVER_URL=http://odyssey-server:8000 LOG_LEVEL=INFO ./start.sh
+ODYSSEY_SERVER_URL=http://server:8000 LOG_LEVEL=INFO ./start.sh
 ```
 
 ## Run Directly With Python
@@ -125,12 +125,7 @@ examples/missions/sample-mission-2026-03-19.json
 
 ## Verifying Data Flow
 
-Use Manager and server health together:
-
-```sh
-curl http://localhost:8000/system/health
-pnpm integration:test
-```
+Start Odyssey Health Server and Manager apps.
 
 In Manager:
 
@@ -144,7 +139,7 @@ In Manager:
 | Problem                     | Check                                                    |
 | --------------------------- | -------------------------------------------------------- |
 | Simulator UI does not load  | Confirm container is running and `PORT` is not in use.   |
-| Cannot reach Odyssey Server | Use `http://odyssey-server:8000` in container mode.      |
+| Cannot reach Odyssey Server | Check `http://server:8000`.                              |
 | Auth/publisher failures     | Confirm publisher ID and server publisher config match.  |
 | Manager shows no values     | Confirm mission is active and sensor/field IDs match.    |
 | Health checks stay unknown  | Confirm fields used by rules are enabled and publishing. |

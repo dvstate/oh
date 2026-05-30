@@ -101,19 +101,81 @@ fi
 
 # Navigate to project root (assuming script is in scripts/ directory)
 cd "$(dirname "$0")/.."
+REPO_ROOT="$(cd ../.. && pwd -P)"
+
+detect_container_id() {
+    local cgroup_path
+    local cgroup_id
+
+    if [[ -f /proc/1/cpuset ]]; then
+        cgroup_path="$(head -1 /proc/1/cpuset 2>/dev/null || true)"
+        cgroup_id="$(basename "$cgroup_path" 2>/dev/null || true)"
+        if [[ "$cgroup_id" =~ ^[a-f0-9]{12,64}$ ]]; then
+            echo "$cgroup_id"
+            return 0
+        fi
+    fi
+
+    hostname
+}
+
+detect_host_repo_root() {
+    local container_repo_root="$1"
+    local container_id
+
+    container_id="$(detect_container_id)"
+    if [[ -z "$container_id" ]]; then
+        return 1
+    fi
+
+    docker inspect "$container_id" \
+        --format '{{range .Mounts}}{{printf "%s|%s\n" .Source .Destination}}{{end}}' 2>/dev/null |
+        while IFS='|' read -r source destination; do
+            if [[ -z "$source" ]] || [[ -z "$destination" ]]; then
+                continue
+            fi
+
+            case "$container_repo_root/" in
+                "$destination"/*)
+                    relative_path="${container_repo_root#"$destination"}"
+                    echo "${source}${relative_path}"
+                    return 0
+                    ;;
+            esac
+        done
+}
+
+configure_compose_repo_root() {
+    local container_repo_root
+    local detected_root
+
+    container_repo_root="$REPO_ROOT"
+    detected_root="$(detect_host_repo_root "$container_repo_root" || true)"
+
+    if [[ -n "$detected_root" ]]; then
+        export OH_REPO_ROOT="$detected_root"
+    elif [[ -z "${OH_REPO_ROOT:-}" ]]; then
+        export OH_REPO_ROOT="$container_repo_root"
+    fi
+
+    print_status "Using Docker host repo root: $OH_REPO_ROOT"
+}
 
 # Check if required compose files exist
 if [[ ! -f "docker-compose.yml" ]]; then
-    print_error "docker-compose.yml not found in project root"
+    print_error "docker-compose.yml not found in server app root"
     exit 1
 fi
 
 if [[ ! -f "docker-compose.dev.yml" ]]; then
-    print_error "docker-compose.dev.yml not found in project root"
+    print_error "docker-compose.dev.yml not found in server app root"
     exit 1
 fi
 
 COMPOSE_FILES="-f docker-compose.yml -f docker-compose.dev.yml"
+COMPOSE_PROJECT_NAME="${COMPOSE_PROJECT_NAME:-oh-dev-server}"
+export COMPOSE_PROJECT_NAME
+configure_compose_repo_root
 
 print_status "Stopping Odyssey Health Development Environment..."
 echo ""
@@ -236,9 +298,9 @@ echo ""
 
 # Show restart information
 echo "To Restart Development Environment:"
-echo "  • Quick start: ./scripts/start-all-dev.sh"
-echo "  • With logs: ./scripts/start-all-dev.sh --follow-logs"
-echo "  • Force rebuild: ./scripts/start-all-dev.sh --build"
+echo "  • Quick start from the monorepo root: pnpm server:dev:all"
+echo "  • With logs: pnpm --dir apps/server run dev:all -- --follow-logs"
+echo "  • Force rebuild: pnpm --dir apps/server run dev:all -- --build"
 echo ""
 
 # Show data recovery information if volumes were removed

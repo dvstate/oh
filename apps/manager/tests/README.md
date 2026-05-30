@@ -190,7 +190,7 @@ docker info
 npm run test:setup
 
 # Check Redis container
-docker ps | grep odyssey-test-redis
+docker ps | grep oh-manager-test-redis
 ```
 
 ### Backend Issues

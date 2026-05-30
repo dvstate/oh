@@ -1,7 +1,8 @@
 # Odyssey Server Overview
 
-Odyssey Server is the runtime service that receives data from publishers and
-participates in mission health. Users usually interact with it through Manager,
+Odyssey Health Server is the runtime service that receives data from publishers,
+performs health check evaulations, archives and distributes data, and provides
+backend services. Users usually interact with it through Manager,
 but understanding the server role makes mission configuration and
 troubleshooting much easier.
 

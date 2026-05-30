@@ -5,8 +5,8 @@ sensors, dashboards, and alerts.
 
 Most users work in Odyssey Health Manager, the browser application. Manager is
 the control and visibility surface. Odyssey Server is the runtime service that
-receives publisher data, evaluates server-side behavior, and participates in
-mission health.
+receives publisher data, performs health evaluations according to mission settings,
+and provides the database and all backend services.
 
 ## Core Concepts
 
@@ -15,7 +15,7 @@ mission health.
 | Manager        | Browser application for configuring missions and viewing health state.   |
 | Odyssey Server | Runtime service that receives publisher data and exposes server health.  |
 | Mission        | Configuration describing servers, publishers, sensors, fields, and UI.   |
-| Active Mission | The mission currently selected for runtime monitoring.                   |
+| Active Mission | Each Manager User can have only one Active Mission being processed.      |
 | Publisher      | A data source that sends sensor readings to an Odyssey Server.           |
 | Sensor         | A named source of measurements from a publisher.                         |
 | Field          | A measured value on a sensor, such as temperature, status, or voltage.   |

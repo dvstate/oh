@@ -24,7 +24,7 @@
       "cache": false,
       "persistent": true
     },
-    "integration:test": {
+    "test:integration": {
       "dependsOn": ["^build"],
       "cache": false,
       "outputs": ["coverage/**", "test-results/**"]

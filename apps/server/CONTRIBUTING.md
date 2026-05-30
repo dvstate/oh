@@ -1,6 +1,6 @@
 # Contributing to Odyssey Health Server
 
-Thank you for your interest in contributing to the Odyssey Health Server project! This guide will help you get started with development and ensure your contributions meet our standards.
+This guide will help you get started with development and ensure your contributions meet our standards.
 
 ## Table of Contents
 
@@ -26,8 +26,8 @@ Thank you for your interest in contributing to the Odyssey Health Server project
 1. Clone the repository:
 
    ```bash
-   git clone git@ccoe-gitlab.hii-tsd.com:uxs-dev-group/odyssey/Health/odyssey-health.git
-   cd odyssey-health
+   git clone git@ccoe-gitlab.hii-tsd.com:uxs-dev-group/odyssey/Health/odyssey-health-system.git
+   cd odyssey-health-system
    ```
 
 2. Open in VS Code Dev Container (recommended):
@@ -39,7 +39,7 @@ Thank you for your interest in contributing to the Odyssey Health Server project
 
 3. Start the development environment:
    ```bash
-   ./scripts/start-all-dev.sh
+   pnpm dev
    ```
 
 See [Development Setup](docs/development/local-setup.md) for detailed instructions.
@@ -193,7 +193,6 @@ pytest tests/ --cov=shared --cov=services
 - [ ] New features have tests
 - [ ] Documentation is updated (if applicable)
 - [ ] Commit messages are clear and descriptive
-- [ ] Branch is rebased on latest `main`
 
 ### MR Description Template
 
@@ -230,12 +229,4 @@ Closes #issue-number
 4. Squash commits if requested
 5. Merge after approval
 
----
 
-## Questions?
-
-- Check existing documentation in `docs/`
-- Ask in the team chat channel
-- Create an issue for larger questions
-
-Thank you for contributing! 🎉

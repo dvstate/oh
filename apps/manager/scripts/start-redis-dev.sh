@@ -7,7 +7,7 @@ set -e
 
 # Get the project root directory (parent of scripts directory)
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-CONTAINER_NAME="odyssey-health-manager-redis-dev"
+CONTAINER_NAME="oh-dev-manager-redis"
 
 echo "Starting Redis container with devcontainer network sharing..."
 echo "Project root: $PROJECT_ROOT"
@@ -37,7 +37,7 @@ get_devcontainer_id() {
     fi
     
     # Try to find our devcontainer by pattern matching
-    local matched_id=$(docker ps --filter "name=odyssey-health-manager" --format '{{.ID}}' 2>/dev/null | head -1)
+    local matched_id=$(docker ps --filter "name=oh-manager" --format '{{.ID}}' 2>/dev/null | head -1)
     if [ -n "$matched_id" ]; then
         echo "$matched_id"
         return 0
@@ -46,7 +46,6 @@ get_devcontainer_id() {
     return 1
 }
 
-# Check if container already exists and is running
 if docker ps --format '{{.Names}}' | grep -q "^${CONTAINER_NAME}$"; then
     echo "✅ Container '${CONTAINER_NAME}' is already running."
     # Verify Redis is responding

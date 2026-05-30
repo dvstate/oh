@@ -9,7 +9,9 @@ monorepo root.
 Run these from the repository root:
 
 ```bash
-pnpm dev:manager
+pnpm manager:dev
+pnpm manager:dev:all
+pnpm manager:dev:all:stop
 pnpm manager:build
 pnpm manager:test
 pnpm compose:up
@@ -21,8 +23,10 @@ pnpm compose:down
 - `clean-all.sh`: removes manager build artifacts.
 - `validate-shared-build.sh`: validates the manager shared package output.
 - `start-all-dev.sh`: starts manager Redis, backend, and frontend for
-  standalone manager development.
-- `stop-all-dev.sh`: stops standalone manager development services.
+  standalone manager development. Prefer `pnpm manager:dev:all` from the
+  monorepo root.
+- `stop-all-dev.sh`: stops standalone manager development services. Prefer
+  `pnpm manager:dev:all:stop` from the monorepo root.
 - `start-redis-dev.sh` / `stop-redis-dev.sh`: manage the manager Redis test
   container.
 - `start-backend-dev.sh` / `stop-backend-dev.sh`: manage the manager backend

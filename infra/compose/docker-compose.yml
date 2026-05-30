@@ -1,4 +1,4 @@
-name: odyssey-health
+name: oh
 
 services:
   server-redis:
@@ -14,7 +14,7 @@ services:
       timeout: 3s
       retries: 3
 
-  influxdb:
+  server-influxdb:
     image: influxdb:2.7
     ports:
       - "8087:8087"
@@ -34,7 +34,7 @@ services:
       timeout: 3s
       retries: 3
 
-  odyssey-server:
+  server:
     build:
       context: ../../apps/server
       dockerfile: services/odyssey-server/Dockerfile
@@ -48,7 +48,7 @@ services:
       BOOTSTRAP_TIMEOUT_HOURS: "24"
       MANAGER_CONFIG_FILE: config/managers.json
       PUBLISHER_CONFIG_FILE: config/publishers.json
-      INFLUXDB_URL: http://influxdb:8087
+      INFLUXDB_URL: http://server-influxdb:8087
       INFLUXDB_TOKEN: odyssey-token-123456789
       INFLUXDB_ORG: odyssey
       INFLUXDB_BUCKET: sensor_data
@@ -58,7 +58,7 @@ services:
     depends_on:
       server-redis:
         condition: service_healthy
-      influxdb:
+      server-influxdb:
         condition: service_healthy
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/system/health"]
@@ -66,7 +66,7 @@ services:
       timeout: 3s
       retries: 3
 
-  health-check-worker:
+  server-health-check-worker:
     build:
       context: ../../apps/server
       dockerfile: services/health-check-worker/Dockerfile
@@ -77,25 +77,25 @@ services:
       server-redis:
         condition: service_healthy
 
-  influx-publisher:
+  server-influx-publisher:
     build:
       context: ../../apps/server
       dockerfile: services/influx-publisher/Dockerfile
     environment:
       REDIS_URL: redis://server-redis:6379
-      ODYSSEY_SERVER_URL: ws://odyssey-server:8000/stream
-      INFLUXDB_URL: http://influxdb:8087
+      ODYSSEY_SERVER_URL: ws://server:8000/stream
+      INFLUXDB_URL: http://server-influxdb:8087
       INFLUXDB_TOKEN: odyssey-token-123456789
       INFLUXDB_ORG: odyssey
       INFLUXDB_BUCKET: sensor_data
       LOG_LEVEL: INFO
     depends_on:
-      odyssey-server:
+      server:
         condition: service_healthy
-      influxdb:
+      server-influxdb:
         condition: service_healthy
 
-  system-health-monitor:
+  server-system-health-monitor:
     build:
       context: ../../apps/server
       dockerfile: services/system-health-monitor/Dockerfile
@@ -103,8 +103,8 @@ services:
       REDIS_URL: redis://server-redis:6379
       HEALTH_CHECK_INTERVAL: "30"
       LOG_LEVEL: INFO
-      ODYSSEY_SERVER_URL: http://odyssey-server:8000
-      INFLUXDB_URL: http://influxdb:8087
+      ODYSSEY_SERVER_URL: http://server:8000
+      INFLUXDB_URL: http://server-influxdb:8087
     depends_on:
       server-redis:
         condition: service_healthy
@@ -124,7 +124,7 @@ services:
       retries: 3
       start_period: 30s
 
-  manager-backend:
+  manager-api:
     build:
       context: ../..
       dockerfile: infra/docker/manager-backend.Dockerfile
@@ -148,11 +148,11 @@ services:
       BCRYPT_ROUNDS: "12"
       LOG_LEVEL: info
       CORS_ORIGINS: http://localhost
-      ODYSSEY_SERVER_URL: http://odyssey-server:8000
+      ODYSSEY_SERVER_URL: http://server:8000
     depends_on:
       manager-redis:
         condition: service_healthy
-      odyssey-server:
+      server:
         condition: service_healthy
     healthcheck:
       test:
@@ -167,14 +167,14 @@ services:
       retries: 3
       start_period: 40s
 
-  manager-nginx:
+  manager:
     build:
       context: ../..
       dockerfile: infra/docker/manager-nginx.Dockerfile
     ports:
       - "6500:6500"
     depends_on:
-      manager-backend:
+      manager-api:
         condition: service_healthy
     healthcheck:
       test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:6500/"]

@@ -1,9 +1,5 @@
-# Base Docker Compose configuration for Odyssey Health System
-# This file contains common services and settings shared between environments
-#
-# Usage:
-#   Development: docker-compose -f docker-compose.yml -f docker-compose.dev.yml up --build
-#   Production:  docker-compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+# Server-only base Docker Compose configuration.
+# Used by the server production helper scripts with docker-compose.prod.yml.
 
 services:
   # Redis - Message queue and caching layer

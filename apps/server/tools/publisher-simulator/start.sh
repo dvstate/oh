@@ -1,9 +1,11 @@
 #!/bin/bash
 # Publisher Simulator - Start Script
 # Builds and runs the publisher simulator as a standalone Docker container
-# on the odyssey-health-network so it can reach the Odyssey Server by name.
+# on the Odyssey Health Compose network so it can reach the Server by name.
 #
-# Prerequisites: The main stack must be running (./scripts/start-all-dev.sh)
+# Prerequisites: the main stack must be running. From the monorepo root, run
+# `pnpm compose:up` for the full stack or `pnpm server:dev:all` for Server-only
+# development.
 
 set -e
 
@@ -17,10 +19,11 @@ NC='\033[0m'
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 
-CONTAINER_NAME="publisher-simulator"
-IMAGE_NAME="publisher-simulator"
-NETWORK_NAME="odyssey-health-network"
-ODYSSEY_SERVER_URL="${ODYSSEY_SERVER_URL:-http://odyssey-server:8000}"
+CONTAINER_NAME="oh-tools-publisher-simulator"
+IMAGE_NAME="oh-tools-publisher-simulator"
+COMPOSE_PROJECT_NAME="${COMPOSE_PROJECT_NAME:-oh}"
+NETWORK_NAME="${NETWORK_NAME:-${COMPOSE_PROJECT_NAME}_default}"
+ODYSSEY_SERVER_URL="${ODYSSEY_SERVER_URL:-http://server:8000}"
 LOG_LEVEL="${LOG_LEVEL:-DEBUG}"
 PORT="${PORT:-8080}"
 
@@ -36,12 +39,12 @@ fi
 # Check if the network exists (main stack must be running)
 if ! docker network inspect "$NETWORK_NAME" >/dev/null 2>&1; then
     echo -e "${RED}[ERROR]${NC} Network '$NETWORK_NAME' not found."
-    echo -e "${YELLOW}[HINT]${NC} The main stack must be running first: ./scripts/start-all-dev.sh"
+    echo -e "${YELLOW}[HINT]${NC} Start the stack first: pnpm compose:up"
     exit 1
 fi
 
-# Check if odyssey-server is reachable on the network
-if ! docker ps --format '{{.Names}}' | grep -q "odyssey-server"; then
+# Check if the primary server container is running.
+if ! docker ps --format '{{.Names}}' | grep -q "^${COMPOSE_PROJECT_NAME}-server-1$"; then
     echo -e "${YELLOW}[WARNING]${NC} Odyssey Server container not found. The simulator may not be able to connect."
 fi
 

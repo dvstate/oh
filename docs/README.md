@@ -72,5 +72,3 @@ For standalone test/debug tools and verification harnesses.
 - Current operating instructions belong in these docs.
 - Historical context belongs in Git history, issue trackers, or release notes,
   not in primary reader-facing documentation.
-- Generated files are documented as generated and should not be edited by hand.
-- Cross-app data contracts are documented from `packages/contracts`.

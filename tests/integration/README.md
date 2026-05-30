@@ -2,10 +2,10 @@
 
 Full-system tests for manager, server, contracts, and infrastructure.
 
-`pnpm integration:test` runs a dependency-free smoke test against the Compose
+`pnpm test:integration` runs a dependency-free smoke test against the Compose
 stack in `infra/compose`.
 
-`pnpm integration:test:browser` runs Playwright browser smoke tests against the
+`pnpm test:integration:browser` runs Playwright browser smoke tests against the
 Manager UI in the same running Compose stack. The current browser suite covers
 admin login, authenticated navigation, and rules-based health-check
 create/delete through the UI.

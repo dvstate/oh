@@ -1,22 +1,21 @@
 # Odyssey Health Server
 
-A distributed system for real-time sensor data processing, health monitoring, and alerting.
+Odyssey Health Server is the FastAPI-based runtime for sensor ingestion,
+health-check processing, alerting, and time-series persistence.
 
-[![Pipeline Status](https://ccoe-gitlab.hii-tsd.com/uxs-dev-group/odyssey/Health/odyssey-health/badges/main/pipeline.svg)](https://ccoe-gitlab.hii-tsd.com/uxs-dev-group/odyssey/Health/odyssey-health/-/pipelines)
+## Quick Start
 
-## 🚀 Quick Start
+Run commands from the monorepo root:
 
 ```bash
-# Clone the repository
-git clone git@ccoe-gitlab.hii-tsd.com:uxs-dev-group/odyssey/Health/odyssey-health.git
-cd odyssey-health
-
-# Start all services
-./scripts/start-all-dev.sh
-
-# Access the API
+pnpm server:dev:all
 curl http://localhost:8000/system/health
+pnpm server:dev:all:stop
 ```
+
+Server development runs in Docker Compose with bind-mounted source code and
+FastAPI reload. Redis, InfluxDB, the API, and workers run as containers while
+normal Server API code edits are picked up without rebuilding the image.
 
 **API Documentation**: http://localhost:8000/docs
 
@@ -85,20 +84,18 @@ odyssey-health-server/
 └── scripts/                   # Utility scripts
 ```
 
-## 🛠️ Development
+## Development
 
 ```bash
-# Start development environment
-./scripts/start-all-dev.sh
+pnpm server:dev:all
 
-# Run tests
-pytest tests/
+pnpm server:test
 
-# Stop services
-./scripts/stop-all-dev.sh
+pnpm server:dev:all:stop
 ```
 
-See [Development Guide](docs/development/README.md) for detailed instructions.
+See the root [Developer Getting Started](../../docs/developer/getting-started.md)
+and [Commands](../../docs/developer/commands.md) docs for current workflows.
 
 ## 🤝 Contributing
 

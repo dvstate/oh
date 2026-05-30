@@ -1,4 +1,4 @@
-name: odyssey-health-test
+name: oh-test
 
 services:
   server-redis:
@@ -6,12 +6,12 @@ services:
     volumes:
       - server_redis_test_data:/data
 
-  influxdb:
+  server-influxdb:
     ports: !reset []
     volumes:
       - influxdb_test_data:/var/lib/influxdb2
 
-  odyssey-server:
+  server:
     ports:
       - "8000:8000"
     environment:
@@ -21,15 +21,15 @@ services:
     volumes:
       - server_archives_test_data:/archives
 
-  health-check-worker:
+  server-health-check-worker:
     environment:
       LOG_LEVEL: DEBUG
 
-  influx-publisher:
+  server-influx-publisher:
     environment:
       LOG_LEVEL: DEBUG
 
-  system-health-monitor:
+  server-system-health-monitor:
     environment:
       LOG_LEVEL: DEBUG
 
@@ -38,13 +38,13 @@ services:
     volumes:
       - manager_redis_test_data:/data
 
-  manager-backend:
+  manager-api:
     environment:
       NODE_ENV: test
       BCRYPT_ROUNDS: "4"
       LOG_LEVEL: debug
 
-  manager-nginx:
+  manager:
     ports:
       - "6500:6500"
 

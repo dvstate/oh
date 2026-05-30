@@ -5,13 +5,14 @@
   "description": "Full-system Odyssey Health integration tests.",
   "type": "module",
   "scripts": {
-    "build": "node ./scripts/placeholder.mjs build",
-    "clean": "node ./scripts/placeholder.mjs clean",
-    "integration:test": "node ./scripts/smoke.mjs",
-    "integration:test:browser": "playwright test --config ./playwright.config.ts",
-    "lint": "node ./scripts/placeholder.mjs lint",
-    "test": "node ./scripts/placeholder.mjs test",
-    "typecheck": "node ./scripts/placeholder.mjs typecheck"
+    "build": "playwright test --config ./playwright.config.ts --list",
+    "clean": "node -e \"for (const path of ['coverage', 'dist', 'test-results']) require('node:fs').rmSync(path, { force: true, recursive: true })\"",
+    "lint": "prettier --check \"README.md\" \"package.json\" \"playwright.config.ts\" \"browser/**/*.ts\" \"scripts/**/*.mjs\"",
+    "test": "pnpm run test:syntax",
+    "test:integration": "node ./scripts/smoke.mjs",
+    "test:integration:browser": "playwright test --config ./playwright.config.ts",
+    "test:syntax": "node --check ./scripts/smoke.mjs",
+    "typecheck": "playwright test --config ./playwright.config.ts --list"
   },
   "devDependencies": {
     "@playwright/test": "^1.54.2"

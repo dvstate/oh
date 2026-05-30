@@ -9,7 +9,7 @@ export default defineConfig({
   test: {
     globals: true,
     environment: "node",
-    // Only load setup files for integration/e2e tests that need database connections
+    // Only load setup files for integration tests that need database connections
     setupFiles: isUnitTest
       ? []
       : [

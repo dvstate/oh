@@ -12,6 +12,7 @@ const fs = require("fs");
 
 const execAsync = promisify(exec);
 let dockerComposeCommand = process.env.DOCKER_COMPOSE_COMMAND || null;
+const TEST_REDIS_CONTAINER_NAME = "oh-manager-test-redis";
 
 // Parse command line arguments
 const args = process.argv.slice(2);
@@ -230,13 +231,13 @@ async function startRedisContainer() {
   try {
     // Check if container already exists (running or stopped)
     const { stdout: existingContainer } = await execAsync(
-      'docker ps -a --filter name=odyssey-test-redis --format "{{.Names}}"',
+      `docker ps -a --filter name=${TEST_REDIS_CONTAINER_NAME} --format "{{.Names}}"`,
     );
 
-    if (existingContainer.trim() === "odyssey-test-redis") {
+    if (existingContainer.trim() === TEST_REDIS_CONTAINER_NAME) {
       // Container exists, remove it first
       log("Removing existing test container...", "yellow");
-      await execAsync("docker rm -f odyssey-test-redis");
+      await execAsync(`docker rm -f ${TEST_REDIS_CONTAINER_NAME}`);
     }
 
     // Start fresh container
@@ -247,7 +248,9 @@ async function startRedisContainer() {
     log("Waiting for Redis to be ready...", "yellow");
     for (let i = 0; i < 60; i++) {
       try {
-        const { stdout } = await execAsync("docker inspect --format='{{.State.Health.Status}}' odyssey-test-redis");
+        const { stdout } = await execAsync(
+          `docker inspect --format='{{.State.Health.Status}}' ${TEST_REDIS_CONTAINER_NAME}`,
+        );
         if (stdout.trim() === "healthy") {
           log("✓ Redis is healthy!", "green");
           // Give Redis a bit more time to fully stabilize
@@ -257,7 +260,7 @@ async function startRedisContainer() {
       } catch (error) {
         // Health check not available yet, fall back to ping
         try {
-          const { stdout: pingResult } = await execAsync("docker exec odyssey-test-redis redis-cli ping");
+          const { stdout: pingResult } = await execAsync(`docker exec ${TEST_REDIS_CONTAINER_NAME} redis-cli ping`);
           if (pingResult.trim() === "PONG") {
             log("✓ Redis is ready!", "green");
             await new Promise((resolve) => setTimeout(resolve, 2000));
@@ -682,9 +685,6 @@ async function main() {
           },
         ];
         break;
-      case "e2e":
-        testsToRun = [{ name: "E2E Tests", path: "tests/e2e", needsDocker: true, needsBackend: true, type: "e2e" }];
-        break;
       case "all":
         testsToRun = [
           { name: "Unit Tests", path: "tests/unit", needsDocker: false, needsBackend: false, type: "unit" },
@@ -695,12 +695,11 @@ async function main() {
             needsBackend: true,
             type: "integration",
           },
-          { name: "E2E Tests", path: "tests/e2e", needsDocker: true, needsBackend: true, type: "e2e" },
         ];
         break;
       default:
         log(`Unknown test type: ${testType}`, "red");
-        log("Valid options: unit, integration, e2e, all", "yellow");
+        log("Valid options: unit, integration, all", "yellow");
         process.exit(1);
     }
 

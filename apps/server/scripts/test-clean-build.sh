@@ -93,6 +93,7 @@ fi
 
 # Navigate to project root (assuming script is in scripts/ directory)
 cd "$(dirname "$0")/.."
+COMPOSE_FILES="-f docker-compose.yml -f docker-compose.dev.yml"
 
 echo "=========================================="
 echo "  Odyssey Health Server Build Validation"
@@ -205,15 +206,15 @@ echo ""
 
 step_start=$(date +%s)
 
-print_status "Building with docker compose (development configuration)..."
+print_status "Building with docker compose (server development configuration)..."
 
-if docker compose -f docker-compose.yml -f docker-compose.dev.yml build --no-cache >/dev/null 2>&1; then
+if docker compose $COMPOSE_FILES build --no-cache >/dev/null 2>&1; then
     print_success "Docker Compose build successful"
 else
     print_error "Docker Compose build failed"
     echo ""
     print_status "Retrying with verbose output for debugging..."
-    docker compose -f docker-compose.yml -f docker-compose.dev.yml build --no-cache
+    docker compose $COMPOSE_FILES build --no-cache
     exit 1
 fi
 
@@ -273,6 +274,6 @@ print_success "Build validation complete! Safe to commit."
 echo ""
 print_status "Next steps:"
 echo "  • Commit your changes with confidence"
-echo "  • Start development: ./scripts/start-all-dev.sh"
+echo "  • Start development from the monorepo root: pnpm server:dev:all"
 echo "  • Or start production: ./scripts/start-all-prod.sh"
 echo ""

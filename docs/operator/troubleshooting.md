@@ -9,7 +9,7 @@
 
 ## Manager UI Does Not Load
 
-- Confirm `manager-nginx` is running.
+- Confirm `manager` is running.
 - Check `pnpm compose:logs`.
 - Confirm the frontend built successfully.
 - Confirm port `6500` is forwarded.
@@ -23,7 +23,7 @@
 
 ## Odyssey Server Health Fails
 
-- Confirm `odyssey-server` is running.
+- Confirm `server` is running.
 - Check server logs.
 - Confirm Python dependencies were installed with `pnpm server:install`.
 - Confirm Redis and other dependent services are running.
@@ -32,7 +32,7 @@
 
 - Confirm the main stack is running.
 - Confirm the simulator is attached to the expected Docker network.
-- In container mode, use `http://odyssey-server:8000` as the server URL.
+- In container mode, use `http://server:8000` as the server URL.
 - In direct local mode, use `http://localhost:8000`.
 
 ## Related Docs

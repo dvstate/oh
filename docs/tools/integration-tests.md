@@ -12,7 +12,7 @@ tests/integration/
 ## Command
 
 ```sh
-pnpm integration:test
+pnpm test:integration
 ```
 
 ## Prerequisites

@@ -1,5 +1,11 @@
 #!/usr/bin/env node
 
+// Purpose: report and validate release versions for Odyssey Health packages and
+// Docker image tags.
+// Used by: root version:* scripts and release-readiness checks.
+// Notes: --check validates package identity, semver formatting, and aligned
+// fixed-version Manager packages; --json emits machine-readable metadata.
+
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
@@ -17,12 +23,12 @@ const packages = [
 ];
 
 const imageTags = [
-  { image: "odyssey-health-manager-backend", packageName: "@odyssey/manager" },
-  { image: "odyssey-health-manager-nginx", packageName: "@odyssey/manager" },
-  { image: "odyssey-health-odyssey-server", packageName: "@odyssey/server" },
-  { image: "odyssey-health-health-check-worker", packageName: "@odyssey/server" },
-  { image: "odyssey-health-influx-publisher", packageName: "@odyssey/server" },
-  { image: "odyssey-health-system-health-monitor", packageName: "@odyssey/server" },
+  { image: "oh-manager", packageName: "@odyssey/manager" },
+  { image: "oh-manager-api", packageName: "@odyssey/manager" },
+  { image: "oh-server", packageName: "@odyssey/server" },
+  { image: "oh-server-health-check-worker", packageName: "@odyssey/server" },
+  { image: "oh-server-influx-publisher", packageName: "@odyssey/server" },
+  { image: "oh-server-system-health-monitor", packageName: "@odyssey/server" },
 ];
 
 function readPackage(entry) {

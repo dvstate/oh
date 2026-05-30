@@ -1,5 +1,7 @@
+name: oh-dev
+
 services:
-  odyssey-server:
+  server:
     volumes:
       - ${OH_REPO_ROOT:-../..}/apps/server/services/odyssey-server:/app
       - ${OH_REPO_ROOT:-../..}/apps/server/shared:/app/shared
@@ -29,7 +31,7 @@ services:
       timeout: 2s
       retries: 2
 
-  health-check-worker:
+  server-health-check-worker:
     volumes:
       - ${OH_REPO_ROOT:-../..}/apps/server/services/health-check-worker:/app
       - ${OH_REPO_ROOT:-../..}/apps/server/shared:/app/shared
@@ -37,7 +39,7 @@ services:
       LOG_LEVEL: DEBUG
       WORKER_SLEEP_INTERVAL: "1"
 
-  influx-publisher:
+  server-influx-publisher:
     volumes:
       - ${OH_REPO_ROOT:-../..}/apps/server/services/influx-publisher:/app
       - ${OH_REPO_ROOT:-../..}/apps/server/shared:/app/shared
@@ -45,7 +47,7 @@ services:
       LOG_LEVEL: DEBUG
       RECONNECT_INTERVAL: "5"
 
-  system-health-monitor:
+  server-system-health-monitor:
     volumes:
       - ${OH_REPO_ROOT:-../..}/apps/server/services/system-health-monitor:/app
       - ${OH_REPO_ROOT:-../..}/apps/server/shared:/app/shared
@@ -57,6 +59,6 @@ services:
   server-redis:
     command: redis-server --appendonly yes --loglevel verbose
 
-  influxdb:
+  server-influxdb:
     environment:
       INFLUXD_LOG_LEVEL: debug

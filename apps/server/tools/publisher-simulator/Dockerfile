@@ -21,7 +21,7 @@ RUN mkdir -p /app/configs /app/keys
 
 # Environment variables
 ENV PYTHONPATH=/app
-ENV ODYSSEY_SERVER_URL=http://odyssey-server:8000
+ENV ODYSSEY_SERVER_URL=http://server:8000
 ENV SIMULATOR_HOST=0.0.0.0
 ENV SIMULATOR_PORT=8080
 

@@ -20,13 +20,13 @@ flowchart LR
 
 ## Major Boundaries
 
-| Boundary       | Responsibility                                               |
-| -------------- | ------------------------------------------------------------ |
-| Manager        | Browser UI, Manager backend API, auth, missions, settings.   |
-| Odyssey Server | Publisher ingestion, server APIs, workers, runtime services. |
-| Contracts      | Canonical cross-app JSON Schema contracts.                   |
-| Infrastructure | Compose, Dockerfiles, runtime wiring.                        |
-| Integration    | API and browser smoke tests against a running stack.         |
+| Boundary               | Responsibility                                               |
+| ---------------------- | ------------------------------------------------------------ |
+| Odyssey Health Manager | Browser UI, Manager backend API, auth, missions, settings.   |
+| Odyssey Health Server  | Publisher ingestion, server APIs, workers, runtime services. |
+| Contracts              | Canonical cross-app JSON Schema contracts.                   |
+| Infrastructure         | Compose, Dockerfiles, runtime wiring.                        |
+| Integration            | API and browser smoke tests against a running stack.         |
 
 ## Architecture Docs
 

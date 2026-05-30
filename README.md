@@ -1,9 +1,8 @@
 # Odyssey Health
 
-Odyssey Health is a distributed health monitoring system for missions,
-publishers, sensors, alerts, and operational health checks. This repository
-contains the Manager web application, the Odyssey Server services, shared
-contracts, infrastructure, and integration tooling.
+Odyssey Health is a distributed health monitoring system. This repository
+contains the Odyssey Health Server services, Odyssey Health Manager web-based frontend,
+shared contracts, infrastructure, and integration tooling.
 
 ## Start Here
 
@@ -42,12 +41,15 @@ pnpm install
 pnpm server:install
 pnpm check
 pnpm compose:up
-pnpm integration:test
-pnpm integration:test:browser
+pnpm test:integration
+pnpm test:integration:browser
 ```
 
 Use `pnpm check` as the normal pre-commit gate. Use `pnpm check:full` when the
 Compose stack is available and live-stack smoke/browser verification is needed.
+You do not need to run `pnpm build` separately in this flow: `pnpm check`
+already runs the workspace build, and `pnpm compose:up` rebuilds the Docker
+images before starting the stack.
 
 ## Local Services
 
