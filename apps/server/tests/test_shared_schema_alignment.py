@@ -8,6 +8,8 @@ from shared.models import (
     HealthCheck,
     HealthCheckStatus,
     HealthRule,
+    MeasurementType,
+    RateUnit,
     RuleStatus,
     SensorField,
 )
@@ -67,3 +69,52 @@ def test_sensor_field_schema_matches_manager_field_id_pattern():
 def test_sensor_field_schema_rejects_non_contract_field_types():
     with pytest.raises(ValidationError):
         SensorField(id="disk_space_total_/boot/efi", type="float")
+
+
+def test_condition_schema_accepts_optional_measurement_config():
+    condition = Condition(
+        sensorId="system_stats",
+        fieldId="cpu_percent",
+        operator=ConditionOperator.GREATER_THAN,
+        value=90,
+        measurement={
+            "type": MeasurementType.ROLLING_AVERAGE,
+            "windowSeconds": 300,
+        },
+    )
+
+    assert condition.measurement is not None
+    assert condition.measurement.type == MeasurementType.ROLLING_AVERAGE
+    assert condition.measurement.windowSeconds == 300
+
+
+def test_condition_schema_accepts_rate_of_change_unit():
+    condition = Condition(
+        sensorId="engine",
+        fieldId="temperature",
+        operator=ConditionOperator.GREATER_THAN,
+        value=5,
+        measurement={
+            "type": MeasurementType.RATE_OF_CHANGE,
+            "windowSeconds": 60,
+            "rateUnit": RateUnit.PER_MINUTE,
+        },
+    )
+
+    assert condition.measurement is not None
+    assert condition.measurement.type == MeasurementType.RATE_OF_CHANGE
+    assert condition.measurement.rateUnit == RateUnit.PER_MINUTE
+
+
+def test_condition_schema_rejects_invalid_measurement_window():
+    with pytest.raises(ValidationError):
+        Condition(
+            sensorId="system_stats",
+            fieldId="cpu_percent",
+            operator=ConditionOperator.GREATER_THAN,
+            value=90,
+            measurement={
+                "type": MeasurementType.MAX,
+                "windowSeconds": 0,
+            },
+        )

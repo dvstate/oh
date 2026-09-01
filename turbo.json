@@ -27,6 +27,14 @@
     "test:integration": {
       "dependsOn": ["^build"],
       "cache": false,
+      "env": [
+        "INTEGRATION_TIMEOUT_MS",
+        "MANAGER_ADMIN_PASSWORD",
+        "MANAGER_ADMIN_USERNAME",
+        "MANAGER_BASE_URL",
+        "MANAGER_HOST_PORT",
+        "SERVER_BASE_URL"
+      ],
       "outputs": ["coverage/**", "test-results/**"]
     },
     "lint": {

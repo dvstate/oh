@@ -46,7 +46,7 @@ services:
 
   manager:
     ports:
-      - "6500:6500"
+      - "${MANAGER_HOST_PORT:-6500}:6500"
 
 volumes:
   server_redis_test_data:

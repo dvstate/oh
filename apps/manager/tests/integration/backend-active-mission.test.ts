@@ -519,9 +519,7 @@ describe("Backend Active Mission API Integration Tests", () => {
     it("should validate SetActiveMissionRequest schema", async () => {
       // Test various invalid request formats
       const invalidRequests = [
-        {
-          /* empty object */
-        },
+        {/* empty object */},
         { missionId: null },
         { missionId: undefined },
         { missionId: 123 },

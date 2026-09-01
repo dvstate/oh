@@ -20,6 +20,11 @@ The bootstrap script:
 - Builds Manager shared packages needed by local tasks.
 - Installs Playwright Chromium and OS dependencies for browser tests.
 
+pnpm may still require explicit build-script approval for native Node packages
+after bootstrap. If `pnpm install` reports ignored build scripts, run
+`pnpm approve-builds` in the devcontainer and rebuild affected packages such as
+`bcrypt`.
+
 ## Environment
 
 The devcontainer sets:

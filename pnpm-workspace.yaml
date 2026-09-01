@@ -1,6 +1,13 @@
 packages:
-  - "apps/*"
-  - "apps/manager/shared"
-  - "apps/manager/services/*"
-  - "packages/*"
-  - "tests/*"
+  - apps/*
+  - apps/manager/shared
+  - apps/manager/services/*
+  - packages/*
+  - tests/*
+
+onlyBuiltDependencies:
+  - bcrypt
+  - cpu-features
+  - esbuild
+  - sharp
+  - ssh2

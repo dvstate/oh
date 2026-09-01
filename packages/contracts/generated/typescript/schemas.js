@@ -248,6 +248,46 @@ export const healthCheckSchema = {
         "GreaterThanOrEqual"
       ]
     },
+    "measurementType": {
+      "type": "string",
+      "enum": [
+        "ROLLING_AVERAGE",
+        "RATE_OF_CHANGE",
+        "MIN",
+        "MAX",
+        "DELTA",
+        "COUNT"
+      ]
+    },
+    "rateUnit": {
+      "type": "string",
+      "enum": [
+        "PER_SECOND",
+        "PER_MINUTE",
+        "PER_HOUR"
+      ]
+    },
+    "conditionMeasurement": {
+      "title": "ConditionMeasurement",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "windowSeconds"
+      ],
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/measurementType"
+        },
+        "windowSeconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "rateUnit": {
+          "$ref": "#/$defs/rateUnit"
+        }
+      }
+    },
     "conditionLogic": {
       "type": "string",
       "enum": [
@@ -287,6 +327,9 @@ export const healthCheckSchema = {
           "additionalProperties": {
             "type": "string"
           }
+        },
+        "measurement": {
+          "$ref": "#/$defs/conditionMeasurement"
         },
         "operator": {
           "$ref": "#/$defs/conditionOperator"
@@ -584,6 +627,46 @@ export const missionSchema = {
         "GreaterThanOrEqual"
       ]
     },
+    "measurementType": {
+      "type": "string",
+      "enum": [
+        "ROLLING_AVERAGE",
+        "RATE_OF_CHANGE",
+        "MIN",
+        "MAX",
+        "DELTA",
+        "COUNT"
+      ]
+    },
+    "rateUnit": {
+      "type": "string",
+      "enum": [
+        "PER_SECOND",
+        "PER_MINUTE",
+        "PER_HOUR"
+      ]
+    },
+    "conditionMeasurement": {
+      "title": "ConditionMeasurement",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "windowSeconds"
+      ],
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/measurementType"
+        },
+        "windowSeconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "rateUnit": {
+          "$ref": "#/$defs/rateUnit"
+        }
+      }
+    },
     "condition": {
       "title": "Condition",
       "type": "object",
@@ -607,6 +690,9 @@ export const missionSchema = {
           "additionalProperties": {
             "type": "string"
           }
+        },
+        "measurement": {
+          "$ref": "#/$defs/conditionMeasurement"
         },
         "operator": {
           "$ref": "#/$defs/conditionOperator"

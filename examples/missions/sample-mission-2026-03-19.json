@@ -76,7 +76,16 @@
             "rules": [
               {
                 "conditions": [
-                  { "sensorId": "cpu_stats", "fieldId": "cpu_percent", "operator": "GreaterThanOrEqual", "value": 95 }
+                  {
+                    "sensorId": "cpu_stats",
+                    "fieldId": "cpu_percent",
+                    "measurement": {
+                      "type": "ROLLING_AVERAGE",
+                      "windowSeconds": 300
+                    },
+                    "operator": "GreaterThanOrEqual",
+                    "value": 95
+                  }
                 ],
                 "conditionLogic": "AND",
                 "status": "CRITICAL"
@@ -483,7 +492,7 @@
           {
             "id": "thermal_warning",
             "prettyName": "Thermal Warning",
-            "prettyDesc": "Multi-sensor thermal check using OR logic - any overheating triggers warning",
+            "prettyDesc": "Thermal check using OR logic - overheating or rapid heating triggers warning",
             "defaultStatus": "HEALTHY",
             "ruleEvaluation": "WORST",
             "rules": [
@@ -510,8 +519,13 @@
                   {
                     "sensorId": "cpu_stats",
                     "fieldId": "coretemp_Package_id_0",
+                    "measurement": {
+                      "type": "RATE_OF_CHANGE",
+                      "windowSeconds": 60,
+                      "rateUnit": "PER_MINUTE"
+                    },
                     "operator": "GreaterThanOrEqual",
-                    "value": 80
+                    "value": 12
                   },
                   {
                     "sensorId": "cpu_stats",

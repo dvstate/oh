@@ -62,6 +62,9 @@ When the development stack is running, the primary endpoints are:
 | Odyssey Server | `http://localhost:8000/system/health` |
 | InfluxDB       | `http://localhost:8087/ping`          |
 
+Set `MANAGER_HOST_PORT=6502` before `pnpm compose:up` if another local process
+already uses port `6500`.
+
 See [Services and Ports](./docs/operator/services-and-ports.md) for the full
 runtime map.
 

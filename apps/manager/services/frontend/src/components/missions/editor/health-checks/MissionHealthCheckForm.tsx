@@ -8,6 +8,8 @@ import {
   ConditionOperatorSchema,
   ConditionLogicSchema,
   RuleEvaluationSchema,
+  MeasurementTypeSchema,
+  RateUnitSchema,
 } from "../../../../lib/schemas";
 import { z } from "zod";
 import type { HealthCheck } from "../../../../types";
@@ -48,6 +50,16 @@ const createHealthCheckFormSchema = (existingHealthChecks: HealthCheck[], curren
                 sensorId: z.string().min(1, "Sensor ID is required"),
                 fieldId: z.string().min(1, "Field ID is required"),
                 tagValues: z.record(z.string()).optional(),
+                measurement: z
+                  .object({
+                    type: MeasurementTypeSchema,
+                    windowSeconds: z.coerce
+                      .number()
+                      .int("Window must be a whole number of seconds")
+                      .min(1, "Window must be at least 1 second"),
+                    rateUnit: RateUnitSchema.optional(),
+                  })
+                  .optional(),
                 operator: ConditionOperatorSchema,
                 value: z.union([z.string(), z.number(), z.boolean()]),
               }),
@@ -92,6 +104,8 @@ const ConditionItem: React.FC<ConditionItemProps> = ({
 
   const [tagMatchingEnabled, setTagMatchingEnabled] = useState(initialPairs.length > 0);
   const [tagPairs, setTagPairs] = useState<Array<{ id: string; value: string }>>(initialPairs);
+  const currentMeasurement = watch(`${basePath}.measurement`);
+  const measurementType = currentMeasurement?.type || "LATEST_VALUE";
 
   useEffect(() => {
     const tagValues = tagPairs.reduce(
@@ -107,6 +121,26 @@ const ConditionItem: React.FC<ConditionItemProps> = ({
   }, [tagPairs, setValue, basePath]);
 
   const conditionErrors = errors?.rules?.[ruleIndex]?.conditions?.[conditionIndex];
+  const measurementErrors = conditionErrors?.measurement;
+
+  const handleMeasurementTypeChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
+    const nextType = event.target.value;
+    if (nextType === "LATEST_VALUE") {
+      setValue(`${basePath}.measurement`, undefined, { shouldDirty: true, shouldValidate: true });
+      return;
+    }
+
+    const windowSeconds = Number(currentMeasurement?.windowSeconds) || 300;
+    setValue(
+      `${basePath}.measurement`,
+      {
+        type: nextType,
+        windowSeconds,
+        ...(nextType === "RATE_OF_CHANGE" ? { rateUnit: currentMeasurement?.rateUnit || "PER_SECOND" } : {}),
+      },
+      { shouldDirty: true, shouldValidate: true },
+    );
+  };
 
   return (
     <div className="p-3 bg-white dark:bg-gray-800 rounded border border-gray-200 dark:border-gray-600">
@@ -171,6 +205,60 @@ const ConditionItem: React.FC<ConditionItemProps> = ({
           {conditionErrors?.value && (
             <p className="text-red-600 dark:text-red-400 text-xs mt-1">{conditionErrors.value.message}</p>
           )}
+        </div>
+
+        <div className="md:col-span-2">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div>
+              <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">Measurement</label>
+              <select
+                value={measurementType}
+                onChange={handleMeasurementTypeChange}
+                className="w-full px-2 py-1.5 border border-gray-300 dark:border-gray-600 rounded focus:ring-1 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white text-sm"
+              >
+                <option value="LATEST_VALUE">Latest value</option>
+                <option value="ROLLING_AVERAGE">Rolling average</option>
+                <option value="MIN">Minimum</option>
+                <option value="MAX">Maximum</option>
+                <option value="DELTA">Delta</option>
+                <option value="RATE_OF_CHANGE">Rate of change</option>
+                <option value="COUNT">Sample count</option>
+              </select>
+            </div>
+
+            {measurementType !== "LATEST_VALUE" && (
+              <div>
+                <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">
+                  Window (seconds)
+                </label>
+                <input
+                  {...register(`${basePath}.measurement.windowSeconds`, { valueAsNumber: true })}
+                  type="number"
+                  min="1"
+                  className="w-full px-2 py-1.5 border border-gray-300 dark:border-gray-600 rounded focus:ring-1 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white text-sm"
+                />
+                {measurementErrors?.windowSeconds && (
+                  <p className="text-red-600 dark:text-red-400 text-xs mt-1">
+                    {measurementErrors.windowSeconds.message}
+                  </p>
+                )}
+              </div>
+            )}
+
+            {measurementType === "RATE_OF_CHANGE" && (
+              <div>
+                <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">Rate Unit</label>
+                <select
+                  {...register(`${basePath}.measurement.rateUnit`)}
+                  className="w-full px-2 py-1.5 border border-gray-300 dark:border-gray-600 rounded focus:ring-1 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white text-sm"
+                >
+                  <option value="PER_SECOND">Per second</option>
+                  <option value="PER_MINUTE">Per minute</option>
+                  <option value="PER_HOUR">Per hour</option>
+                </select>
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Tag Matching */}

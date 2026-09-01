@@ -108,6 +108,38 @@ export const ConditionOperatorSchema = z.enum(
 export const ConditionOperatorEnum = ConditionOperatorSchema.enum;
 
 /**
+ * Measurement types that can derive a comparison value from recent sensor history.
+ * Omitted measurement configuration means "use the latest value".
+ */
+export const MeasurementTypeSchema = z.enum(["ROLLING_AVERAGE", "RATE_OF_CHANGE", "MIN", "MAX", "DELTA", "COUNT"], {
+  required_error: "Measurement type is required",
+  invalid_type_error: "Measurement type must be one of: ROLLING_AVERAGE, RATE_OF_CHANGE, MIN, MAX, DELTA, COUNT",
+});
+
+export const MeasurementTypeEnum = MeasurementTypeSchema.enum;
+
+/**
+ * Unit used when normalizing rate-of-change measurements.
+ */
+export const RateUnitSchema = z.enum(["PER_SECOND", "PER_MINUTE", "PER_HOUR"], {
+  invalid_type_error: "Rate unit must be PER_SECOND, PER_MINUTE, or PER_HOUR",
+});
+
+export const RateUnitEnum = RateUnitSchema.enum;
+
+export const ConditionMeasurementSchema = z.object({
+  type: MeasurementTypeSchema,
+  windowSeconds: z
+    .number({
+      required_error: "Measurement window is required",
+      invalid_type_error: "Measurement window must be a number of seconds",
+    })
+    .int("Measurement window must be a whole number of seconds")
+    .min(1, "Measurement window must be at least 1 second"),
+  rateUnit: RateUnitSchema.optional(),
+});
+
+/**
  * A single condition that evaluates a sensor field against a value.
  */
 export const ConditionSchema = z.object({
@@ -125,6 +157,8 @@ export const ConditionSchema = z.object({
       invalid_type_error: "Tag values must be an object with string values",
     })
     .optional(),
+
+  measurement: ConditionMeasurementSchema.optional(),
 
   operator: ConditionOperatorSchema,
 
@@ -241,6 +275,14 @@ export const ConditionResultSchema = z.object({
   actualValue: z.union([z.string(), z.number(), z.boolean()]).nullable(),
   valueTimestamp: z.string().nullable(),
 
+  // Metadata for measured/computed condition values
+  measurementType: MeasurementTypeSchema.nullish(),
+  measurementWindowSeconds: z.number().int().positive().nullish(),
+  measurementRateUnit: RateUnitSchema.nullish(),
+  sampleCount: z.number().int().nonnegative().nullish(),
+  windowStart: z.string().nullish(),
+  windowEnd: z.string().nullish(),
+
   // The condition that was applied
   operator: ConditionOperatorSchema,
   expectedValue: z.union([z.string(), z.number(), z.boolean()]),
@@ -300,6 +342,9 @@ export const HealthCheckDataResponseSchema = z.object({
 export type HealthStatus = z.infer<typeof HealthStatusSchema>;
 export type RuleStatus = z.infer<typeof RuleStatusSchema>;
 export type ConditionOperator = z.infer<typeof ConditionOperatorSchema>;
+export type MeasurementType = z.infer<typeof MeasurementTypeSchema>;
+export type RateUnit = z.infer<typeof RateUnitSchema>;
+export type ConditionMeasurement = z.infer<typeof ConditionMeasurementSchema>;
 export type Condition = z.infer<typeof ConditionSchema>;
 export type ConditionLogic = z.infer<typeof ConditionLogicSchema>;
 export type HealthRule = z.infer<typeof HealthRuleSchema>;

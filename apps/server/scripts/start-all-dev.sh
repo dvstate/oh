@@ -182,7 +182,8 @@ docker compose $COMPOSE_FILES down --remove-orphans >/dev/null 2>&1 || true
 # Build and start services
 if [[ "$FORCE_BUILD" == true ]]; then
     print_status "Force rebuilding and starting all services..."
-    docker compose $COMPOSE_FILES up -d --build
+    docker compose $COMPOSE_FILES build --no-cache
+    docker compose $COMPOSE_FILES up -d
 else
     print_status "Starting all services (building if needed)..."
     docker compose $COMPOSE_FILES up -d --build

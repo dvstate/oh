@@ -1,5 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 function dockerGatewayHost(): string | null {
   try {
@@ -26,8 +26,12 @@ function dockerGatewayHost(): string | null {
   }
 }
 
-const defaultManagerHost = dockerGatewayHost() || "127.0.0.1";
-const managerBaseUrl = process.env.MANAGER_BASE_URL || `http://${defaultManagerHost}:6500`;
+const runningInContainer = existsSync("/.dockerenv");
+const managerHostPort = process.env.MANAGER_HOST_PORT || "6500";
+const defaultManagerBaseUrl = runningInContainer
+  ? "http://manager:6500"
+  : `http://${dockerGatewayHost() || "127.0.0.1"}:${managerHostPort}`;
+const managerBaseUrl = process.env.MANAGER_BASE_URL || defaultManagerBaseUrl;
 
 export default defineConfig({
   testDir: "./browser",

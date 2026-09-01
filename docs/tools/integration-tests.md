@@ -23,6 +23,11 @@ Start the development stack first:
 pnpm compose:up
 ```
 
+The integration smoke tests expect the full root Compose stack, not the
+server-only `pnpm server:dev:all` stack. `pnpm check:full` runs
+`pnpm check:full:preflight` first to report missing services and unreachable
+endpoints before the smoke tests run.
+
 ## What The Smoke Test Covers
 
 The current root smoke test verifies:

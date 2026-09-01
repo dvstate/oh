@@ -4,12 +4,12 @@ This page describes the local development service map.
 
 ## Primary Endpoints
 
-| Service        | URL                                   | Purpose                      |
-| -------------- | ------------------------------------- | ---------------------------- |
-| Manager UI     | `http://localhost:6500`               | Browser app and nginx entry. |
-| Manager API    | Proxied through Manager nginx         | Manager backend API.         |
-| Odyssey Server | `http://localhost:8000/system/health` | Server health/API endpoint.  |
-| InfluxDB       | `http://localhost:8087/ping`          | Time-series database ping.   |
+| Service        | URL                                   | Purpose                                                                                |
+| -------------- | ------------------------------------- | -------------------------------------------------------------------------------------- |
+| Manager UI     | `http://localhost:6500`               | Browser app and nginx entry. Set `MANAGER_HOST_PORT` to publish a different host port. |
+| Manager API    | Proxied through Manager nginx         | Manager backend API.                                                                   |
+| Odyssey Server | `http://localhost:8000/system/health` | Server health/API endpoint.                                                            |
+| InfluxDB       | `http://localhost:8087/ping`          | Time-series database ping.                                                             |
 
 ## Common Containers
 

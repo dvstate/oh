@@ -152,6 +152,19 @@ class HealthCheckWorker:
                     self.logger.debug(
                         f"Removed sensor data store for mission: {key}")
 
+            # Keep history retention aligned with current mission definitions.
+            # Existing mission keys may change measurement windows without being
+            # added or removed, so refresh retention on every discovery pass.
+            for key, mission in self.active_missions.items():
+                if key not in self.sensor_data_stores:
+                    self.sensor_data_stores[key] = SensorDataStore()
+                retention_seconds = self._history_retention_seconds(mission)
+                self.sensor_data_stores[key].set_retention_seconds(
+                    retention_seconds)
+                self.logger.debug(
+                    f"Configured sensor data retention for mission {key}: "
+                    f"{retention_seconds}s")
+
             # Log mission changes
             if added_keys:
                 self.logger.info(f"Added missions: {list(added_keys)}")
@@ -174,6 +187,25 @@ class HealthCheckWorker:
 
         except Exception as e:
             self.logger.error(f"Failed to discover missions: {e}")
+
+    def _history_retention_seconds(self, mission_health_checks: MissionHealthChecks) -> int:
+        """Return bounded sample retention needed by a mission's health checks."""
+        max_seconds = self.health_check_engine.default_staleness_threshold
+
+        for health_check in mission_health_checks.health_checks:
+            max_seconds = max(
+                max_seconds,
+                getattr(health_check, "stalenessThresholdSeconds", 0)
+            )
+            for rule in health_check.rules:
+                for condition in rule.conditions:
+                    if condition.measurement:
+                        max_seconds = max(
+                            max_seconds,
+                            condition.measurement.windowSeconds
+                        )
+
+        return int(max_seconds) + 60
 
     async def mission_discovery_loop(self):
         """Background loop for discovering mission changes."""

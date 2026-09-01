@@ -1,7 +1,7 @@
 import React, { useMemo, useState, useEffect } from "react";
 import { FiCheck, FiX, FiClock, FiAlertTriangle, FiChevronDown, FiChevronUp } from "react-icons/fi";
 import type { HealthCheck } from "../../types";
-import type { RuleResult } from "../../lib/odyssey-health-client";
+import type { RuleConditionResult, RuleResult } from "../../lib/odyssey-health-client";
 
 interface HealthCheckRowProps {
   healthCheck: HealthCheck;
@@ -34,7 +34,10 @@ const formatOperator = (operator: string): string => {
 };
 
 // Format value for display (handles booleans, numbers, strings)
-const formatValue = (value: number | string | boolean): string => {
+const formatValue = (value: number | string | boolean | null): string => {
+  if (value === null) {
+    return "missing";
+  }
   if (typeof value === "boolean") {
     return value ? "true" : "false";
   }
@@ -43,6 +46,55 @@ const formatValue = (value: number | string | boolean): string => {
     return Number.isInteger(value) ? value.toString() : value.toFixed(2);
   }
   return String(value);
+};
+
+const formatDuration = (seconds?: number | null): string => {
+  if (!seconds) return "";
+  if (seconds % 3600 === 0) return `${seconds / 3600}h`;
+  if (seconds % 60 === 0) return `${seconds / 60}m`;
+  return `${seconds}s`;
+};
+
+const formatRateUnit = (unit?: string | null): string => {
+  switch (unit) {
+    case "PER_MINUTE":
+      return "/min";
+    case "PER_HOUR":
+      return "/hr";
+    default:
+      return "/sec";
+  }
+};
+
+const formatMeasurement = (condition: RuleConditionResult): string | null => {
+  if (!condition.measurementType) {
+    return null;
+  }
+
+  const window = formatDuration(condition.measurementWindowSeconds);
+  switch (condition.measurementType) {
+    case "ROLLING_AVERAGE":
+      return `avg ${window}`;
+    case "RATE_OF_CHANGE":
+      return `rate ${window} ${formatRateUnit(condition.measurementRateUnit)}`;
+    case "MIN":
+      return `min ${window}`;
+    case "MAX":
+      return `max ${window}`;
+    case "DELTA":
+      return `delta ${window}`;
+    case "COUNT":
+      return `count ${window}`;
+    default:
+      return condition.measurementType;
+  }
+};
+
+const formatMeasurementMeta = (condition: RuleConditionResult): string | null => {
+  if (!condition.measurementType || condition.sampleCount === undefined || condition.sampleCount === null) {
+    return null;
+  }
+  return `n=${condition.sampleCount}`;
 };
 
 // Get status color classes
@@ -282,6 +334,11 @@ const HealthCheckRow: React.FC<HealthCheckRowProps> = ({
                           <span className="text-gray-600 dark:text-gray-400">{condition.sensorId}</span>
                           <span className="text-gray-400">.</span>
                           <span className="text-gray-800 dark:text-gray-200">{condition.fieldId}</span>
+                          {formatMeasurement(condition) && (
+                            <span className="text-teal-600 dark:text-teal-400 px-1">
+                              {formatMeasurement(condition)}
+                            </span>
+                          )}
                           <span className="text-blue-600 dark:text-blue-400 font-bold px-1">
                             {formatOperator(condition.operator)}
                           </span>
@@ -301,6 +358,11 @@ const HealthCheckRow: React.FC<HealthCheckRowProps> = ({
                         >
                           {formatValue(condition.actualValue)}
                         </span>
+                        {formatMeasurementMeta(condition) && (
+                          <span className="text-xs text-gray-500 dark:text-gray-400">
+                            {formatMeasurementMeta(condition)}
+                          </span>
+                        )}
                       </div>
                     </div>
                   ))}

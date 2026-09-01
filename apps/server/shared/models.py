@@ -180,6 +180,23 @@ class RuleEvaluation(str, Enum):
     FIRST_MATCH = "FIRST_MATCH"  # Return status of first matching rule
 
 
+class MeasurementType(str, Enum):
+    """Derived condition measurement types based on recent sensor history."""
+    ROLLING_AVERAGE = "ROLLING_AVERAGE"
+    RATE_OF_CHANGE = "RATE_OF_CHANGE"
+    MIN = "MIN"
+    MAX = "MAX"
+    DELTA = "DELTA"
+    COUNT = "COUNT"
+
+
+class RateUnit(str, Enum):
+    """Units for normalizing rate-of-change measurements."""
+    PER_SECOND = "PER_SECOND"
+    PER_MINUTE = "PER_MINUTE"
+    PER_HOUR = "PER_HOUR"
+
+
 class FieldType(str, Enum):
     """Publisher sensor field types accepted in mission configuration."""
     STRING = "STRING"
@@ -198,6 +215,21 @@ HEALTH_STATUS_PRIORITY = {
 }
 
 
+class ConditionMeasurement(BaseModel):
+    """
+    Optional condition measurement configuration.
+    Omitted measurement means the condition uses the latest reported value.
+    """
+    type: MeasurementType = Field(..., description="Measurement type")
+    windowSeconds: int = Field(
+        ...,
+        ge=1,
+        description="Window size in seconds for measurement calculation")
+    rateUnit: Optional[RateUnit] = Field(
+        default=None,
+        description="Rate-of-change unit; defaults to PER_SECOND when omitted")
+
+
 class Condition(BaseModel):
     """
     A single condition that evaluates a sensor field against a value.
@@ -213,6 +245,9 @@ class Condition(BaseModel):
         description="Field ID within the sensor")
     tagValues: Optional[Dict[str, str]] = Field(
         default=None, description="Optional tag filters")
+    measurement: Optional[ConditionMeasurement] = Field(
+        default=None,
+        description="Optional measurement derived from recent sensor history")
     operator: ConditionOperator = Field(...,
                                         description="Comparison operator")
     value: Union[str, int, float, bool] = Field(...,
@@ -306,6 +341,18 @@ class ConditionResult(BaseModel):
         None, description="Actual sensor value (null if missing)")
     valueTimestamp: Optional[str] = Field(
         None, description="ISO 8601 timestamp of the sensor value")
+    measurementType: Optional[str] = Field(
+        None, description="Measurement type used to compute actualValue")
+    measurementWindowSeconds: Optional[int] = Field(
+        None, description="Measurement window size in seconds")
+    measurementRateUnit: Optional[str] = Field(
+        None, description="Rate unit used for rate-of-change measurements")
+    sampleCount: Optional[int] = Field(
+        None, description="Number of samples used to compute actualValue")
+    windowStart: Optional[str] = Field(
+        None, description="Inclusive ISO 8601 start of the measurement window")
+    windowEnd: Optional[str] = Field(
+        None, description="ISO 8601 end of the measurement window")
     operator: str = Field(..., description="Operator that was applied")
     expectedValue: Union[str, int, float, bool] = Field(...,
                                                         description="Value that was compared against")

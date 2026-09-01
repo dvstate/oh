@@ -6,6 +6,9 @@
 - Confirm Docker is running.
 - Confirm required ports are not already in use.
 - Rebuild the devcontainer if `OH_REPO_ROOT` is missing.
+- If Docker reports `failed to stat active key during commit`, run the relevant
+  dev script with its force-build option, such as
+  `pnpm server:dev:all --build`.
 
 ## Manager UI Does Not Load
 

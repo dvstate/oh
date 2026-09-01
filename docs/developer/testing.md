@@ -41,6 +41,12 @@ pnpm test:integration
 pnpm test:integration:browser
 ```
 
+`pnpm check:full` runs a preflight check before the live-stack tests. The
+preflight verifies that the full root Compose project is running, checks the
+expected services, and probes the Manager and Odyssey Server endpoints. If a
+server-only dev stack is running instead, start the full stack with
+`pnpm compose:up`.
+
 ## Current Warnings
 
 Manager lint currently reports warnings for existing unused variables and React

@@ -47,6 +47,15 @@ RuleStatus: TypeAlias = Literal["HEALTHY", "DEGRADED", "WARNING", "CRITICAL"]
 
 ConditionOperator: TypeAlias = Literal["EqualTo", "NotEqualTo", "LessThan", "GreaterThan", "LessThanOrEqual", "GreaterThanOrEqual"]
 
+MeasurementType: TypeAlias = Literal["ROLLING_AVERAGE", "RATE_OF_CHANGE", "MIN", "MAX", "DELTA", "COUNT"]
+
+RateUnit: TypeAlias = Literal["PER_SECOND", "PER_MINUTE", "PER_HOUR"]
+
+class ConditionMeasurement(TypedDict):
+    type: MeasurementType
+    windowSeconds: int
+    rateUnit: NotRequired[RateUnit]
+
 ConditionLogic: TypeAlias = Literal["AND", "OR"]
 
 RuleEvaluation: TypeAlias = Literal["WORST", "FIRST_MATCH"]
@@ -55,6 +64,7 @@ class Condition(TypedDict):
     sensorId: str
     fieldId: FieldId
     tagValues: NotRequired[dict[str, str]]
+    measurement: NotRequired[ConditionMeasurement]
     operator: ConditionOperator
     value: ScalarValue
 

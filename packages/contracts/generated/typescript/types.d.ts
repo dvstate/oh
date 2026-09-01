@@ -57,6 +57,16 @@ export type RuleStatus = "HEALTHY" | "DEGRADED" | "WARNING" | "CRITICAL";
 
 export type ConditionOperator = "EqualTo" | "NotEqualTo" | "LessThan" | "GreaterThan" | "LessThanOrEqual" | "GreaterThanOrEqual";
 
+export type MeasurementType = "ROLLING_AVERAGE" | "RATE_OF_CHANGE" | "MIN" | "MAX" | "DELTA" | "COUNT";
+
+export type RateUnit = "PER_SECOND" | "PER_MINUTE" | "PER_HOUR";
+
+export interface ConditionMeasurement {
+  "type": MeasurementType;
+  "windowSeconds": number;
+  "rateUnit"?: RateUnit;
+}
+
 export type ConditionLogic = "AND" | "OR";
 
 export type RuleEvaluation = "WORST" | "FIRST_MATCH";
@@ -65,6 +75,7 @@ export interface Condition {
   "sensorId": string;
   "fieldId": FieldId;
   "tagValues"?: Record<string, string>;
+  "measurement"?: ConditionMeasurement;
   "operator": ConditionOperator;
   "value": ScalarValue;
 }

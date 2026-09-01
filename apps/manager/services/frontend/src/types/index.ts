@@ -26,6 +26,9 @@ import type {
   // Health types
   HealthCheck,
   HealthCheckGroup,
+  MeasurementType,
+  RateUnit,
+  ConditionMeasurement,
   HealthCheckType,
   ScoringMethod,
   ScoringRule,
@@ -60,6 +63,9 @@ export type {
   // Health types
   HealthCheck,
   HealthCheckGroup,
+  MeasurementType,
+  RateUnit,
+  ConditionMeasurement,
   HealthCheckType,
   ScoringMethod,
   ScoringRule,

@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 const config = {
   managerBaseUrl: process.env.MANAGER_BASE_URL || null,
   serverBaseUrl: process.env.SERVER_BASE_URL || null,
+  managerHostPort: Number(process.env.MANAGER_HOST_PORT || 6500),
   adminUsername: process.env.MANAGER_ADMIN_USERNAME || "admin",
   adminPassword: process.env.MANAGER_ADMIN_PASSWORD || "password",
   timeoutMs: Number(process.env.INTEGRATION_TIMEOUT_MS || 10000),
@@ -30,6 +31,7 @@ function scrubbedConfig() {
   return {
     managerBaseUrl: config.managerBaseUrl,
     serverBaseUrl: config.serverBaseUrl,
+    managerHostPort: config.managerHostPort,
     adminUsername: config.adminUsername,
     timeoutMs: config.timeoutMs,
   };
@@ -61,12 +63,17 @@ function dockerGatewayHost() {
   }
 }
 
-function candidateBaseUrls(explicitUrl, port) {
+function candidateBaseUrls(explicitUrl, port, serviceUrl = null) {
   if (explicitUrl) {
     return [explicitUrl];
   }
 
-  const candidates = [`http://127.0.0.1:${port}`];
+  const candidates = [
+    serviceUrl,
+    `http://localhost:${port}`,
+    `http://127.0.0.1:${port}`,
+    `http://host.docker.internal:${port}`,
+  ].filter(Boolean);
   const gateway = dockerGatewayHost();
   if (gateway && gateway !== "127.0.0.1") {
     candidates.push(`http://${gateway}:${port}`);
@@ -184,10 +191,14 @@ try {
   await step("resolve service URLs", async () => {
     config.serverBaseUrl = await resolveBaseUrl(
       "server",
-      candidateBaseUrls(config.serverBaseUrl, 8000),
+      candidateBaseUrls(config.serverBaseUrl, 8000, "http://server:8000"),
       "/system/health",
     );
-    config.managerBaseUrl = await resolveBaseUrl("manager", candidateBaseUrls(config.managerBaseUrl, 6500), "/");
+    config.managerBaseUrl = await resolveBaseUrl(
+      "manager",
+      candidateBaseUrls(config.managerBaseUrl, config.managerHostPort, "http://manager:6500"),
+      "/",
+    );
     return {
       managerBaseUrl: config.managerBaseUrl,
       serverBaseUrl: config.serverBaseUrl,

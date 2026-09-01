@@ -12,13 +12,7 @@
       "version": "22"
     }
   },
-  "runArgs": [
-    "--network=bridge",
-    "-p",
-    "0.0.0.0:6500:6500",
-    "-p",
-    "0.0.0.0:6501:6501"
-  ],
+  "runArgs": ["--network=bridge"],
   "mounts": ["source=/var/run/docker.sock,target=/var/run/docker.sock,type=bind"],
   "customizations": {
     "vscode": {

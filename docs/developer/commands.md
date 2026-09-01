@@ -4,17 +4,20 @@ Run commands from the repository root unless noted otherwise.
 
 ## Primary Gates
 
-| Command           | Purpose                                                   | Requires Stack |
-| ----------------- | --------------------------------------------------------- | -------------- |
-| `pnpm check`      | Normal pre-commit gate.                                   | No             |
-| `pnpm check:full` | `pnpm check` plus live-stack API and browser smoke tests. | Yes            |
+| Command                     | Purpose                                                       | Requires Stack |
+| --------------------------- | ------------------------------------------------------------- | -------------- |
+| `pnpm check`                | Normal pre-commit gate.                                       | No             |
+| `pnpm check:full`           | `pnpm check` plus live-stack API and browser smoke tests.     | Yes            |
+| `pnpm check:full:preflight` | Verify the full Compose stack and endpoints for `check:full`. | Yes            |
 
 ## Setup
 
-| Command               | Purpose                                  |
-| --------------------- | ---------------------------------------- |
-| `pnpm install`        | Install Node workspace dependencies.     |
-| `pnpm server:install` | Create/update server Python environment. |
+| Command               | Purpose                                                           |
+| --------------------- | ----------------------------------------------------------------- |
+| `pnpm install`        | Install Node workspace dependencies.                              |
+| `pnpm approve-builds` | Approve trusted dependency build scripts.                         |
+| `pnpm rebuild bcrypt` | Rebuild the Manager backend native bcrypt binding after approval. |
+| `pnpm server:install` | Create/update server Python environment.                          |
 
 ## Build, Test, Lint
 
@@ -49,6 +52,11 @@ Run commands from the repository root unless noted otherwise.
 | `pnpm manager:lint`         | Lint Manager.                                              |
 | `pnpm manager:test`         | Run Manager unit tests.                                    |
 
+If `pnpm install` reports ignored build scripts for `bcrypt`, approve trusted
+build scripts with `pnpm approve-builds`, then run `pnpm rebuild bcrypt`.
+Without this, Manager backend startup can fail because `bcrypt_lib.node` was not
+built or downloaded.
+
 ## Server
 
 | Command                    | Purpose                                                  |
@@ -64,6 +72,12 @@ Run commands from the repository root unless noted otherwise.
 Server development runs the server-only Compose stack in `apps/server`. The dev
 stack bind-mounts source code into the containers and runs the FastAPI API with
 reload, so normal API code changes do not require rebuilding the image.
+
+Pass `--build` to `pnpm server:dev:all` when Docker needs a no-cache rebuild:
+
+```sh
+pnpm server:dev:all --build
+```
 
 ## Compose
 

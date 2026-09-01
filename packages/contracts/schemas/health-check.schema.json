@@ -47,6 +47,25 @@
       "type": "string",
       "enum": ["EqualTo", "NotEqualTo", "LessThan", "GreaterThan", "LessThanOrEqual", "GreaterThanOrEqual"]
     },
+    "measurementType": {
+      "type": "string",
+      "enum": ["ROLLING_AVERAGE", "RATE_OF_CHANGE", "MIN", "MAX", "DELTA", "COUNT"]
+    },
+    "rateUnit": {
+      "type": "string",
+      "enum": ["PER_SECOND", "PER_MINUTE", "PER_HOUR"]
+    },
+    "conditionMeasurement": {
+      "title": "ConditionMeasurement",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "windowSeconds"],
+      "properties": {
+        "type": { "$ref": "#/$defs/measurementType" },
+        "windowSeconds": { "type": "integer", "minimum": 1 },
+        "rateUnit": { "$ref": "#/$defs/rateUnit" }
+      }
+    },
     "conditionLogic": {
       "type": "string",
       "enum": ["AND", "OR"],
@@ -69,6 +88,7 @@
           "type": "object",
           "additionalProperties": { "type": "string" }
         },
+        "measurement": { "$ref": "#/$defs/conditionMeasurement" },
         "operator": { "$ref": "#/$defs/conditionOperator" },
         "value": { "$ref": "#/$defs/scalarValue" }
       }
